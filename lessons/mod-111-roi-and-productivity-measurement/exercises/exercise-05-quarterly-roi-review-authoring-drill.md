@@ -1,0 +1,94 @@
+# Exercise 05: Quarterly ROI review authoring drill
+
+*__Estimated effort:__ 2 hours · __Output:__ four-column one-pager, linked evidence log, retire-decision memo, 15-minute talking-points, next-quarter ask, defence memo*
+
+## Objective
+
+[Chapter 07](../07-the-quarterly-stakeholder-review.md) argues that the quarterly review is a DECISION-FORCING APPOINTMENT, not a status update — the business cases the specialist signed two quarters ago come up for honest re-measurement, workflows that failed their charter kill threshold get retired on the record, and the specialist's credibility compounds over quarters based on whether the pattern of disclosures holds up when the sponsor re-reads them six months later. A specialist who has only ever authored a "good quarter, everything shipped, nothing retired, aggregate savings up quarter-over-quarter" one-pager has not yet done the hard work the review is for; the artefact that compounds trust is the one where the RETIRED column is filled, the DID-NOT-MOVE column is above the fold, and the headline number is reported against a sensitivity band rather than as a story.
+
+This exercise forces the hard quarter. The learner receives an anonymised composite starter — a hypothetical specialist's last quarter with brief workflow summaries, baseline and latest re-measurement numbers, and one deliberate under-performing workflow — and assembles the four-column one-pager, attaches evidence per entry, runs the retire decision on the under-performer, and drafts the 15-minute spoken brief they would deliver to the sponsor. Solutions for this exercise live in the paired `ai-workflow-specialist-solutions` repository; do not look at them until your own review is committed.
+
+## Prerequisites
+
+- Completed [chapter 07](../07-the-quarterly-stakeholder-review.md).
+- Familiarity with [`mod-110` chapter 05](../../mod-110-workflow-deployment-and-lifecycle/05-workflow-runbook-authoring.md) (graceful-retire mechanics), [`mod-110` chapter 04](../../mod-110-workflow-deployment-and-lifecycle/04-scheduling-and-trigger-pattern-selection.md) (trigger disablement), and [`mod-109` chapter 04](../../mod-109-workflow-guardrails-and-data-governance/04-non-human-identity-and-scoped-service-principal.md) (non-human identity revocation).
+- A text editor; optionally a presentation tool for the talking-points.
+- Budget cap: $0 — this is an authoring drill. No real model calls, no platform spend.
+
+## Scenario
+
+The composite starter below is given VERBATIM to the learner. It is anonymised — no real company, no real sponsor, no real workflow. The point is to force an honest accounting across the four columns of chapter 07 against numbers the learner cannot re-litigate because they did not author them.
+
+> The specialist is a 9-month-tenured AI workflow specialist on a 30-person vendor-and-procurement operations team at a mid-market distribution company. They are preparing their Q3 FY26 quarterly review for their sponsoring VP of Finance Operations. Their last quarter's activity reads as follows.
+>
+> **Shipped this quarter (Q3 FY26):**
+>
+> - **`inbound-vendor-invoice-triage v2.4`** — shipped week 2; business case signed; primary currency is cycle-time reduction on invoice triage plus cost-avoidance on avoided late-payment penalties; baseline median 7 min / p90 23 min; too early for Q+2 re-measurement — carries forward to the Q1 FY27 review.
+> - **`vendor-onboarding-ticket-deflection-bot v1.1`** — shipped week 6; business case signed; primary currency is deflection rate on inbound vendor-onboarding questions; baseline deflection 0% / target ≥35%; too early for Q+2 re-measurement — carries forward to the Q1 FY27 review.
+>
+> **Carrying from prior quarters (eligible for re-measurement this quarter):**
+>
+> - **`cash-application-exception-auto-triage v1.3`** — shipped Q1 FY26; business case primary currency cycle-time reduction on exception resolution; baseline median 48 hr / target ≤18 hr; Q3 re-measurement: median 16 hr / p90 36 hr; sensitivity band from the signed case holds.
+> - **`sales-lead-enrichment v1.2`** — shipped Q1 FY26; business case primary currency conversion uplift on enriched leads; baseline conversion 2.3% / target ≥2.9%; Q3 re-measurement: conversion 2.4%; kill threshold signed at charter was "<2.5% at Q+2 is the retire trigger"; deflection on the declared secondary metric also under-performed.
+> - **`weekly-exec-summary-digest v1.0`** — shipped Q2 FY26; business case primary currency specialist-time-saved on the manual weekly digest; baseline 4 hr/week human assembly / target ≤1 hr/week; Q3 re-measurement: 2.5 hr/week (the LLM drafts well but the weekly review-and-correction pass on the draft takes longer than projected — time SHIFTED from assembly to review rather than SAVED; net saving is 37% of projection).
+>
+> **Deliberate under-performer to force the hard column:** `sales-lead-enrichment v1.2` has clearly missed the charter kill threshold and MUST be retired this quarter.
+>
+> **Partial winner for the did-not-move column:** `weekly-exec-summary-digest v1.0` moved the needle but short of projection — re-scope at Q+1 or retire at the following review.
+
+The learner's job is to assemble the Q3 FY26 review on this portfolio as the specialist, under the chapter 07 discipline, without softening the retirement and without burying the shortfall.
+
+## Deliverables
+
+All deliverables live under `exercise-05/` in your exercise repo.
+
+- `exercise-05/quarterly-review.md` — the one-page stakeholder-facing artefact, in the chapter 07 template shape: header line (specialist, sponsor, date, quarter), headline-number aggregate (MOVED THE NEEDLE only, in the chosen currency, with sensitivity band), four columns (SHIPPED, RETIRED, MOVED THE NEEDLE, DID NOT MOVE THE NEEDLE) with at least one entry per column, evidence appendix with links into `evidence-log/`, signed at the foot with the specialist's own name. One page. Not two.
+- `exercise-05/evidence-log/` — a folder of linked evidence snippets, one subfile per workflow (`iit-v2.4.md`, `votdb-v1.1.md`, `caeat-v1.3.md`, `sle-v1.2.md`, `wesd-v1.0.md` or equivalent). Each subfile is a compact condensed snippet — baseline-card excerpt, post-card excerpt where applicable, business-case excerpt with the signed sensitivity band, Q3 re-measurement log excerpt. Content can be condensed; the point is that evidence is LINKED from the one-pager, not asserted inside it.
+- `exercise-05/retire-decision-memo.md` — a one-page walkthrough of the retire decision on `sales-lead-enrichment v1.2`: the kill-threshold trigger quoted from the charter, the decision date, the sponsor sign-off path (how the retire was recorded in writing), and the graceful-retire plan in order — triggers disabled per [`mod-110` ch 04](../../mod-110-workflow-deployment-and-lifecycle/04-scheduling-and-trigger-pattern-selection.md), scheduled runs cleared from the platform execution queue, non-human credentials revoked per [`mod-109` ch 04](../../mod-109-workflow-guardrails-and-data-governance/04-non-human-identity-and-scoped-service-principal.md), runbook archived into the "retired workflows" section per [`mod-110` ch 05](../../mod-110-workflow-deployment-and-lifecycle/05-workflow-runbook-authoring.md), and a one-paragraph post-mortem on what the workflow was for, why it did not pay back, and what the specialist would require at charter-time next time to catch the same failure earlier.
+- `exercise-05/talking-points.md` — the 15-minute spoken-brief outline the specialist would deliver to the sponsor. Four blocks with time allocations that match chapter 07's inversion: 2 min on the headline number, 3 min on MOVED-THE-NEEDLE (brief, since it is the easy column), 7 min on DID-NOT-MOVE-THE-NEEDLE and RETIRED (the hard conversations, where the decisions land), 3 min on the next-quarter ask.
+- `exercise-05/next-quarter-ask.md` — a one-paragraph ask to the sponsor: what the specialist needs sponsor advocacy for in Q4 FY26. ONE concrete ask — a new workflow charter the sponsor signs, a pause on a platform decision that routes above the specialist's lane, a hiring ask the sponsor routes to the team manager — not a vague "more budget" or "more capacity".
+- `exercise-05/README.md` — a three-paragraph defence memo. Paragraph 1 summarises the composite starter in the learner's own words so a reader opening this exercise cold can resolve the portfolio without re-reading the scenario. Paragraph 2 names what the hard conversation (the retire plus the digest shortfall) taught the specialist about charter-time measurement discipline. Paragraph 3 names what the learner would adjust in the chapter-04 business cases going forward — specifically, which measurement instruments or kill thresholds would change based on what the digest workflow surfaced.
+
+## Steps
+
+1. **Read the composite starter twice** before writing anything. Summarise it in your own words in paragraph 1 of `README.md`. A learner who cannot restate the portfolio in their own words will author a review that does not survive the sponsor's questions.
+2. **Build the four-column skeleton** in `quarterly-review.md`, using the chapter 07 template verbatim. Header line first; headline-number placeholder second (you will compute it at step 8); the four column tables stubbed with the right columns per chapter 07; evidence appendix at the foot.
+3. **Populate the SHIPPED column** with `inbound-vendor-invoice-triage v2.4` and `vendor-onboarding-ticket-deflection-bot v1.1`. Link to the (hypothetical) signed business cases and baseline cards in `evidence-log/`; mark the post-cards as "pending Q+2" explicitly — do not fabricate a post-card the workflow has not had time to generate.
+4. **Populate the MOVED-THE-NEEDLE column** — `cash-application-exception-auto-triage v1.3` is the clean win. Report baseline median 48 hr vs latest median 16 hr, delta with the sensitivity band from the signed case, confounders (if any — the composite does not name confounders but the learner should disclose that the composite does not expose them; honest disclosure of what you do not know is chapter 07 discipline), status `on-track`, links into `evidence-log/`.
+5. **Populate the DID-NOT-MOVE-THE-NEEDLE column** — `weekly-exec-summary-digest v1.0`. The entry MUST decompose SHIFTED-not-SAVED per [chapter 03](../03-post-automation-time-measurement.md): baseline 4 hr/wk assembly, latest 2.5 hr/wk net after the review-and-correction pass absorbed part of the saving, gap 37% of projection. Category is `implementation-defect` or `model-fit-wrong` — the learner picks and defends — with a TIME-BOUND follow-up: re-scope the review step by end of Q4, matched-pair re-measure at the Q1 FY27 review, retire at Q2 FY27 if still flat.
+6. **Populate the RETIRED column** — `sales-lead-enrichment v1.2`, reason `did-not-pay-back`, kill threshold cited as "charter target <2.5% at Q+2 = retire trigger; Q3 re-measurement 2.4% = retire". Link to `retire-decision-memo.md` for the full retire-decision walkthrough.
+7. **Author `retire-decision-memo.md`** in order — kill-threshold trigger quoted from charter, decision date, sponsor sign-off path, then the graceful-retire mechanics in the order chapter 07 names them (triggers disabled → scheduled runs cleared → credentials revoked → runbook archived → post-mortem written). Each step names the chapter that owns that mechanic (`mod-110` ch 04, `mod-109` ch 04, `mod-110` ch 05) so a reviewer can resolve the discipline without re-reading this memo.
+8. **Compute the headline-number aggregate** across the MOVED-THE-NEEDLE column only — `cash-application-exception-auto-triage` is the only clean entry, so the aggregate is one workflow's delta plus its sensitivity band. Put the number AT THE TOP of the one-pager above the columns, followed by a one-sentence narrative tying to the sponsor's FY26 ask. Exclude the DID-NOT-MOVE entry from the aggregate; disclose the exclusion in the narrative so the sponsor can see the full accounting.
+9. **Draft `talking-points.md`** — the 15-minute brief. Watch the allocation: if your DID-NOT-MOVE-plus-RETIRED block is shorter than your MOVED block, your emphasis is inverted and the sponsor's trust discount factor stays wide. Chapter 07's claim is that trust compounds on the HARD columns, not the easy ones.
+10. **Draft `next-quarter-ask.md`** — one paragraph, one concrete ask, small enough the sponsor can agree in the meeting without needing to consult anyone else.
+11. **Walk the one-pager against chapter 07's "what NEVER survives the meeting" list** — vendor case studies pasted in, benchmark-only slides without this-workflow evidence, annualised-savings projections without re-measurement, retroactive OKR alignment. Audit each entry for these anti-patterns and strip anything that triggers them.
+12. **Write the three-paragraph `README.md` defence memo.** Paragraphs, not bullets. Paragraph 3 — what you would adjust in chapter-04 business cases going forward — is the paragraph that proves the exercise did more than fill a template.
+13. **Commit the lot and tag the commit `mod-111-ex-05`.**
+
+## Acceptance criteria
+
+- All FOUR columns of the quarterly review are populated. A review with an empty column fails.
+- At least ONE entry is in RETIRED. The composite starter forces this; a quarterly-review that retires nothing has not done the chapter 07 work.
+- At least ONE entry is in DID-NOT-MOVE-THE-NEEDLE. The composite starter forces this too; the digest workflow is the entry.
+- Every entry across all four columns has evidence LINKED, not just asserted. The `evidence-log/` folder is populated with at least one file per workflow in the portfolio (five files, one per workflow). A reviewer following a link from the one-pager must land on actual content, not a dead link.
+- The `retire-decision-memo.md` includes the full graceful-retire mechanics in order — triggers / scheduled runs / credentials / runbook / post-mortem — with each mechanic routed to its owning chapter.
+- NO vendor case studies, benchmark-only slides, or "annualised savings" projections appear in `quarterly-review.md`. A `grep` for `annualized` or `annualised` in the one-pager returns nothing.
+- NO numbers from prior quarters are reused without re-measurement. Every MOVED-THE-NEEDLE and DID-NOT-MOVE-THE-NEEDLE entry cites a Q3 FY26 re-measurement, even if the specialist expected the number to be unchanged.
+- The `quarterly-review.md` is signed at the foot with the specialist's own name. A review someone else could have authored on the specialist's behalf fails chapter 07's "the specialist OWNS the artefact" test.
+
+## What good looks like
+
+- A sponsoring VP reading `quarterly-review.md` could, in under two minutes, name the headline number, the one hard conversation (the retire), and the one ambiguous workflow (the digest), and could sign off on the next-quarter ask without further discussion. The one-pager survives being forwarded to the sponsor's own leadership without the specialist in the room.
+- `retire-decision-memo.md` reads as a confident clinical retirement, not an apology. The kill threshold was signed at charter; the Q3 number came in below; the retire is on the record. The post-mortem names what the specialist would require at charter-time next cohort without defensiveness about the current workflow.
+- The DID-NOT-MOVE entry EXPLICITLY decomposes SHIFTED-not-SAVED per chapter 03 — the honest story of the digest workflow is "time moved from assembly to review rather than disappearing", and that story is in the entry rather than in a follow-up conversation after the sponsor asks.
+- The `talking-points.md` allocates MORE time to the hard columns than to the easy ones. A specialist whose brief spends 10 minutes on MOVED-THE-NEEDLE and 2 minutes on RETIRED has their emphasis inverted; the sponsor's trust is earned in the 7-minute block on the hard columns, not the 3-minute block on the headline.
+- The next-quarter ask is concrete and small enough the sponsor can agree in the meeting without routing above themselves — a specific advocacy ("sign this one charter at the next 1:1"), a specific pause ("hold the platform-consolidation decision for one quarter while I measure"), or a specific hiring ask that routes to the team manager — not a vague "more budget".
+- The README's paragraph 3 names a SPECIFIC adjustment to the chapter-04 business-case template — a new field on the baseline card, a tighter kill-threshold phrasing, a mandatory decomposition of baseline time into assembly-versus-review-versus-correction before the case is signed — not a generic "I'd measure more carefully".
+
+## Stretch goals
+
+- **Produce a three-slide companion deck** matching the one-pager. Slide 1 is the headline and MOVED-THE-NEEDLE; slide 2 is RETIRED and DID-NOT-MOVE-THE-NEEDLE (the hard page); slide 3 is the next-quarter ask. The sponsor may prefer slides to prose; forcing the compression surfaces which of your prose claims survive without their surrounding paragraph.
+- **Pre-compute the Q4 FY26 quarterly review entries for the two Q3-shipped workflows** — `inbound-vendor-invoice-triage v2.4` and `vendor-onboarding-ticket-deflection-bot v1.1` — as stubs, with the measurement-instrumentation requirements the Q4 review will need. Drafting the entries NOW surfaces missing measurement instrumentation on the already-shipped workflows and is the chapter 07 forward-register discipline made concrete.
+- **Draft an email to the TEAM MANAGER** (level 40, `ai-augmented-team-manager`) requesting a 20-minute follow-up after the sponsor meeting to discuss how this review rolls up into the team-scope quarterly per [chapter 08](../08-lane-boundaries-ai-augmented-team-manager-and-ai-enablement-lead.md). The email is the handoff from sponsor-scope into team-scope rollup and respects the lane boundary — the specialist does not front-door the team manager's leadership on the specialist's own numbers.
+- **Author a one-page "lessons for next quarter's intake" memo** — what the specialist would require at charter-time for the next cohort of workflows based on what the digest workflow taught about SHIFTED-not-SAVED time. The memo is addressed to the specialist themselves for Q4 FY26 intake, not to the sponsor; it is the private counterpart to the public post-mortem.
+- **Role-play the sponsor meeting with a peer** playing the sponsor. Record the sponsor's three sharpest questions (what is more plausibly true, that the digest workflow is implementation-defect or model-fit-wrong? why did you not catch the kill-threshold miss at Q+1 instead of Q+2? what would you require at charter-time to prevent the next SHIFTED-not-SAVED outcome?) and your counters. Append them to `README.md` under a fourth paragraph headed "Sponsor stress-test". A review that survives a peer stress-test survives the real meeting.
