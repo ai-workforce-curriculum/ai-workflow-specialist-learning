@@ -66,7 +66,7 @@ result = agent.invoke(
 decision: TriageDecision = result["structured_response"]
 ```
 
-<!-- needs-research: Confirm the exact import paths, parameter names (`prompt` vs `state_modifier`, `response_format` shape) and `structured_response` key on the version of LangGraph pinned at date of use. The library has renamed these between 0.x releases. -->
+The parameter and key names above match the current LangGraph prebuilt `create_react_agent` ([source](https://github.com/langchain-ai/langgraph/blob/main/libs/prebuilt/langgraph/prebuilt/chat_agent_executor.py)); the library has renamed these between 0.x releases, so re-verify against the version pinned at date of use.
 
 That single configuration carries every lever the specialist defends. The tool list is two tools (both pre-existing). The state shape is implicit in the pre-built graph plus the explicit `response_format` (the downstream contract). The termination condition is "the model emits a response matching `TriageDecision` with no pending tool call, OR the recursion limit fires". The cost / step cap is `recursion_limit=10`. Everything else — the actual ReAct loop, the message accumulation, the tool-dispatch node — is prebuilt and the specialist does not touch it.
 
@@ -92,7 +92,7 @@ LangGraph's `create_react_agent` manages a default state shape — a list of mes
 
 The prebuilt agent terminates when the model emits a response with no pending tool call (if `response_format` is set, that response has to match the schema). On top of that, the specialist configures two external bounds through the invocation `config`.
 
-- **`recursion_limit`.** The hard cap on the number of super-steps (one model-and-tool-batch iteration = one super-step) the graph will execute. Default is 25; the specialist sets a tighter value based on the task's expected shape. A triage agent doing one knowledge lookup and one record read should have a recursion limit near 4-6, not 25. When the limit fires, LangGraph raises `GraphRecursionError`; the specialist's workflow has to catch it and route to a human-escalation branch. <!-- needs-research: confirm `GraphRecursionError` is the exact exception name on the pinned version; it has been renamed historically. -->
+- **`recursion_limit`.** The hard cap on the number of super-steps (one model-and-tool-batch iteration = one super-step) the graph will execute. Default is 25; the specialist sets a tighter value based on the task's expected shape. A triage agent doing one knowledge lookup and one record read should have a recursion limit near 4-6, not 25. When the limit fires, LangGraph raises `GraphRecursionError` (defined in [`langgraph.errors`](https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/errors.py)); the specialist's workflow has to catch it and route to a human-escalation branch.
 - **An explicit exit tool when the loop needs to stop on an unusual condition.** Define a `finish_with_escalation` tool that captures why the agent is bailing out; teach the model in the system prompt to call it when it cannot resolve the task. The prebuilt loop stops when a tool call returns a terminal structured result, so the exit tool becomes the deterministic stop path.
 
 A production rule of thumb: every agent-as-step has both bounds set explicitly. If the specialist cannot defend "what happens when this agent cannot complete the task", they have not configured termination.
@@ -123,7 +123,7 @@ result = agent.invoke(
 )
 ```
 
-<!-- needs-research: Confirm the callback hook name (`on_llm_end`), the `llm_output` structure, and the shape of `token_usage` on the current LangChain / LangGraph release. These have shifted between 0.1, 0.2, and 0.3. -->
+The hook name, `response.llm_output`, and the `token_usage` dict shape above match the current `langchain-core` [`BaseCallbackHandler`](https://github.com/langchain-ai/langchain/blob/master/libs/core/langchain_core/callbacks/base.py) and `LLMResult` schema; newer chat-model providers increasingly surface usage on `AIMessage.usage_metadata` as well, so re-verify against the release pinned at date of use.
 
 The callback runs after every LLM invocation inside the graph; when the accumulated token count crosses the budget, the callback raises, the graph aborts, and the workflow routes to the fallback branch. Token count is a proxy for cost — the specialist translates it to dollars using the model's pricing sheet and sets the budget against the per-invocation cost envelope the workflow was scoped against. Chapter 06 is the catalogue of bounds; this one is the single cheapest bound to wire.
 
@@ -131,7 +131,7 @@ The callback runs after every LLM invocation inside the graph; when the accumula
 
 The agent object above is a Python callable. The workflow platform ([`mod-103`](../mod-103-low-code-ai-orchestration-platforms)) calls it the same way it calls any other code node.
 
-- **On n8n:** a Code node (JavaScript / Python) imports the agent factory and invokes it on the incoming item. Return the structured output; downstream nodes branch on `category`. <!-- needs-research: confirm Python support in current n8n Code node; n8n's Python support shipped as a beta and may have moved. -->
+- **On n8n:** a Code node (JavaScript or native Python via task runners, stable as of n8n 2.0 — see [n8n docs](https://docs.n8n.io/code/code-node/)) imports the agent factory and invokes it on the incoming item. Return the structured output; downstream nodes branch on `category`.
 - **On Make / Zapier:** the agent runs behind an HTTP endpoint the specialist stands up (an FastAPI or Flask wrapper around the agent); the platform calls the endpoint and branches on the JSON response.
 - **On Power Automate / Logic Apps:** the agent runs behind an HTTP endpoint or as an Azure Function the flow invokes.
 - **On Copilot Studio:** chapter 03 is the deep dive; Copilot Studio has a native agent surface and the LangGraph agent is often invoked from inside a Power Automate action the Copilot Studio agent calls.
