@@ -10,7 +10,7 @@ The `ai-workflow-specialist` role (level 25) ships workflows on platforms other 
 2. **The abstraction is the right altitude.** Nodes, connections, and JSON items. No framework code to own (that is `agentic-ai-engineer` territory), but also no fully managed black box — you can read the workflow definition, diff it, and reason about it.
 3. **The escape hatches are real.** When a native node does not exist, the HTTP Request node and the Code node together cover almost any REST API or data transform you need. You are not stuck waiting for a vendor to ship a connector.
 
-The posture choice that frames everything else is **self-hosted vs n8n Cloud**. Self-hosting (Docker, Kubernetes, or the desktop app for development) means your team owns the database, the encryption key, the logs, and the uptime. n8n Cloud means n8n Inc. owns operation but your data flows through their tenancy. The licence is "fair-code" (Sustainable Use Licence), not OSI-open-source — relevant for `mod-109` governance questions but not for day-to-day building. <!-- needs-research: verify current licence name and self-hosting restrictions as of late 2026 -->
+The posture choice that frames everything else is **self-hosted vs n8n Cloud**. Self-hosting (Docker, Kubernetes, or the desktop app for development) means your team owns the database, the encryption key, the logs, and the uptime. n8n Cloud means n8n Inc. owns operation but your data flows through their tenancy. The licence is "fair-code" (the [Sustainable Use Licence](https://docs.n8n.io/sustainable-use-license/)), not OSI-open-source — self-hosting for your own internal business purposes is in-bounds, but reselling n8n as a service or embedding it in a paid product requires a separate commercial agreement. Relevant for `mod-109` governance questions but not for day-to-day building.
 
 ## Trigger shapes: how a workflow starts
 
@@ -27,7 +27,7 @@ Three practical notes. First, the **Webhook** trigger exposes a Test URL (used w
 
 ## The LLM node: where the model lives
 
-n8n ships dedicated nodes for major providers (OpenAI, Anthropic, Google, Mistral, Cohere, etc.) and a family of **LangChain-flavoured** nodes under the AI category — AI Agent, Basic LLM Chain, and tool nodes that plug into the Agent. <!-- needs-research: exact list of LangChain nodes and their stability status in n8n late 2026; the AI node family has been evolving rapidly -->
+n8n ships dedicated nodes for major providers (OpenAI, Anthropic, Google, Mistral, Cohere, etc.) and a family of **LangChain-flavoured** nodes under the AI category — AI Agent, Basic LLM Chain and other chain types, plus sub-nodes for chat models, memory backends, tools, vector stores, retrievers, embeddings, and output parsers. The exact catalogue and the stability status of individual nodes change with every release — check the [LangChain in n8n](https://docs.n8n.io/build/integrate-ai/langchain-in-n8n) docs for the current list before you build.
 
 For a plain "call the model and get text or JSON back" step, three node choices come up repeatedly:
 
@@ -46,7 +46,7 @@ n8n passes data between nodes as an array of **items**. Each item is an object w
 The three data-shaping nodes you will reach for constantly:
 
 - **Set node** (also surfaced as **Edit Fields** in newer UI). Add, rename, or remove fields on each item. Supports expressions: `{{ $json.email.subject }}` references the `subject` field on the incoming item's `email` object. Use this for 80% of shaping work — it is readable in the diff.
-- **Code node.** JavaScript (and Python in recent self-hosted builds <!-- needs-research: confirm Python support status and whether it is cloud or self-host only in late 2026 -->). Two modes: "Run Once for All Items" (you get `items` as an array and return an array) and "Run Once for Each Item" (you get `item` and return one item). Use this when a Set node would require more than two or three nested expressions.
+- **Code node.** JavaScript, plus Python (still beta and self-host-only — Python mode is not available on n8n Cloud). Two modes: "Run Once for All Items" (you get `items` as an array and return an array) and "Run Once for Each Item" (you get `item` and return one item). Use this when a Set node would require more than two or three nested expressions.
 - **Merge node.** Combines two input streams by position, by key, or as append. Useful after a branch where you want to stitch the two paths back together.
 
 The core expression idioms:
@@ -103,7 +103,7 @@ n8n stores credentials in its database, encrypted with an instance-level **encry
 Two ways to supply the secret itself:
 
 - **UI-entered.** The operator pastes the API key into the n8n editor. Encrypted, stored in DB, scoped to the credential record.
-- **Environment-variable-backed.** For self-host, credentials can reference env vars via the `$env` expression (e.g., an HTTP Request Generic Credential whose "value" field is `{{ $env.OPENAI_API_KEY }}`). This keeps secrets out of the DB entirely and makes rotation a redeploy. <!-- needs-research: confirm which credential types support $env expressions in the value field as of late 2026 -->
+- **Environment-variable-backed.** For self-host, credential fields that accept expressions can reference env vars via the `$env` expression (e.g., an HTTP Request Generic Credential whose "value" field is `{{ $env.OPENAI_API_KEY }}`). This keeps secrets out of the DB entirely and makes rotation a redeploy. Expression support varies by credential type and field — confirm against the docs for the specific credential you are configuring.
 
 `mod-109` covers the governance layer — approved credential types, separation of production and development instances, rotation policies, audit logging. For this chapter it is enough to know where the secret physically lives.
 
@@ -117,7 +117,7 @@ Team patterns that work:
 - **PR-review the JSON diff.** Reviewers look at added/removed nodes, changed expressions, and changed credential references. This is where the diff gets ugly: reordering nodes in the editor shifts coordinates (noise), and adding a node mid-flow renumbers IDs (more noise). The practical move is to review the editor's visual diff side-by-side with the JSON diff, not the JSON alone.
 - **Environments via import.** Promote a workflow from dev to prod with `n8n import:workflow --input=./workflows/foo.json` on the target instance. Credentials in prod are created once, out-of-band.
 
-n8n Cloud makes self-service export/import available but the "export on save" automation story is weaker because you do not own the host filesystem; teams on Cloud typically export manually at review points. <!-- needs-research: confirm current n8n Cloud capabilities for programmatic export and any native Git integration -->
+n8n Cloud makes self-service export/import available but the "export on save" automation story is weaker because you do not own the host filesystem; teams on Cloud typically export manually or via the REST API at review points. Native Source Control (direct Git repository integration with branch-based environments) is an Enterprise-tier feature — Community and lower Cloud tiers rely on manual export or an API-driven export workflow.
 
 A handful of conventions that make JSON review tolerable:
 

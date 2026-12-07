@@ -24,7 +24,7 @@ does not nest cleanly. n8n handles batches well too, but demands more mental
 model for a business-adjacent builder. Make's canvas makes the batch shape
 *obvious*, which matters when you hand the scenario to an ops lead to own.
 
-Where Make loses: no self-hosted edition <!-- needs-research: confirm Make has no OSS/self-hosted option as of 2026 — check make.com/en/pricing and compare vs. n8n Community Edition -->,
+Where Make loses: no self-hosted edition — Make is cloud-only on vendor-managed infrastructure, in contrast to n8n's self-hostable Community Edition,
 weaker inline code than n8n's Code node, and agent primitives newer and less
 mature than what `agentic-ai-engineer` peers get in code-first stacks. If the
 workflow is agent-shaped (see [mod-107](../mod-107-agent-configuration-in-workflows/)),
@@ -41,7 +41,7 @@ Five terms do most of the work on the Make canvas:
 - **Connection**: an authenticated credential, reusable across modules and
   scenarios.
 - **Operation**: Make's unit of billable work; each module run on a piece of
-  data consumes one. *Operations scale with bundles.* <!-- needs-research: confirm current operation-counting rules at make.com/en/help — specifically how iterators, aggregators, and filters are counted -->
+  data consumes one. *Operations scale with bundles.* The iterator and the aggregator each count as one operation per scenario run (not per bundle emitted); each inner-loop module counts once per iteration; a filter that rejects a bundle stops downstream modules from running on it. Confirm specifics against the [Make help centre](https://help.make.com/) before projecting cost.
 - **Bundle**: one item of data flowing between two modules. A Sheets module
   emitting 50 rows puts 50 bundles on the wire.
 
@@ -64,8 +64,8 @@ Two patterns worth knowing:
 - **Fallback route.** Mark one route as the fallback and it runs only when
   no other route matches — the Make idiom for a default-case branch.
 
-Routers do not spawn parallel execution threads — they execute routes in
-order. Worth knowing when you think you have concurrency and you do not. <!-- needs-research: verify route execution ordering and whether scenarios have any native parallel-execution options in current Make -->
+Routers do not spawn parallel execution threads — Make processes routes
+sequentially, top to bottom, as documented in the [Make router help page](https://help.make.com/router). Worth knowing when you think you have concurrency and you do not.
 
 ## Iterators and aggregators: the signature AI-workflow pair
 
@@ -94,8 +94,7 @@ exposing several actions against the OpenAI API:
   prompt work readable on the canvas.
 - **Create an Embedding** — text to vector for vector-store or RAG patterns
   (see [mod-106](../mod-106-rag-as-a-workflow-step/)).
-- **Assistants API actions** — create/run threads against OpenAI Assistants,
-  Make's main agent-shaped primitive. <!-- needs-research: verify current state of the Make OpenAI Assistants actions and whether they still map to OpenAI's Assistants API or have moved to the Responses API -->
+- **Assistants / Responses actions** — Make historically shipped Assistants-API actions, but OpenAI [sunset the Assistants API on 26 August 2026](https://developers.openai.com/api/docs/guides/migrate-to-responses) in favour of the Responses API. At time of writing Make's native OpenAI module does not yet expose a first-class Responses action, so agent-shaped work on Make typically goes through the generic HTTP module pointed at `/v1/responses`. Check the OpenAI module changelog before relying on a native action.
 
 The API key lives on the **connection**, not the module — one OpenAI
 connection powers every OpenAI module in every scenario. For tenant-isolated
@@ -150,8 +149,7 @@ deployments do not surprise you:
 - **IDs shift on import.** Module, connection, and data-store IDs regenerate
   on import; anything that references them by ID must be re-pointed.
 - **Connections need per-tenant re-bind.** Blueprints reference connections by
-  ID; after import you manually rebind each connection. No bulk connection-swap
-  primitive. <!-- needs-research: verify whether Make has added a bulk connection remap feature in a recent release -->
+  ID; after import you manually rebind each connection. Make documents a [blueprint-based remap pattern](https://help.make.com/replace-connections-across-multiple-modules) using a `replace` function keyed on `__IMTCONN__` to swap IDs across many modules, but there is no one-click UI for "swap connection X for Y across every scenario."
 - **Secrets are not in the blueprint.** API keys live on connections, which
   are not exported — the right security posture, a mild operational tax.
 
@@ -188,9 +186,9 @@ secondary fallback, anything that still fails lands in the sheet as
 digest still posts, noting the failure count. Governance intact, batch
 complete, humans in the loop.
 
-Operations cost is roughly schedule + sheets-read + 50 * (OpenAI + sheets-write
+Operations cost is roughly schedule + sheets-read + iterator + 50 * (OpenAI + sheets-write
 + conditional Slack DM) + aggregator + Slack post — on the order of ~155
-operations per 50-lead day, plus retries. <!-- needs-research: confirm iterator and aggregator operation-count rules; the above estimate assumes each inner module per iteration counts as one operation -->
+operations per 50-lead day, plus retries. Make counts each inner-loop module once per iteration, with the iterator and aggregator themselves adding one operation each per scenario run.
 Track it in your [mod-111](../mod-111-roi-and-productivity-measurement/) ROI
 model — batch AI workflows are operations-linear-in-batch-size, which you
 need to know before promising a stakeholder "we can run this hourly."

@@ -27,7 +27,7 @@ An agent in Copilot Studio is not a single LLM prompt. It is a composition of:
 - **Knowledge** — grounding sources for generative answers.
 - **Plugins / Actions** — ways to reach out to external systems.
 - **Channels** — where users actually talk to the agent.
-- **Generative orchestration** — the layer that decides, for any given user turn, whether to run a Topic, answer from Knowledge, or call an Action. <!-- needs-research: confirm exact UI naming and whether "generative orchestration" vs "generative mode" / "boost" is the current product terminology in late 2026; Microsoft renamed this area at least once since launch -->
+- **Generative orchestration** — the layer that decides, for any given user turn, whether to run a Topic, answer from Knowledge, or call an Action. Microsoft's current docs on [orchestrating agent behaviour with generative AI](https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions) use "generative orchestration" (vs "classic orchestration") as the setting name; the older "generative mode" / "boost" wording has mostly been retired.
 
 Your job as the specialist is to configure these pieces. You are not writing the orchestration engine, and you are not fine-tuning the underlying model — that is firmly out-of-lane (see `agent-platform-engineer` for platform-level work, and `agentic-ai-engineer` or `applied-ai-engineer` for custom orchestration).
 
@@ -43,22 +43,23 @@ Trigger phrases are matched by the platform's intent model; you do not have to e
 
 For the long tail of utterances that are not worth authoring a Topic for, Copilot Studio can generate answers grounded in a set of **Knowledge sources**. Supported sources typically include:
 
-- SharePoint sites,
+- SharePoint sites and OneDrive for Business,
 - public websites (where allowed by policy),
-- Dataverse tables,
+- Dataverse tables (with reasoning over text / file columns),
 - documents uploaded directly to the agent,
-- and additional enterprise sources through connectors. <!-- needs-research: confirm the exact supported Knowledge source list in late 2026 — Microsoft has added Graph connectors, Fabric, and others over time -->
+- Microsoft Fabric (via Fabric IQ), and
+- enterprise systems such as Salesforce, ServiceNow, and Azure SQL reached through Microsoft Graph connectors and Power Platform connectors. See the current [Copilot Studio knowledge sources summary](https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio) for the authoritative, up-to-date list.
 
 When a user utterance does not match a Topic trigger (or matches weakly), the generative layer retrieves from the configured Knowledge sources and composes an answer with citations. This is RAG as a managed capability — you do not operate the retriever or the embeddings pipeline. That is a positive: less code to own. It is also a limit: when the retrieval quality is wrong, you tune it by shaping the Knowledge sources (scoping a SharePoint site, excluding folders, uploading a cleaner document) rather than by rewriting a retriever. Deeper RAG design is covered in mod-106.
 
 ### Plugins and Actions: reaching the backend
 
-The extensibility layer is where your agent stops being a chatbot and starts doing work. In Copilot Studio this goes under the Plugins / Actions heading, and it covers:
+The extensibility layer is where your agent stops being a chatbot and starts doing work. Copilot Studio has recently rebranded this surface as **Tools** (what older docs called "Actions"), grouped alongside **Skills** (reusable task instructions) and **Agents** (higher-order orchestrators). The practical shapes you will still assemble are:
 
-- **Connector actions** — direct calls to Microsoft and third-party connectors (the same catalogue Power Automate uses).
-- **Power Automate flows as actions** — a cloud flow exposed to the agent, with inputs and outputs typed so the orchestrator can call it.
-- **Prompt actions** — an AI Builder GPT prompt callable as a step.
-- **Newer plugin shapes** — including Microsoft 365 Copilot plugins and Dataverse-defined actions. <!-- needs-research: confirm current plugin taxonomy and naming in Copilot Studio late 2026; the plugin / connector / action boundary has shifted multiple times -->
+- **Connector-based tools** — direct calls to Microsoft and third-party connectors (the same catalogue Power Automate uses).
+- **Power Automate flows as tools** — a cloud flow exposed to the agent, with inputs and outputs typed so the orchestrator can call it.
+- **Prompt tools** — an AI Builder prompt callable as a step.
+- **MCP and API plugins** — including Microsoft 365 Copilot plugins and Dataverse-defined actions. Expect the exact naming to continue shifting; the [Copilot Studio tools / plugin overview](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-plugins) is the authoritative source.
 
 Authentication for these actions is a decision you make once and reuse. Connections can be made on behalf of the end user (so the HRIS call runs as the asking employee) or with a service-account identity. The former preserves per-user authorization in the downstream system; the latter simplifies setup but pushes the authorization decision into your flow. Mark this clearly in your design doc — security review will ask.
 
@@ -84,7 +85,7 @@ Actions chain together connector calls, data transforms, loops (`Apply to each`)
 
 The connector catalogue is the real reason Power Automate wins platform bake-offs inside Microsoft shops. There are hundreds of certified connectors — SaaS systems, databases, protocol-level connectors like HTTP, and Microsoft-first connectors for SharePoint, Dataverse, Teams, Outlook, and so on. Each connector has:
 
-- a **licence implication** — standard connectors are included in most Power Automate licensing, premium connectors require premium seats or per-flow licensing, <!-- needs-research: confirm current Power Automate licensing SKU names and premium-connector boundary in late 2026 -->
+- a **licence implication** — standard connectors (SharePoint, Outlook, Teams, and other Microsoft-first endpoints) are included with most Microsoft 365 / Dynamics 365 licences, while premium connectors (Salesforce, SAP, Oracle, ServiceNow, SQL Server, HTTP, custom APIs) require a Power Automate Premium per-user plan or a per-flow Process licence; confirm current [Power Automate licence types](https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types) against Microsoft's docs before costing,
 - a **DLP classification** — assigned by your tenant's Purview policies (more below),
 - and an **authentication model** — the connection the flow runs under.
 
@@ -92,7 +93,7 @@ Before you design a flow, know which connectors you will use, know their licence
 
 ### AI Builder and the GPT prompt action
 
-AI Builder is the AI capabilities layer inside Power Platform. For this role, the single most important AI Builder action is the **GPT prompt action** — formerly surfaced as "Create text with GPT" <!-- needs-research: confirm current name of the GPT prompt action in Power Automate / AI Builder in late 2026; the action was renamed at least once and now sits alongside the Prompt Builder experience --> — which lets you drop a configured prompt into a flow as a step.
+AI Builder is the AI capabilities layer inside Power Platform. For this role, the single most important AI Builder action is **Run a prompt** (renamed from the earlier "Create text with GPT using a prompt" in 2025 — older material still references the old name) — which lets you drop a prompt authored in the Prompt Builder experience into a flow as a step. See Microsoft's docs on [using your prompt in Power Automate](https://learn.microsoft.com/en-us/ai-builder/use-a-custom-prompt-in-flow).
 
 The pattern is: previous actions produce structured data (a row from a database, a payload from an HTTP call, text extracted from a document); the prompt action takes that data as input, runs a defined prompt, and emits text (or JSON if you prompt for it). You iterate on the prompt in the Prompt Builder-style authoring experience and then reuse it across flows. Prompt engineering for this shape is covered in depth in mod-105.
 
@@ -118,11 +119,11 @@ Observability patterns for low-code workflows are covered more fully in mod-108;
 
 The governance layer is where a lot of Copilot Studio and Power Automate builds die quietly in review, so treat this as a design-time concern, not a pre-launch one.
 
-Microsoft Purview Data Loss Prevention (DLP) policies classify every connector in the tenant into one of (at minimum) three buckets: **Business**, **Non-business**, and **Blocked**. The tenant admin chooses the classification per connector per environment. A flow or agent that uses connectors from both Business and Non-business groups is **blocked** — it will not save, publish, or run. <!-- needs-research: confirm whether Purview DLP for Power Platform still uses the Business / Non-business / Blocked terminology verbatim in late 2026, and whether additional AI-specific groups have been added -->
+Microsoft Purview Data Loss Prevention (DLP) policies classify every connector in the tenant into one of three buckets: **Business**, **Non-business**, and **Blocked** (see Microsoft's [connector classification docs](https://learn.microsoft.com/en-us/power-platform/admin/dlp-connector-classification)). The tenant admin chooses the classification per connector per environment. A flow or agent that uses connectors from both Business and Non-business groups is **blocked** — it will not save, publish, or run. Note that Microsoft began rolling out **Advanced Connector Policies** (reaching GA in June 2026) as a stricter allowlist-based alternative to the classic three-bucket model; some tenants will have both layers active at the same time.
 
 On top of the classic DLP model, Microsoft has layered AI-specific governance:
 
-- **Data Security Posture Management (DSPM) for AI** — tenant-level visibility and policy surfaces aimed at Copilot and Copilot Studio behaviour, including prompt and response inspection, oversharing detection, and risk reporting. <!-- needs-research: confirm DSPM for AI product naming, feature scope, and whether it is GA vs preview in late 2026 -->
+- **Data Security Posture Management (DSPM) for AI** — tenant-level visibility and policy surfaces aimed at Copilot and Copilot Studio behaviour, including prompt and response inspection, oversharing detection, and risk reporting. Microsoft merged the previously separate DSPM and DSPM for AI experiences into a single unified **DSPM** solution in 2026 (worldwide GA by around April–May 2026); the classic variants are being retired. See Microsoft Purview's [DSPM for AI docs](https://learn.microsoft.com/en-us/purview/ai-m365-copilot) for the current scope.
 - **Copilot-specific Purview policies** — policies that govern what Copilot agents can access, log, and share.
 
 The specialist's deployment lane is to **build on the compliant side of the policy**. Concretely:

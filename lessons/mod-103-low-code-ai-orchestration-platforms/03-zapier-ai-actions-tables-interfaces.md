@@ -33,7 +33,7 @@ The specialist discipline: keep the Zap readable by a sponsor. If adding one mor
 - **"AI by Zapier" / Copilot-style helpers.** Zapier ships first-party AI features that help you build Zaps (natural-language step suggestions, field mappings). These are a productivity aid for the builder — they are not where your runtime inference happens. Do not confuse "the AI that built my Zap" with "the AI running inside my Zap."
 - **Code by Zapier** (Python or JavaScript). The escape hatch. You can call a model API directly, do custom parsing, or run logic that does not fit a connector. Use sparingly; a Zap whose logic lives mostly inside one Code step is a Zap that has outgrown Zapier.
 
-The prompt-in-step pattern you will use most: a native AI connector step with a prompt template that interpolates fields from upstream steps (ticket subject, customer tier, product line), returns structured output (JSON or a known-format string), and feeds a Formatter or Filter step that gates the next action on the model's answer. This is the same prompt-engineering discipline covered in `mod-105`; the platform-specific part is that your template lives in a step configuration pane, not in code, and you cannot easily version it with git. <!-- needs-research: current Zapier mechanisms for versioning or exporting Zap definitions as code, including any beta/API-only paths -->
+The prompt-in-step pattern you will use most: a native AI connector step with a prompt template that interpolates fields from upstream steps (ticket subject, customer tier, product line), returns structured output (JSON or a known-format string), and feeds a Formatter or Filter step that gates the next action on the model's answer. This is the same prompt-engineering discipline covered in `mod-105`; the platform-specific part is that your template lives in a step configuration pane, not in code, and the UI-authored Zap cannot be easily versioned in git. (Zapier does ship a [Platform CLI](https://docs.zapier.com/integrations/build-cli/overview) for authoring custom *integrations* in code, and a newer "Next Gen Zaps in code" path via the [`@zapier/zapier-durable` SDK](https://docs.zapier.com/sdk/build-a-zap-in-code), but these are separate authoring surfaces, not an export path for UI-built Zaps.)
 
 ## Zapier Tables: the lightweight row store
 
@@ -48,7 +48,7 @@ Use Tables when:
 Do _not_ use Tables for:
 
 - **Relational data** that needs joins. Tables are not a relational database; if two tables need to join on a key, the join lives in your Zap logic, which is fragile and slow.
-- **High volume.** Row counts in the thousands are fine; row counts where you would reach for an index are not. <!-- needs-research: current published row/size/throughput limits for Zapier Tables per plan -->
+- **High volume.** Row counts in the thousands are fine; row counts where you would reach for an index are not. Published plan caps are in the range of thousands on Free, hundreds of thousands on paid plans, and higher on Team / Enterprise — confirm current numbers against Zapier's pricing page before committing.
 - **Transactional writes** across multiple rows. There is no multi-row transaction primitive you should rely on.
 
 The specialist's signal, worth memorizing: _if two tables need to join on a key, or if a table is heading past a few thousand rows, step out to a real database_ (Postgres, Airtable with care, or a warehouse). That conversation is often the first time the sponsor meets `applied-ai-engineer` or an adjacent data role.
@@ -74,7 +74,7 @@ The `mod-101` chapter 04 definition applies: if it is becoming an application, t
 A short mental checklist you can run before committing a workflow to Zapier, or when deciding whether to port one off:
 
 - **Branching depth.** One or two Paths is fine. Three or more nested Paths, especially with shared tail logic, is where readability and debuggability fall apart. Port to n8n (code-friendly branches) or Make (visual routers with scenarios) — see [chapter 02](02-n8n-end-to-end.md) and [chapter 04](04-make-openai-scenario-templating.md).
-- **Long-running steps.** Synchronous waits, polling an external API until it returns, or a step that routinely takes minutes. Zapier's execution model is not built for this; you will hit timeouts and retry semantics that are not what you want. <!-- needs-research: current Zapier per-step and per-Zap execution time limits by plan -->
+- **Long-running steps.** Synchronous waits, polling an external API until it returns, or a step that routinely takes minutes. Zapier's execution model is not built for this; the default action-step [timeout is 30 seconds](https://docs.zapier.com/platform/build/troubleshoot-action-timeouts), Code by Zapier can be extended on paid plans up to ten minutes, and the end-to-end Zap (plus any sub-Zaps) is bounded by a platform-level window on the order of a few minutes. You will hit timeouts and retry semantics that are not what you want long before the workflow finishes.
 - **Per-run cost at volume.** Zapier prices on tasks/steps per run. A ten-step Zap running a hundred thousand times a month is a very different cost conversation than a three-step Zap running a thousand times. Model the cost from your `mod-102` baseline before committing.
 - **Code step gravity.** When the Code by Zapier step is doing more of the real work than any no-code step, you are writing software in a config pane. Move it.
 - **Complex data transformation.** Reshaping, joining, or enriching data across many sources belongs in a pipeline tool or a real codebase, not a chain of Formatter steps.
@@ -89,8 +89,8 @@ Capabilities you should expect to exist in some form, without claiming specific 
 
 - **Task history / logs** — per-Zap, per-run visibility into step inputs and outputs. This is your primary debugging surface and the raw material for `mod-108` observability.
 - **Team / shared folders** — grouping Zaps under a workspace with multiple editors.
-- **SSO and audit features** at higher tiers. <!-- needs-research: specific SSO, audit log retention, and role-based access control features and which Zapier plans include them -->
-- **Data retention and region controls.** <!-- needs-research: current Zapier data residency options and retention windows for task history -->
+- **SSO and audit features** at higher tiers. SAML SSO, SCIM user provisioning, Super Admin roles, and extended audit-log retention are Enterprise-tier capabilities; confirm the current entitlement list against Zapier's [security and compliance page](https://zapier.com/security-compliance) for the specific plan you are on.
+- **Data retention and region controls.** Task history is retained for a plan-dependent window (on the order of weeks to months), and EU data residency is available on certain higher-tier business plans; Enterprise exposes custom retention policies. These change — verify against Zapier's current documentation before putting a regulated workflow into production.
 
 The specialist's discipline, not Zapier-specific but worth restating: shared credentials in a shared instance is a governance footgun. Before putting a Zap into production, confirm with the platform owner (`agent-platform-engineer`) who can see the connector's secrets, who can edit the Zap, and where the task history is retained.
 
