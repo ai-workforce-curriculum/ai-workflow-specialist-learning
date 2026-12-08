@@ -30,24 +30,24 @@ Four options the specialist will realistically evaluate. Each has a tagging surf
 A multi-provider gateway with a virtual-key abstraction (one Portkey key fronts many provider keys), per-call metadata tags, workspaces for team-level isolation, routing and fallback across providers, and a guardrails layer. The metadata-tag surface is the primary hook for workflow / team / user attribution; tags pass as a header or as an SDK argument and roll up in the dashboard.
 
 - Docs: <https://portkey.ai/docs>
-- Pricing model: tiered SaaS with a self-hosted enterprise option. <!-- needs-research: confirm current Portkey pricing tiers, free-tier limits, and self-hosted / enterprise availability at date of use. -->
-- Tagging surface: per-call `metadata` dict / header; dashboard groups and filters by any tag. <!-- needs-research: confirm current Portkey metadata-tag API shape (SDK argument vs header name) and dashboard filter capabilities at date of use. -->
+- Pricing model: tiered SaaS (a free developer tier capped on log volume, a paid production tier, and a custom-priced enterprise tier with SSO / RBAC / SOC 2 / HIPAA) with a self-hosted enterprise option; re-check current limits at https://portkey.ai/pricing before planning around them.
+- Tagging surface: per-call metadata attached either as an SDK argument or as the `x-portkey-metadata` header; the dashboard groups, filters, and exports (including OTel export) by any tag.
 
 ### Helicone
 
 Similar shape: proxy or async-logging variants, custom-property tags, user-tracking primitives, project-level organisation, self-hostable from day one. The custom-property surface plays the role of metadata; the user-tracking primitives are a dedicated hook for per-user attribution and quotas.
 
 - Docs: <https://docs.helicone.ai/>
-- Pricing model: free tier plus paid SaaS; open-source self-hosted option. <!-- needs-research: confirm current Helicone pricing, free-tier request limits, and the self-hosted licence terms at date of use. -->
-- Tagging surface: custom properties via header (`Helicone-Property-<name>`) and a user-id header. <!-- needs-research: confirm current Helicone custom-property header convention and user-tracking API shape at date of use. -->
+- Pricing model: free Hobby tier (capped request volume and short log retention) plus paid Pro / Team tiers and custom-priced Enterprise; open-source self-hosted option. Worth noting that Helicone's hosted SaaS entered maintenance mode in 2026, so a new deployment should verify active development status and consider self-hosting if the product is on the critical path.
+- Tagging surface: custom properties via header (`Helicone-Property-<Name>: <value>`) and a dedicated `Helicone-User-Id` header for per-user attribution and quotas; see https://docs.helicone.ai/features/advanced-usage/custom-properties.
 
 ### OpenAI Traces and the OpenAI Usage API
 
 OpenAI's own native surface: project-scoped API keys for coarse attribution, a per-request metadata parameter for finer tagging, an admin-oriented Usage API for aggregated reporting, and a Traces surface for request-level inspection. The strength is zero extra hop — no third-party gateway to run or trust. The constraint is that it only sees OpenAI traffic; a multi-provider stack still needs a gateway.
 
 - Docs: <https://platform.openai.com/docs/>
-- Pricing model: no separate gateway fee — the feature is bundled with provider usage. Admin API access and Traces may be tier- or plan-gated. <!-- needs-research: confirm current OpenAI Traces GA / preview status, the Usage API's admin-key scope, and whether any of these features are plan-gated at date of use. -->
-- Tagging surface: `metadata` parameter on supported endpoints; project-scoped keys as a coarse cut. <!-- needs-research: confirm current OpenAI metadata-parameter endpoint coverage, size limits, and admissible key character set at date of use. -->
+- Pricing model: no separate gateway fee — the feature is bundled with provider usage. The Usage and Costs APIs require an Admin API key (minted at `platform.openai.com/settings/organization/admin-keys`, distinct from the standard `sk-…` project key); organisation-level tier may still gate individual features such as the Traces surface, so verify on the current pricing page at date of use.
+- Tagging surface: a `metadata` parameter on Chat Completions and Responses API endpoints, capped at 16 key-value pairs per request (keys up to 64 characters, values up to 512 characters) and only persisted when `store: true` is set; project-scoped keys as a coarse cut.
 
 ### Vercel AI Gateway
 

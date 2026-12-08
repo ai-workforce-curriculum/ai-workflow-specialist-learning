@@ -88,9 +88,9 @@ The invariant: anything that requires knowledge of the workflow's internals to i
 
 Any of these works. The metrics are the invariant; the host is taste. Pick the one the stakeholder already uses.
 
-- **LangSmith dashboards.** First-class if the trace capture is already there. Shareable dashboard pages, metric cards, filter-by-tag. <!-- needs-research: confirm current LangSmith dashboard feature set — shareable public links, metric widgets, custom aggregations — at date of use. -->
-- **Langfuse dashboards.** Open-source host, self-hostable, same metric shape. <!-- needs-research: confirm Langfuse dashboard surface and custom-metric support at date of use. -->
-- **Phoenix (Arize) dashboards.** Strong on evaluation-driven metrics; good fit when the eval harness from chapter 05 is also on Phoenix. <!-- needs-research: confirm Phoenix dashboard / UI surface at date of use. -->
+- **LangSmith dashboards.** First-class if the trace capture is already there. Custom dashboards that combine metric charts for token usage, latency percentiles, error rate, cost, and feedback scores, with filter-by-tag and webhook / PagerDuty alerting on thresholds; see https://docs.langchain.com/langsmith/dashboards.
+- **Langfuse dashboards.** Open-source host, self-hostable, same metric shape; drag-and-drop custom dashboards over the Metrics API with line / bar / time-series widgets, JSON export for versioning the layout in git. See https://langfuse.com/docs/metrics.
+- **Phoenix (Arize) dashboards.** Strong on evaluation-driven metrics; good fit when the eval harness from chapter 05 is also on Phoenix. Project metrics pages chart latency, token usage, and annotation scores over time; dashboard widgets include pivot tables for grouping by categorical fields. See https://arize.com/docs/phoenix/tracing/llm-traces/metrics.
 - **A Grafana, Looker, or Power BI page on exported trace tables.** The specialist sets up a nightly export from LangSmith / Langfuse to BigQuery or Snowflake and builds the page on the enterprise BI tool the stakeholder already reads. Highest fit when the stakeholder lives in Looker or Power BI daily.
 - **An orchestration-platform-native view.** n8n executions, Power Automate run history, Make scenario history. Lowest effort, lowest flexibility. Fine for a single-workflow pilot; brittle when the stakeholder covers three workflows and wants them side by side.
 
