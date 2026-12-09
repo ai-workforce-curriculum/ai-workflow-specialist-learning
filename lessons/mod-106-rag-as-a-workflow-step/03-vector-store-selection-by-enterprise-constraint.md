@@ -28,7 +28,7 @@ With those axes named, here are the six stock stores.
 
 ### Pinecone — managed SaaS, hosted, pay-per-usage
 
-Pinecone is a fully managed vector database. The specialist does not operate the cluster; the vendor does. Indexes can be serverless (pay-per-read-and-write plus per-GB-stored) or pod-based (reserved capacity at a fixed per-hour cost). <!-- needs-research: confirm Pinecone's current product tier naming (serverless, standard, enterprise) and pricing shape at date of use; the product has been reorganised more than once. --> Metadata filters at query time are first-class; the store supports hybrid dense+sparse retrieval on supported index types.
+Pinecone is a fully managed vector database. The specialist does not operate the cluster; the vendor does. The current indexing surface is serverless, billed by stored data plus read and write operations; a legacy pod-based option exists on older accounts but is no longer available to new customers. Metadata filters at query time are first-class; the store supports hybrid dense+sparse retrieval on supported index types.
 
 Picks itself when: the organisation is cloud-forward and happy to send data to a managed vendor; scale is in the millions-to-hundreds-of-millions of vectors; the operations team does not want to stand up new infrastructure; the workflow platform (every major one) already has a first-class Pinecone connector or node.
 
@@ -52,7 +52,7 @@ Rules itself out when: the workflow is going to production with enterprise-scale
 
 ### pgvector — Postgres extension
 
-`pgvector` is a Postgres extension that adds a vector column type and ANN index support (HNSW, IVFFlat) to an existing Postgres database. The organisation's existing Postgres — whether self-managed, Amazon RDS, Azure Database for Postgres, Google Cloud SQL, or Supabase — becomes the vector store. <!-- needs-research: confirm pgvector's currently available index types (HNSW has been added since IVFFlat; verify both still ship and remain the supported options). -->
+`pgvector` is a Postgres extension that adds a vector column type and ANN index support (HNSW, IVFFlat) to an existing Postgres database. The organisation's existing Postgres — whether self-managed, Amazon RDS, Azure Database for Postgres, Google Cloud SQL, or Supabase — becomes the vector store.
 
 Picks itself when: the organisation already runs Postgres for application data and does not want a separate store; the data model benefits from storing vectors next to their source rows (so metadata filters are first-class SQL `WHERE` clauses against the chunk's full relational metadata); scale is up to the low millions of vectors on a well-tuned instance.
 
@@ -60,7 +60,7 @@ Rules itself out when: scale pushes past what a single Postgres can comfortably 
 
 ### Azure AI Search — Microsoft stack, hybrid vector + keyword
 
-Azure AI Search (formerly Azure Cognitive Search) is Microsoft's managed search service with first-class vector-field support alongside its existing lexical search surface. Hybrid query combining BM25 and vector similarity is first-class. Native indexer pipelines pull from SharePoint, OneDrive, Blob storage, SQL, Cosmos DB, and other Azure sources, and the indexer skillset — `SplitSkill` for chunking plus `AzureOpenAIEmbeddingSkill` for embedding — collapses the Ingest / Chunk / Embed trio into one configured pipeline. <!-- needs-research: confirm the current list of indexer data-source connectors, the current built-in skill set, and the current pricing tier structure at date of use. -->
+Azure AI Search (formerly Azure Cognitive Search) is Microsoft's managed search service with first-class vector-field support alongside its existing lexical search surface. Hybrid query combining BM25 and vector similarity is first-class. Native indexer pipelines pull from SharePoint, Blob storage, SQL, Cosmos DB, OneLake, and other Azure sources, and the indexer skillset — `SplitSkill` for chunking plus `AzureOpenAIEmbeddingSkill` for embedding — collapses the Ingest / Chunk / Embed trio into one configured pipeline.
 
 Picks itself when: the organisation runs Microsoft 365 (SharePoint, OneDrive, Teams) and wants retrieval over those sources with minimal custom ingestion code; the workflow platform is Copilot Studio or Power Automate; the Azure tenant is the governance boundary; hybrid vector+keyword retrieval is a requirement (search-engine lineage means lexical semantics are available for free).
 
@@ -68,7 +68,7 @@ Rules itself out when: the organisation is not on Azure and has no appetite to a
 
 ### Elasticsearch — existing Elastic stack, hybrid vector + keyword
 
-Elasticsearch (and Elastic Cloud) added `dense_vector` fields and ANN search (HNSW-backed `knn` query) alongside its existing BM25 lexical search. For organisations already running Elastic for logs, observability, or site-search, Elastic becomes a vector store without introducing a new system. OpenSearch — the AWS-maintained fork — has an equivalent k-NN plugin and the same shape of trade-off. <!-- needs-research: confirm current `dense_vector` field options, ANN index type names, and the current `knn` / `rank` query surface at date of use; Elasticsearch has shipped multiple generations of this surface. -->
+Elasticsearch (and Elastic Cloud) added `dense_vector` fields and ANN search (HNSW-backed `knn` query) alongside its existing BM25 lexical search. For organisations already running Elastic for logs, observability, or site-search, Elastic becomes a vector store without introducing a new system. OpenSearch — the AWS-maintained fork — has an equivalent k-NN plugin and the same shape of trade-off.
 
 Picks itself when: the organisation already runs Elastic (or OpenSearch) and the operations team is comfortable adding vector workloads to the existing cluster; hybrid vector + BM25 retrieval is a requirement; the specialist wants to stand on the mature governance, backup, and monitoring tooling the existing Elastic stack has.
 
@@ -87,8 +87,6 @@ The table a design-review memo quotes. Every row is a store; every column is one
 | Azure AI Search | Microsoft Azure only; tenant-scoped | Millions to tens of millions on standard tiers; higher on dedicated | Per-service-unit + per-storage + per-query | Native fit for Microsoft 365 / SharePoint / Copilot Studio | Metadata filters first-class; integrates with indexer-level security trimming via document-level ACL fields |
 | Elasticsearch / OpenSearch | Wherever the existing cluster lives (self-host, Elastic Cloud, Amazon OpenSearch) | Millions to hundreds of millions on well-sized clusters | Infra cost (self-host) or per-usage (cloud) | Strong if Elastic / OpenSearch is already on the floor | Metadata filters + security roles / field-level permissions |
 
-<!-- needs-research: scale, cost model, and feature flags in this table shift at least once per year across all six vendors; re-verify each row against the vendor's current documentation before quoting in an externally visible memo or design-review deck. -->
-
 The table is not a ranking. It is a filter. The specialist reads the stakeholder's constraints across the five axes, strikes through rows that fail a hard constraint (residency usually eliminates two or three on the spot), and defends the remaining choice on the axes that remain.
 
 ## Decision shortcuts the specialist can use in practice
@@ -96,7 +94,7 @@ The table is not a ranking. It is a filter. The specialist reads the stakeholder
 A few patterns the specialist can lean on when the constraints are unambiguous — not because any single pattern is universal, but because each covers a large fraction of the real decisions a level-25 specialist will be asked to make.
 
 - **"We're a Microsoft shop" → Azure AI Search.** SharePoint, OneDrive, and Teams as the corpus; Copilot Studio or Power Automate as the workflow platform; Azure AD for identity and ACLs. The indexer pipeline collapses Ingest / Chunk / Embed into one configured object; security trimming at query time propagates document-level ACLs natively. Chapter 04 is explicit about the SharePoint-to-Azure-AI-Search path.
-- **"We're an AWS shop with S3-centred data" → Bedrock Knowledge Bases backed by OpenSearch Serverless (default) or Aurora PostgreSQL + pgvector.** <!-- needs-research: confirm the current Bedrock Knowledge Base backing-store options at date of use; AWS has expanded the roster beyond the initial OpenSearch Serverless default. --> The managed ingestion story covers the five-stage top row; the specialist tunes rather than builds.
+- **"We're an AWS shop with S3-centred data" → Bedrock Knowledge Bases backed by OpenSearch Serverless, Aurora PostgreSQL + pgvector, or one of several other AWS-supported options.** The managed ingestion story covers the five-stage top row; the specialist tunes rather than builds.
 - **"We already run Postgres and the corpus is small" → pgvector.** Vectors live next to the source rows. Metadata filters are SQL `WHERE` clauses. No new system to operate.
 - **"We already run Elasticsearch" → Elasticsearch's `dense_vector` + `knn` query.** Same reasoning as pgvector but on the Elastic side; the lexical search story is a free upside for hybrid retrieval.
 - **"We're validating the shape, not the scale" → Chroma.** Prototype, demo, decide what the real store should be with the five-stage shape already proven on a working chain. Explicitly re-pick the production store once the pilot graduates.
@@ -115,7 +113,7 @@ Every shortcut is a tiebreaker when the constraints are clear. When they are not
 
 A specialist who has defended the selection against the five axes has done the lane's work. What this chapter does NOT cover, and what the `rag-engineer` role (chapter 07 is the deep-dive on the boundary) owns on the other side:
 
-- Hybrid dense + sparse retrieval score fusion tuning. The specialist can turn on hybrid in a store that supports it (Azure AI Search, Weaviate, Elasticsearch, Pinecone with sparse-dense indexes <!-- needs-research: confirm Pinecone's current sparse-dense index availability -->); tuning the score combination lands with `rag-engineer`.
+- Hybrid dense + sparse retrieval score fusion tuning. The specialist can turn on hybrid in a store that supports it (Azure AI Search, Weaviate, Elasticsearch, Pinecone with sparse-dense indexes); tuning the score combination lands with `rag-engineer`.
 - Cross-encoder re-ranking on top of the store's first-pass retrieval. Standing up and tuning a re-ranker is `rag-engineer` work.
 - Choosing ANN index parameters (HNSW `M`, `efConstruction`, `efSearch`; IVF `nlist`, `nprobe`) past the vendor's defaults. The specialist takes the vendor defaults; `rag-engineer` tunes.
 - Benchmarking across stores on a curated eval set. This is a retrieval-engineering project, not a workflow-configuration project.
