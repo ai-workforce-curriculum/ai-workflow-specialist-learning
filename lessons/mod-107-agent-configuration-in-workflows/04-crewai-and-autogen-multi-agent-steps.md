@@ -35,7 +35,7 @@ CrewAI's abstractions map directly onto the role-specialisation shape and the pa
 - **Agents.** Named roles with a `role`, a `goal`, a `backstory` (the system-prompt shape CrewAI exposes), a `tools` list, and an optional per-agent model. The specialist composes agents from a stock catalogue; each agent is a chapter 02 style single-agent configuration.
 - **Tasks.** Units of work with a `description`, an `expected_output`, and an assigned `agent`. Tasks are the specialist's stakeholder-readable decomposition of the job.
 - **Crew.** The group that holds the agents, the tasks, and a `process` (`sequential` or `hierarchical`). The crew is the object the workflow node invokes.
-- **Process.** `sequential` runs tasks in order, each agent producing the input for the next. `hierarchical` elects a manager agent that delegates tasks to the others; CrewAI runs the manager loop internally. <!-- needs-research: confirm current CrewAI process modes, parameter names, and manager-agent configuration at date of use. The abstraction set has shifted across 0.x releases. -->
+- **Process.** `sequential` runs tasks in order, each agent producing the input for the next. `hierarchical` auto-creates (or accepts a user-supplied) manager agent that delegates tasks to the others; CrewAI runs the manager loop internally. The hierarchical process requires either `manager_llm` or `manager_agent` to be set on the `Crew`. ([CrewAI — Processes](https://docs.crewai.com/en/concepts/processes); [Hierarchical Process](https://docs.crewai.com/en/learn/hierarchical-process))
 
 A specialist-shaped example — research-and-draft pattern for a sales outreach brief.
 
@@ -86,13 +86,13 @@ crew = Crew(
 result = crew.kickoff(inputs={"industry": prospect.industry})
 ```
 
-<!-- needs-research: confirm `max_iter`, `max_rpm`, `allow_delegation`, `context=[...]`, and `Crew.kickoff` on the pinned CrewAI version. -->
+The `Agent` parameters (`role`, `goal`, `backstory`, `tools`, `allow_delegation`, `max_iter`), the `Task` parameter `context=[other_task]`, the `Crew` parameters (`agents`, `tasks`, `process`, `max_rpm`, `verbose`), and `crew.kickoff(inputs=...)` all appear in the current CrewAI concept docs ([Agents](https://docs.crewai.com/concepts/agents), [Tasks](https://docs.crewai.com/en/concepts/tasks), [Crews](https://docs.crewai.com/concepts/crews)). Note that the per-agent model parameter is named `llm`, not `model`.
 
 Everything the specialist defends is a parameter: agents (two, both wrapping pre-existing tools), tasks (two, one with a clear structured expected output), process (sequential — the specialist does not need the hierarchical manager loop here), bounds (`max_iter` per agent, `max_rpm` on the crew). The specialist does NOT author a custom process class. If the task genuinely needs hierarchical delegation, `Process.hierarchical` is the stock answer; if the task needs a coordination pattern CrewAI does not ship, that is `agentic-ai-engineer`'s lane.
 
 ## AutoGen — conversable agents, group chat, a manager
 
-Microsoft's AutoGen framework exposes the multi-agent surface as a conversation among `ConversableAgent` objects, with a `GroupChat` to pool them and a `GroupChatManager` to pick who speaks next. The surface is lower-level than CrewAI; the specialist has more control and more rope to hang themselves with. <!-- needs-research: AutoGen underwent a major re-architecture (0.2 to 0.4+); confirm which release line the organisation is on, since the API surface is materially different. Microsoft's "Microsoft Agent Framework" has also absorbed AutoGen direction — confirm current positioning at date of use. -->
+Microsoft's AutoGen framework exposes the multi-agent surface as a conversation among `ConversableAgent` objects, with a `GroupChat` to pool them and a `GroupChatManager` to pick who speaks next. The surface is lower-level than CrewAI; the specialist has more control and more rope to hang themselves with. AutoGen was re-architected in v0.4 (January 2025) into layered packages `autogen-core`, `autogen-agentchat`, and `autogen-ext`; the 0.2 shape shown here still maps on cleanly ([AutoGen v0.4 announcement](https://www.microsoft.com/en-us/research/blog/autogen-v0-4-reimagining-the-foundation-of-agentic-ai-for-scale-extensibility-and-robustness/); [migration guide](https://microsoft.github.io/autogen/stable//user-guide/agentchat-user-guide/migration-guide.html)). AutoGen itself entered maintenance mode on 2025-10-02 with its direction folded into Microsoft Agent Framework ([announcement](https://github.com/microsoft/autogen/discussions/7066)); for new work on the Microsoft stack, confirm whether the organisation wants AutoGen 0.4 or Microsoft Agent Framework before committing.
 
 Key abstractions:
 
@@ -144,7 +144,7 @@ user_proxy.initiate_chat(manager, message=brief)
 final = next(m for m in reversed(group_chat.messages) if "FINAL DRAFT:" in m["content"])
 ```
 
-<!-- needs-research: confirm `AssistantAgent` / `UserProxyAgent` / `GroupChat` / `GroupChatManager` names on the pinned release. 0.4+ reorganised the API around `autogen_agentchat` / `autogen_core`; the example above tracks the 0.2 shape still common in the field. -->
+On AutoGen 0.4+, these names move under `autogen_agentchat.agents` (`AssistantAgent`, `UserProxyAgent`) and `autogen_agentchat.teams` (`RoundRobinGroupChat`, `SelectorGroupChat`) and are async-only; the top-level `from autogen import ...` shape is 0.2 and does not import on 0.4 ([0.4 migration guide](https://microsoft.github.io/autogen/stable//user-guide/agentchat-user-guide/migration-guide.html)).
 
 Levers the specialist defends: two prompt-driven agents (both with pre-existing system prompts), a user-proxy agent whose only job is to kick off the chat and detect termination, `max_round=6` as the hard step cap, `speaker_selection_method="round_robin"` as the deterministic selection, and the termination predicate that fires when the drafter emits `FINAL DRAFT:`. The specialist does NOT author a custom speaker-selection function unless the task genuinely needs one; the stock three choices cover the specialist's lane.
 
@@ -153,7 +153,7 @@ Levers the specialist defends: two prompt-driven agents (both with pre-existing 
 The two frameworks overlap enough that the tiebreaker is usually organisational rather than technical.
 
 - **Default to CrewAI when** the task fits the "roles + tasks + sequential-or-hierarchical process" mold cleanly, the stakeholder reads the design memo and understands "these three agents do these three things in this order", and the organisation does not have a strong Microsoft-SDK preference.
-- **Default to AutoGen when** the organisation is Microsoft-centric (AutoGen's lineage is Microsoft Research, and it integrates naturally with the broader Microsoft Agent Framework direction), the task really does benefit from a conversational back-and-forth over N rounds, or the team has already standardised on AutoGen. <!-- needs-research: confirm current Microsoft Agent Framework / AutoGen relationship and recommended path at date of use. -->
+- **Default to AutoGen when** the organisation is Microsoft-centric (AutoGen's lineage is Microsoft Research, and it integrates naturally with the broader Microsoft Agent Framework direction), the task really does benefit from a conversational back-and-forth over N rounds, or the team has already standardised on AutoGen. Note that Microsoft positions [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/) (GA April 2026) as the explicit successor to both AutoGen and Semantic Kernel; new greenfield work on the Microsoft stack should prefer it, with the [AutoGen→MAF migration guide](https://learn.microsoft.com/en-us/agent-framework/migration-guide/from-autogen/) as the path for existing AutoGen workflows.
 - **Default to neither** when the request fits a single agent. This is the right answer more often than it feels.
 
 ## Bounding a multi-agent group
@@ -177,7 +177,7 @@ Signals that the request has climbed past the configuration altitude and needs `
 ## How this chapter connects
 
 - **Builds on chapter 02.** Each agent in the crew / group is a chapter 02 single-agent configuration. Multi-agent is composition over chapter 02's primitives.
-- **Builds on chapter 03.** Semantic Kernel also ships multi-agent / agent-orchestration surfaces; the Microsoft-stack path to multi-agent often routes through the broader Microsoft Agent Framework rather than through raw AutoGen. <!-- needs-research: confirm current Microsoft Agent Framework multi-agent orchestration surface at date of use. -->
+- **Builds on chapter 03.** Semantic Kernel also ships multi-agent / agent-orchestration surfaces; the Microsoft-stack path to multi-agent often routes through the broader Microsoft Agent Framework rather than through raw AutoGen. MAF ships five stock [workflow orchestrations](https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/) — Sequential, Concurrent, Handoff, Group Chat, and Magentic — plus graph-based Workflows, which is the surface the specialist composes on that stack.
 - **Feeds chapter 05.** MCP client wiring applies to each agent in the group — each agent has its own tool list, and MCP servers are one of the places that list comes from.
 - **Feeds chapter 06.** Group-level bounds extend the per-agent bounds this chapter installs.
 - **Feeds chapter 07.** Multi-agent research (novel coordination, eval harness, cross-group memory) is one of the biggest over-reach surfaces; the handoff is explicit.
