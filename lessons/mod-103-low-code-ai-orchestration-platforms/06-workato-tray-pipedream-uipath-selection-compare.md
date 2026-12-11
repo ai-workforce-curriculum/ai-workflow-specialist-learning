@@ -23,13 +23,13 @@ The rest of this chapter is organised to make selection explicit: a short profil
 
 ## Workato
 
-**Shape.** Workato is an enterprise iPaaS. The integration unit is a *recipe* — a trigger-plus-steps definition with versioning, environments (dev / test / prod), workspaces, and audit logging built in. On top of the integration layer, Workato has added an AI agent layer, variously branded as **Workato Copilot** (the build-assistance AI) and **Agent Studio** / **Workato Agents** (the runtime agents that act on behalf of users). <!-- needs-research: as of late 2026, verify which of Copilot, Agent Studio, and "Workato Agents" are current branded surfaces vs. deprecated or merged -->
+**Shape.** Workato is an enterprise iPaaS. The integration unit is a *recipe* — a trigger-plus-steps definition with versioning, environments (dev / test / prod), workspaces, and audit logging built in. On top of the integration layer, Workato has added an AI agent layer: **Workato Copilot** (the build-assistance AI) and **Agent Studio** — the runtime surface that hosts the agents Workato calls *Genies*, now bundled under the Workato ONE platform announced in March 2026.
 
 Workato's governance surface is one of its strongest selling points: SOC 2 / ISO / HIPAA-aligned controls, SSO + SCIM user provisioning, per-environment access control, and detailed job-level audit. For regulated enterprises, this is the "stop arguing with security" platform.
 
 **When to pick it.** Regulated enterprises with an existing integration team; organisations with deep SAP / Oracle / Workday / NetSuite connector needs where Workato's enterprise connector catalogue is already in production; workflows where SSO, audit, and environment promotion are non-negotiable; sponsors who have budgeted for enterprise iPaaS pricing.
 
-**When NOT to pick it.** Small teams without an integration function. Cost-sensitive workflows — Workato pricing <!-- needs-research: Workato's current pricing shape (per-recipe, per-connection, platform fee + usage) is not publicly posted, so avoid any specific-number claims --> is typically out of reach for workflows with low business value. Workflows where the AI reasoning is the main product and the integration is minor (Workato shines when integration is the hard part). Workflows that want a rich code step as the primary unit of work — Workato has code steps but it is not code-first.
+**When NOT to pick it.** Small teams without an integration function. Cost-sensitive workflows — Workato pricing is typically out of reach for workflows with low business value. Workflows where the AI reasoning is the main product and the integration is minor (Workato shines when integration is the hard part). Workflows that want a rich code step as the primary unit of work — Workato has code steps but it is not code-first.
 
 **Specialist's job on Workato.** Design intake, AS-IS/TO-BE, the AI reasoning prompt, the evaluation harness, the rollout plan. Hand the recipe build to the integration team.
 
@@ -37,13 +37,13 @@ Workato's governance surface is one of its strongest selling points: SOC 2 / ISO
 
 ## Tray.io (often now "Tray AI")
 
-**Shape.** Tray.io is a developer-friendly enterprise iPaaS. It positions itself between the pure business-user tools (Zapier, Make) and the deep-enterprise iPaaS (Workato, Boomi), with a strong API/embed story aimed at SaaS vendors who want to put integration *inside their own product*. Builders use a visual workflow canvas with first-class JavaScript steps. Tray's AI agent layer has been branded as **Merlin AI** / "Tray AI". <!-- needs-research: confirm current Tray product naming — Merlin AI vs. Tray AI vs. "Universal Automation Cloud" branding, which has shifted multiple times -->
+**Shape.** Tray.io is a developer-friendly enterprise iPaaS. It positions itself between the pure business-user tools (Zapier, Make) and the deep-enterprise iPaaS (Workato, Boomi), with a strong API/embed story aimed at SaaS vendors who want to put integration *inside their own product*. Builders use a visual workflow canvas with first-class JavaScript steps. The company has rebranded from Tray.io to **Tray.ai**, with its platform positioned as the **Universal Automation Cloud** and its AI/agent layer branded **Merlin AI** (which includes the **Merlin Agent Builder**).
 
 Tray's developer ergonomics are stronger than Workato's at the cost of a smaller "deep enterprise connector" catalogue. The embed story — letting a SaaS product offer Tray-powered integrations to *its* customers — is distinctive and rarely a decision factor for internal specialists but is a decision factor when the "customer" is the product org.
 
 **When to pick it.** SaaS vendors embedding integration into their product (the "we need to offer 200 integrations to our customers" problem). Product-led orgs that want developer-ergonomic iPaaS without the self-hosting responsibility of `n8n`. Teams that already have JavaScript fluency and want integration code co-located with workflow steps.
 
-**When NOT to pick it.** Pure business-user teams who need drag-drop first and code second. Pure RPA-shaped workflows (screen automation) — Tray is an API-integration tool, not an RPA tool. Teams that need the deepest enterprise ERP connectors — Workato's catalogue is typically deeper there. <!-- needs-research: compare connector-catalogue depth between Tray and Workato for SAP / Oracle EBS / Workday modules in late 2026 -->
+**When NOT to pick it.** Pure business-user teams who need drag-drop first and code second. Pure RPA-shaped workflows (screen automation) — Tray is an API-integration tool, not an RPA tool. Teams that need the deepest enterprise ERP connectors — Workato's catalogue is typically deeper there.
 
 **Specialist's job on Tray.** Same split as Workato: own the design and the AI reasoning, hand the build to whoever is Tray-fluent in the org.
 
@@ -51,13 +51,13 @@ Tray's developer ergonomics are stronger than Workato's at the cost of a smaller
 
 ## Pipedream
 
-**Shape.** Pipedream is a **code-first workflow platform**. Steps are written in JavaScript, Python, Go, or Bash. There is a large catalogue of pre-built components (HTTP triggers, Slack actions, OpenAI steps, etc.), but the platform's centre of gravity is "write a function, wire it to a trigger, run it on our infrastructure". There is a generous free tier and cheap paid tiers. <!-- needs-research: confirm current Pipedream pricing tiers and whether a dedicated visual agent-builder surface has been added, or whether agent behaviour is still constructed out of LLM-component steps written in code -->
+**Shape.** Pipedream is a **code-first workflow platform**. Steps are written in JavaScript, Python, Go, or Bash. There is a large catalogue of pre-built components (HTTP triggers, Slack actions, OpenAI steps, etc.), but the platform's centre of gravity is "write a function, wire it to a trigger, run it on our infrastructure". There is a generous free tier and cheap paid tiers.
 
 Pipedream's agent capabilities today are built *through* code — an LLM call is a step, memory is a key-value store step, tools are HTTP-call steps. There is no equivalent of Workato's Agent Studio or UiPath's Agent Builder as a dedicated visual surface. For a developer who wants an agent, this is fine; for a business user, it is a wall.
 
 **When to pick it.** Developer-led teams. Workflows where the AI reasoning is a small part of a larger code-driven pipeline (scraping, enrichment, transformation, with an LLM step somewhere in the middle). Cost-sensitive teams and prototypes. Workflows that need language-level flexibility (e.g., a Python-only library in the middle of the flow).
 
-**When NOT to pick it.** Business-user teams. Workflows that need out-of-the-box governance — environments, promotion, audit logs, SSO + SCIM — because those are either absent or thinner than the enterprise iPaaS alternatives. <!-- needs-research: check Pipedream's current enterprise-tier governance features (SSO, audit, environments) --> Enterprises with rigorous DLP, data-residency, or audit demands typically push back on Pipedream.
+**When NOT to pick it.** Business-user teams. Workflows that need out-of-the-box governance — environments, promotion, audit logs, SSO + SCIM — because those are thinner than the enterprise iPaaS alternatives (SAML SSO is only on the Business plan, and audit-log coverage for the hosted product is limited). Enterprises with rigorous DLP, data-residency, or audit demands typically push back on Pipedream.
 
 **Specialist's job on Pipedream.** On this platform the specialist role blurs with the `applied-ai-engineer` role. If the specialist is also comfortable writing JavaScript or Python, Pipedream is one of the few selection-depth platforms where they *can* build directly rather than defer. If they are not comfortable with code, they defer to an engineer.
 
@@ -65,7 +65,7 @@ Pipedream's agent capabilities today are built *through* code — an LLM call is
 
 ## UiPath Agent Builder
 
-**Shape.** UiPath is the incumbent in **RPA** (robotic process automation) — the discipline of driving legacy software *through its user interface* when no API is available. UiPath has extended its platform with **Agent Builder** (or related "agentic automation" surfaces) that embeds AI-reasoning steps inside RPA flows. <!-- needs-research: confirm whether UiPath's agent surface is still branded "Agent Builder" in late 2026 or has been rolled into "Autopilot" / "Agentic Automation" / other naming --> This lets a workflow combine "click through the mainframe terminal" with "ask an LLM to classify this exception".
+**Shape.** UiPath is the incumbent in **RPA** (robotic process automation) — the discipline of driving legacy software *through its user interface* when no API is available. UiPath has repositioned its platform around **agentic automation**, with **Agent Builder** as the low-code surface for authoring custom AI agents, alongside related surfaces such as **Autopilot** (conversational) and **Maestro** (BPMN-based orchestration), which embed AI-reasoning steps inside RPA flows. This lets a workflow combine "click through the mainframe terminal" with "ask an LLM to classify this exception".
 
 UiPath is the only platform in this list that can drive a Windows desktop app, a mainframe terminal emulator, or a web UI with no API. That is its superpower and the only reason to pick it over a pure iPaaS.
 
@@ -83,10 +83,10 @@ The axes below are the ones a specialist actually reaches for when writing a sel
 
 | Axis | Workato | Tray.io | Pipedream | UiPath Agent Builder |
 |---|---|---|---|---|
-| **Governance posture (audit, environments, SSO)** | Strong — enterprise-grade controls, environments, workspaces, audit | Strong on enterprise tiers; developer-first flavour | Thinner out of the box; <!-- needs-research: enterprise-tier governance features in late 2026 --> | Enterprise-grade (RPA heritage in regulated industries) |
-| **Pricing shape** | Enterprise iPaaS; typically platform fee + recipe / task metering <!-- needs-research: exact pricing model and whether "per-recipe" is still the primary unit --> | Enterprise iPaaS; usage-based <!-- needs-research: current Tray pricing axis --> | Per-invocation / per-compute; free tier available | Per-robot / per-unattended-bot + agent-feature add-on <!-- needs-research: how Agent Builder is priced on top of base UiPath licensing --> |
+| **Governance posture (audit, environments, SSO)** | Strong — enterprise-grade controls, environments, workspaces, audit | Strong on enterprise tiers; developer-first flavour | Thinner out of the box; SAML SSO on Business plan, audit-log coverage lighter than enterprise iPaaS alternatives | Enterprise-grade (RPA heritage in regulated industries) |
+| **Pricing shape** | Enterprise iPaaS; platform-edition fee plus usage-based Workato credits metered per capability (tasks, API calls, Genie actions, etc.); list pricing not published | Enterprise iPaaS; usage-based, quote-only | Per-invocation / per-compute; free tier available | Platform-tier subscription (Community / Basic / Standard / Enterprise) plus per-user / per-robot licences plus Platform Units consumption for AI features including agent execution |
 | **Developer vs business-user ergonomics** | Mostly business-user with power-user escapes | Developer-leaning; strong JS steps | Developer-only in practice | Business-user builder (Studio) + developer (StudioX, code activities) |
-| **Agent primitive maturity** | Agent Studio / Workato Agents — moving fast <!-- needs-research: GA vs. preview status late 2026 --> | Merlin AI / Tray AI — moving fast <!-- needs-research: current agent surface GA status --> | No dedicated visual agent surface; agents built from code steps | Agent Builder tightly coupled to RPA runtime <!-- needs-research: current naming and GA status --> |
+| **Agent primitive maturity** | Agent Studio (Genies) — GA with ongoing capability releases through 2026 | Merlin AI (including Merlin Agent Builder) — live and receiving ongoing updates | No dedicated visual agent surface; agents built from code steps | Agent Builder GA within UiPath's agentic automation stack, tightly coupled to the RPA runtime |
 | **Connector catalogue depth** | Very deep in enterprise ERP/HRIS (SAP, Oracle, Workday, NetSuite) | Deep in SaaS; shallower in legacy ERP | Broad catalogue but shallower per-connector than enterprise iPaaS | RPA connectors + UI activities; API connectors via integrations |
 | **When to pick it (short phrase)** | Regulated enterprise with integration team | SaaS vendor embedding integrations, or dev-ergonomic iPaaS | Developer-led team, code-first workflow | Must drive a legacy UI with no API |
 
@@ -94,7 +94,7 @@ Where a cell carries `<!-- needs-research: ... -->`, treat it as a research debt
 
 A few additional axes are worth considering on a case-by-case basis but are not always decisive:
 
-- **Self-hosting or BYO-cloud posture.** Pipedream is SaaS-only; Workato and Tray.io offer deployment options for regulated customers; UiPath has a long on-prem heritage. <!-- needs-research: current cloud / on-prem posture and data-residency options for all four platforms -->
+- **Self-hosting or BYO-cloud posture.** Pipedream is SaaS-only; Workato offers in-region data centres (including EU and UK) and a Virtual Private Workato option for regulated customers; Tray.ai is cloud-native with data-residency options; UiPath has a long on-prem heritage with Automation Suite supporting on-prem, private-cloud, and public-cloud deployment.
 - **Observability integration.** Can the platform ship structured events to the org's SIEM, APM, or data warehouse? All four support this to varying degrees; details matter for `mod-108`.
 - **Marketplace and templates.** The platform's community template library can shorten build time dramatically, but templates are not a selection criterion — they are a build accelerator *after* the pick.
 - **Vendor-support responsiveness.** Enterprise-tier Workato and Tray contracts include named customer-success contacts; Pipedream's support surface is lighter. For mission-critical workflows this can matter more than feature parity.
@@ -139,7 +139,7 @@ Use this skeleton when writing the memo. Keep it to one page; if it is longer th
 
 - **Pipedream.** Ruled out at the governance step. SSO + SCIM + audit requirements and the PII classification are stronger than Pipedream's out-of-box governance surface. The sponsor's Security counterpart would not sign off. Not worth a trial.
 - **Tray.io.** Technically plausible — the API-shaped work (Workday, ServiceNow, Slack, LLM step) is a good fit. But the org does not own Tray and procurement cycle would push the rollout past the sponsor's quarter. Rule out on procurement, not on technical fit.
-- **Workato.** Strong fit for steps (1), (2), (4), and (5). Workato's Workday and ServiceNow connectors are already in production in this org, the governance surface satisfies Security, and Agent Studio <!-- needs-research: confirm Agent Studio handles "draft a personalised email" as a managed agent step vs. a plain LLM-connector step --> can host the LLM step for step (5). But Workato cannot drive the legacy badge-printing desktop app in step (3) — that step has no API.
+- **Workato.** Strong fit for steps (1), (2), (4), and (5). Workato's Workday and ServiceNow connectors are already in production in this org, the governance surface satisfies Security, and Agent Studio can host the LLM step for step (5). But Workato cannot drive the legacy badge-printing desktop app in step (3) — that step has no API.
 - **UiPath + Agent Builder.** Strong fit for step (3) — the badge-printing app is exactly the "Windows desktop app, no API" case where UiPath wins. Could technically handle the API-shaped steps too, but adding a UiPath bot for a Workday API call is forcing an RPA tool to do iPaaS work when Workato already exists in the org.
 
 **Selection.** Hybrid. Workato owns the orchestration — it is the "spine" of the workflow and runs steps (1), (2), (4), (5). For step (3) the Workato recipe triggers a UiPath job (via UiPath's Orchestrator API), the UiPath bot drives the badge-printing app, and returns success / failure back to the Workato recipe for the rest of the flow.

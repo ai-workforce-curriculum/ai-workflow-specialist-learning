@@ -16,10 +16,10 @@ Microsoft 365 Copilot lives inside the native Office surfaces: Teams chat and me
 
 Extensibility, as of late 2026, flows through two channels the specialist should know by name:
 
-- **Declarative agents** — scoped, instruction-plus-knowledge agents that run inside the Copilot chat surface and are authored in Copilot Studio or the M365 admin tooling. <!-- needs-research: confirm the current authoring entry points and governance surface for declarative agents in late 2026, and whether "declarative agents" is still the primary name versus "custom Copilots" -->
+- **Declarative agents** — scoped, instruction-plus-knowledge agents that run inside the Copilot chat surface, authored either in **Agent Builder** (a guided UI inside M365 Copilot for simpler agents) or **Copilot Studio** (when workflow, integration, publishing, or lifecycle controls are needed), with the **Microsoft 365 Agents Toolkit** as the code-first VS Code path.
 - **Copilot Studio and Power Automate AI Builder** — covered in depth in [chapter 05](05-copilot-studio-and-power-automate-ai-builder.md) — for conversational agents and automation flows that reach outside the Graph through connectors.
 
-Key reach limits to flag in a build-vs-buy conversation: M365 Copilot does not natively orchestrate across non-Microsoft SaaS systems without a connector or extension, and licence tiers and included SKUs change frequently. <!-- needs-research: current M365 Copilot SKU structure and which tiers include which extensibility surfaces -->
+Key reach limits to flag in a build-vs-buy conversation: M365 Copilot does not natively orchestrate across non-Microsoft SaaS systems without a connector or extension, and licence tiers and included SKUs change frequently (Microsoft's July 2026 restructuring introduced new bundles alongside the existing enterprise Copilot SKU and a lower-cost Copilot Business tier, so always check the current price list before quoting numbers).
 
 **When M365 Copilot is likely the right answer:** the candidate workflow is "read my mail / my chats / my files, summarise, draft". **When it is likely the wrong answer:** the workflow needs to fire on an external event (a Stripe webhook, a non-Microsoft SaaS record change), or the system of record for the data lives outside Graph and there is no first-class connector.
 
@@ -29,8 +29,8 @@ Google Workspace Gemini — the current branding that absorbed the earlier Duet 
 
 Extensibility, as a workflow specialist would think about it:
 
-- **Gems** — custom chat personalities with their own instructions and (depending on tier) knowledge, authored by end users or admins. Useful for role-shaped prompts but not for orchestration. <!-- needs-research: verify Gems extensibility shape, whether they can call tools / connect to external systems, and governance model in late 2026 -->
-- **AppSheet** — the no-code app and workflow builder inside Workspace, which is the closest Google-native analogue to the orchestration platforms in [chapter 02](02-n8n-end-to-end.md) through [chapter 06](06-workato-tray-pipedream-uipath-selection-compare.md). AppSheet supports automations with AI steps against Workspace data. <!-- needs-research: current AI-step inventory in AppSheet automations and how it integrates with Gemini models -->
+- **Gems** — custom chat personalities with their own instructions and (depending on tier) knowledge, authored by end users or admins; useful for role-shaped prompts but not for orchestration. (Google began rolling out **Skills** — reusable prompts — in November 2026 as the eventual successor to Gems.) External tools can now be reached from Gemini in Workspace through Model Context Protocol (MCP) connectors to a growing list of third-party apps (Asana, Atlassian Rovo, HubSpot, Intuit Mailchimp, Intuit QuickBooks, Monday, Salesforce, among others), with admin controls at the domain, OU, or group level.
+- **AppSheet** — the no-code app and workflow builder inside Workspace, which is the closest Google-native analogue to the orchestration platforms in [chapter 02](02-n8n-end-to-end.md) through [chapter 06](06-workato-tray-pipedream-uipath-selection-compare.md). AppSheet automations now include a Gemini-powered **AI Task** step (GA for Enterprise Plus) that can extract fields from images or PDFs and categorise or route incoming requests against Workspace data.
 
 Reach limits: like M365 Copilot, Workspace Gemini is strongest inside its native surfaces and weaker as a generic cross-SaaS orchestrator. If the candidate workflow is "pull from Salesforce, enrich with Workspace data, push to Jira", the Gemini-plus-AppSheet path is possible but no longer a clear win against a bespoke build on n8n or Workato.
 
@@ -42,7 +42,7 @@ Salesforce Agentforce — the current branding that replaced the earlier **Einst
 
 What a workflow specialist needs to know:
 
-- **Agent Builder** — the configuration surface where topics (what the agent handles) and actions (what it can do) are declared. <!-- needs-research: confirm the current naming of the topic/action model in Agentforce in late 2026 and whether "Agent Builder" is still the primary authoring surface -->
+- **Agent Builder** — the configuration surface where **subagents** (renamed from "topics" in April 2026 — a subagent is a job area the agent handles) and **actions** (the units of work it can run) are declared.
 - **Grounding** — native Salesforce objects plus **Data Cloud** for unified customer data and **MuleSoft** for external system access. If the organisation has invested in Data Cloud, Agentforce's practical reach is much larger than it looks from the Agent Builder UI alone.
 - **Governance** — flows through the standard Salesforce permission, sharing, and audit model, which is a meaningful advantage over a bespoke workflow that has to reinvent that control plane.
 
@@ -56,7 +56,7 @@ Now Assist is the AI assistive and agentic surface inside the Now Platform's ITS
 
 Extensibility:
 
-- **Now Assist Skill Builder** — the configuration surface for custom skills (prompt-plus-grounding-plus-action units) that plug into Now Assist experiences. <!-- needs-research: confirm the current name is "Now Assist Skill Builder" in late 2026 and that it remains the primary authoring surface for custom skills -->
+- **Now Assist Skill Kit (NASK)** — the authoring product (its UI is the Skill Builder) for custom skills, which combine input definitions, prompts, grounding, and tools into units that plug into Now Assist experiences via Virtual Agent, UI Actions, or Flow Actions.
 - **Flow Designer and Integration Hub** — the native workflow and integration layer, which can call Now Assist steps as part of a broader flow.
 
 Reach limits: Now Assist is strongest on workflows that already live inside Now records (incidents, cases, HR requests). For a workflow that spans systems where Now is not the system of record, the Now Assist path depends heavily on the quality of Integration Hub spokes and may not beat a bespoke build on Workato or MuleSoft (see [chapter 06](06-workato-tray-pipedream-uipath-selection-compare.md)).

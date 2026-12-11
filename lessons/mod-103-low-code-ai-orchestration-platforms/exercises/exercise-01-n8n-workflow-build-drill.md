@@ -10,7 +10,7 @@ Build a working, version-controlled AI workflow on n8n that goes beyond "hello w
 
 - Completed mod-103 chapter 02 (n8n end-to-end tour) in this module.
 - Completed mod-102 chapter 01 (AS-IS/TO-BE mapping) and mod-101 chapter 03 (role scope: configure, don't build).
-- One of: a free n8n Cloud trial account, OR a local self-hosted n8n running from the official Docker image. <!-- needs-research: confirm current free-trial length and Docker image tag conventions before class delivery -->
+- One of: a free n8n Cloud trial account (currently 14 days, no credit card required), OR a local self-hosted n8n running from the official Docker image at `docker.n8n.io/n8nio/n8n` — pin a specific version tag rather than relying on `latest`, since the `latest` tag can advance across major versions.
 - A working credential for one LLM provider you already have access to (OpenAI, Anthropic, Azure OpenAI, or similar — whatever your org allows).
 - A git repo you can push to (GitHub, GitLab, or internal).
 
@@ -35,7 +35,7 @@ Every item below is a file or an artifact. Nothing is "just show me in the UI."
    - A support-ticket triage workflow (new ticket -> classify priority + category -> draft reply -> route to queue).
    - A product-telemetry alert workflow (churn-risk signal in -> pull recent usage -> draft outreach email).
 2. __Stand up n8n.__ Either log into your n8n Cloud trial or `docker run` the self-hosted image. Confirm you can open the editor and that executions persist across reloads.
-3. __Author the trigger.__ Use a Webhook trigger (preferred — it is portable and testable with `curl`) or a Schedule trigger if your scenario is batch-shaped. Define the expected input payload and document it in the README. <!-- needs-research: verify current n8n trigger node naming; it has shifted across versions -->
+3. __Author the trigger.__ Use a Webhook trigger (preferred — it is portable and testable with `curl`) or a Schedule Trigger if your scenario is batch-shaped. Define the expected input payload and document it in the README.
 4. __Author the LLM step.__ Add an LLM node for your chosen provider, wire the trigger payload into the prompt via expressions, and confirm you can see a response in a test run. Keep the prompt short — prompt engineering is mod-105.
 5. __Author the data-shaping step(s).__ Between the trigger and the LLM, and between the LLM and the downstream action, add nodes (Set, Edit Fields, Code, or equivalent) that normalize field names and parse the LLM output into structured fields the next node can read.
 6. __Author the branch.__ Add an IF (or Switch) node after the LLM so at least two downstream paths exist — for example, "high priority -> notify channel" vs "low priority -> log only." Both branches must terminate in a visible side effect (HTTP request, write to a sheet, send a message).
@@ -57,7 +57,7 @@ Every item below is a file or an artifact. Nothing is "just show me in the UI."
 
 ## Stretch goals
 
-- Add an __Error Workflow__ using the Error Trigger node and configure your main workflow to call it on failure; have it post a structured failure summary (workflow name, node, error message, timestamp) to a Slack or Teams channel. <!-- needs-research: confirm Error Trigger node is still the current pattern -->
+- Add an __Error Workflow__ using the Error Trigger node and configure your main workflow to call it on failure; have it post a structured failure summary (workflow name, node, error message, timestamp) to a Slack or Teams channel.
 - Parameterize the workflow for two environments (dev and prod) by reading endpoints, model names, and channel IDs from environment variables rather than hardcoding — document both envs in `secrets.md`.
 - Add a retry-with-backoff on the LLM node (or wrap it in a sub-workflow) so transient 429/5xx responses do not immediately hit the error path.
 - Add a lightweight audit step: on every run, append a row (timestamp, input hash, decision, branch taken) to a sheet or table so you can later measure volume and branch distribution — this feeds mod-108.
