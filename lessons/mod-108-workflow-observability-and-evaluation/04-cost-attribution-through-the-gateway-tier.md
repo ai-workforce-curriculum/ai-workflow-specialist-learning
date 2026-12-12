@@ -53,7 +53,7 @@ OpenAI's own native surface: project-scoped API keys for coarse attribution, a p
 
 Mentioned for completeness — a gateway native to Vercel-hosted stacks that routes across providers, logs usage, and integrates with the AI SDK. Specialists shipping on Vercel get it as a near-zero-config surface; outside Vercel it is less common.
 
-- Docs: <https://vercel.com/docs/ai-gateway> <!-- needs-research: confirm current Vercel AI Gateway URL, feature set, tagging / metadata surface, and pricing at date of use. -->
+- Docs: <https://vercel.com/docs/ai-gateway>. The hosted gateway offers request logging, provider failover, BYOK, budgets, and a Custom Reporting surface that supports spend queries by user, tag, or provider (see <https://vercel.com/docs/ai-gateway/observability-and-spend/custom-reporting>); verify current feature set and pricing at date of use.
 
 The specialist picks one gateway, not all four. The choice is driven by (a) the provider mix (single-provider OpenAI shops lean toward OpenAI-native; multi-provider shops need Portkey / Helicone / Vercel), (b) data-residency and compliance posture (self-hostable Helicone / Langfuse become attractive), and (c) whether the organisation already runs one of these for another team (align with it).
 
@@ -100,7 +100,7 @@ WHERE  metadata->>'workflow_id' = 'hr-triage'
 GROUP  BY model;
 ```
 
-Most gateways compute `cost_usd` from a pricing table they maintain per provider / per model; re-verify the pricing table matches the provider's published prices before trusting the dashboard. <!-- needs-research: confirm each vendor's cost-computation freshness vs provider list price at date of use. -->
+Most gateways compute `cost_usd` from a pricing table they maintain per provider / per model; before trusting the dashboard for billing-grade questions, spot-check the gateway's pricing table against the provider's published prices on the current pricing page.
 
 **(b) "What did team Y cost this month?"** Same shape, group by `team_id`. Feed this to finance's chargeback plane — or report it as a single line.
 
@@ -125,7 +125,7 @@ WHERE  metadata->>'user_id'   = :hashed_user_id
   AND  request_ts >= now() - interval '1 day';
 ```
 
-Most gateways expose a "user" view in the UI that renders this without SQL, but the SQL shape is the one the specialist falls back to when the UI does not slice by the dimension needed. <!-- needs-research: confirm which per-vendor UI surfaces offer native per-user quota views vs requiring export-and-query at date of use. -->
+Many gateways expose a "user" view in the UI (Helicone's `Helicone-User-Id` primitive is explicit about this surface) that renders this without SQL, but coverage varies by vendor — the SQL shape is the one the specialist falls back to when the UI does not slice by the dimension needed.
 
 ## A worked example
 
@@ -159,7 +159,7 @@ response = client.chat.completions.create(
 )
 ```
 
-<!-- needs-research: confirm Portkey SDK init signature, metadata-argument name, and virtual-key semantics on the pinned release. -->
+Portkey's docs show metadata can be attached per-call via `client.with_options(metadata=…)` or the `x-portkey-metadata` header; the client-init shape above is illustrative — re-verify against the pinned release at <https://portkey.ai/docs>.
 
 The invocation now has every dimension the three canonical questions need. The monthly roll-up query from the previous section answers "what did hr-triage cost this month?" without a single provider-dashboard screenshot. The dashboard panel the specialist publishes to the people-ops stakeholder has three numbers on it: invocations this month, cost this month, cost-per-invocation — all sourced from the gateway, all filterable by `workflow_version` so the v2-to-v3 cutover shows up as a step change.
 

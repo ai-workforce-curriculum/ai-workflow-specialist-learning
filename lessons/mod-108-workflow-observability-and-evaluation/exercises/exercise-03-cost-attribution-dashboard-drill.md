@@ -20,7 +20,7 @@ Pick ONE gateway and ONE workflow context. The three canonical questions must be
 
 - **Scenario A — Portkey in front of OpenAI or Anthropic.** Use the chapter 04 tagging taxonomy carried through Portkey's per-call `metadata` surface.
 - **Scenario B — Helicone in front of OpenAI or Anthropic.** Use Helicone's custom-property headers (`Helicone-Property-<name>`) for the tags and Helicone's user-tracking primitive for the hashed user id.
-- **Scenario C — OpenAI Traces / Usage API** with project-scoped keys as the coarse cut and the per-request `metadata` parameter as the fine cut. <!-- needs-research: confirm which Traces features are GA at date of use and whether the Usage API is admin-key gated. -->
+- **Scenario C — OpenAI Traces / Usage API** with project-scoped keys as the coarse cut and the per-request `metadata` parameter as the fine cut. The Usage and Costs APIs authenticate with an Admin API key (`Authorization: Bearer $OPENAI_ADMIN_KEY`, minted in the organisation settings), distinct from the standard project key used for Chat Completions; verify any remaining GA-vs-preview gating on the Traces surface against the current OpenAI platform docs at date of use.
 - **Scenario D — Vercel AI Gateway** if the workflow is Vercel-hosted; wire the AI SDK's metadata surface.
 
 Run the workflow (or replay the exercise 01 trace set through the chosen gateway) at least 50 times, spread across:

@@ -16,7 +16,7 @@ The specialist builds the sampling pipe. The specialist consumes feedback from t
 
 ## The sampling rate decision
 
-Risk tier and sampling rate are proportional. The numbers below are starting values — specific rates are workflow-dependent and the specialist tightens them against observed label volume and reviewer capacity. <!-- needs-research: confirm current enterprise HITL sampling-rate benchmarks for legal / HR / clinical-adjacency surfaces at date of use. -->
+Risk tier and sampling rate are proportional. The numbers below are illustrative starting values rather than published benchmarks — specific rates are workflow-dependent, and the specialist tightens them against observed label volume, reviewer capacity, and any sector-specific guidance the risk function provides.
 
 - **Highest-tier (legal drafting, clinical-adjacency navigation).** 10-20% sampling at launch, decaying to ~5% after 2-3 months of stable labels. "Stable" means the rubric scores are flat week over week and the reject rate is comfortably inside the dashboard band (see [chapter 03](./03-workflow-health-dashboard-for-stakeholders.md)).
 - **Medium-tier (HR policy interpretations, compliance classification).** 5% at launch, decaying to 1-2%.
@@ -42,9 +42,9 @@ The workflow pauses before the side effect; a human approves or denies before th
 
 Framework surfaces that fit:
 
-- **LangGraph** — the `interrupt()` primitive pauses a graph node, surfaces payload to the reviewer, and resumes via a `Command` on the next invocation. <!-- needs-research: confirm `interrupt()` / `Command` API shape on the pinned LangGraph release. -->
-- **Power Automate** — the "Start and wait for an approval" action (Microsoft Teams approvals, email approvals) suspends the flow until the approver responds. <!-- needs-research: confirm current action name and timeout/cancel semantics at date of use. -->
-- **Copilot Studio** — generative-actions-with-approval surface. See the `mod-103` platform coverage for the specialist's existing hands-on. <!-- needs-research: confirm Copilot Studio approval-action surface naming at date of use. -->
+- **LangGraph** — the `interrupt()` primitive (imported from `langgraph.types`) pauses a graph node, surfaces payload to the reviewer, and resumes via `Command(resume=…)` on the next invocation (see <https://langchain-ai.github.io/langgraph/concepts/human_in_the_loop/>).
+- **Power Automate** — the "Start and wait for an approval" action (Microsoft Teams approvals, email approvals) suspends the flow until the approver responds; see <https://learn.microsoft.com/en-us/power-automate/get-started-approvals> for the action catalogue and approval types.
+- **Copilot Studio** — agent-flow and generative-action surfaces compose with the Power Automate approvals connector to gate a side effect behind reviewer sign-off. See the `mod-103` platform coverage for the specialist's existing hands-on, and the current Copilot Studio docs at <https://learn.microsoft.com/en-us/microsoft-copilot-studio/> for the naming on the pinned release.
 
 The pre-action gate is sampled at 100% for the gated step shapes — every drafted legal email is reviewed before send, not 10% of them. This is the shape where sampling and approval blur; the specialist names which is which in the altitude memo.
 
@@ -69,8 +69,8 @@ The surface rule: the reviewer sees INPUT, OUTPUT, and enough CONTEXT (retrieved
 Options the specialist chooses between:
 
 - **Low-code review queues on the orchestration platform.** Power Automate approval UI inside Microsoft Teams; n8n with a Form-trigger-plus-respond pattern; a dedicated shared inbox with a lightweight label template. Cheapest to stand up. Works well when the review team is already on the same platform.
-- **Dedicated labelling tools.** Argilla (<https://argilla.io/> <!-- needs-research: confirm current Argilla LLM-output review features and hosting options at date of use. -->) and Label Studio (<https://labelstud.io/> <!-- needs-research: confirm current Label Studio LLM-output review features at date of use. -->) both support LLM-output review patterns at scale. Right choice when the review volume is high enough to justify the setup and when the reviewers are centralised.
-- **Ticketing integration.** Enterprise HR, legal, and compliance teams already have ticketing (ServiceNow, Jira, Zendesk). A pre-filled ticket the reviewer processes in their normal tool is often the right surface — zero new-tool-adoption cost, and the audit trail is already in the system of record. <!-- needs-research: confirm ServiceNow / Jira / Zendesk ticketing integration patterns for structured labelling at date of use. -->
+- **Dedicated labelling tools.** Argilla (<https://argilla.io/> — open-source, self-hostable, with a Hugging Face Spaces hosted option after joining HF) and Label Studio (<https://labelstud.io/> — offers LLM evaluations, RLHF / preference collection, and agentic-trace review surfaces) both support LLM-output review patterns at scale. Right choice when the review volume is high enough to justify the setup and when the reviewers are centralised.
+- **Ticketing integration.** Enterprise HR, legal, and compliance teams already have ticketing (ServiceNow, Jira, Zendesk, or similar). A pre-filled ticket the reviewer processes in their normal tool is often the right surface — zero new-tool-adoption cost, and the audit trail is already in the system of record. Concrete integration patterns (custom fields for the labels, webhooks back into the goldset pipe) are platform-specific and the specialist designs them with the ticketing admin.
 
 ## The feedback data pipeline
 
@@ -87,7 +87,7 @@ The dashboards from [chapter 03](./03-workflow-health-dashboard-for-stakeholders
 
 ## Framework-native HITL hooks
 
-A worked example on one framework, not all of them — the pattern transfers. LangGraph's `interrupt()` + `Command` resume primitive (<https://langchain-ai.github.io/langgraph/concepts/human_in_the_loop/> <!-- needs-research: confirm current LangGraph HITL API surface and resume semantics at date of use. -->) for a pre-action gate on the legal clause drafting workflow:
+A worked example on one framework, not all of them — the pattern transfers. LangGraph's `interrupt()` + `Command` resume primitive (<https://langchain-ai.github.io/langgraph/concepts/human_in_the_loop/>) for a pre-action gate on the legal clause drafting workflow:
 
 ```python
 # Illustrative — re-verify API shape against the pinned LangGraph release.
@@ -110,7 +110,7 @@ def legal_clause_approval_node(state: State) -> Command:
 
 The node suspends the graph, hands the payload to the reviewer surface, and resumes when the reviewer submits a decision. The CORRECTED path is where the goldset grows — `decision["corrected_text"]` is the expected output the goldset-augmentation script will store on the new case.
 
-The equivalent surfaces on other platforms: Copilot Studio's generative-actions-with-approval and Power Automate's "Start and wait for an approval" action. The shape is the same — suspend the workflow, surface the payload, resume on decision — and the `mod-103` platform coverage the specialist already has is where the configuration lives. <!-- needs-research: confirm current generative-actions-with-approval and Power Automate approval-action surfaces at date of use. -->
+The equivalent surfaces on other platforms: Copilot Studio agent-flow / generative-action steps composed with the approvals connector, and Power Automate's "Start and wait for an approval" action (see <https://learn.microsoft.com/en-us/power-automate/get-started-approvals>). The shape is the same — suspend the workflow, surface the payload, resume on decision — and the `mod-103` platform coverage the specialist already has is where the configuration lives.
 
 ## Sampling and consent / data governance callout
 
@@ -118,7 +118,7 @@ HITL sampling is the specialist's eval-loop mechanic. The DISCIPLINE of required
 
 The specialist does not DECIDE which workflows require HITL on their own. That is a cross-functional risk conversation with Legal, Compliance, HR, and (if clinical-adjacency) the clinical leadership — a conversation the `ai-risk-engineer` (level 25 peer, inherited via `mod-109`) scaffolds. The specialist consumes the decision and implements the pipe.
 
-Sampled records are also consented data. The user whose invocation was sampled and whose output was reviewed by a human — their data went past one more set of eyes than the baseline workflow. Consent language in the workflow's user-facing disclosure covers this; the specialist confirms with Legal that the disclosure is in place before turning the pipe on. <!-- needs-research: confirm current enterprise disclosure patterns for sampled-review consent at date of use. -->
+Sampled records are also consented data. The user whose invocation was sampled and whose output was reviewed by a human — their data went past one more set of eyes than the baseline workflow. Consent language in the workflow's user-facing disclosure covers this; the exact disclosure pattern is organisation- and jurisdiction-specific, so the specialist confirms with Legal that the disclosure is in place before turning the pipe on.
 
 ## The signal to escalate to mandatory approval
 

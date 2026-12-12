@@ -27,7 +27,7 @@ Pick ONE. The dashboard surface you pick commits you to a host the stakeholder c
 All deliverables live under `exercise-02/` in your exercise repo.
 
 - `dashboard/` — the dashboard export. One of:
-  - `langsmith-dashboard-config.json` (or the Langfuse / Phoenix / Weave equivalent). <!-- needs-research: confirm export format at date of use. -->
+  - `langsmith-dashboard-config.json` (or the Langfuse / Phoenix / Weave equivalent — the exact export format is vendor-specific and may be JSON, YAML, or a shareable saved-view URL; use whatever the pinned vendor UI exposes).
   - `grafana-dashboard.json` plus the data-source config and the SQL queries powering each panel.
   - A screenshot bundle (`dashboard-screenshots/`) with each of the five panels captioned.
 - `target-bands.md` — a table with ONE row per metric: metric, caption (stakeholder-friendly), GOOD band, WARNING band, BAD band, data window, rationale (one sentence). The target bands must be defensible NUMBERS, not placeholders.

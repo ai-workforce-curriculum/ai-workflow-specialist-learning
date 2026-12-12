@@ -52,9 +52,8 @@ Four sources, four fidelity levels. A healthy goldset draws from all four.
 
 ## Promptfoo coverage
 
-<!-- needs-research: confirm current promptfoo config schema, assert types, and CLI flags — see https://www.promptfoo.dev/docs/ -->
 
-Promptfoo is a CLI-first eval harness oriented around prompt engineering. The configuration lives in `promptfooconfig.yaml` next to the prompt. The three top-level sections are **prompts** (what to evaluate — a file reference, an inline template, or a provider-native function), **providers** (the model configurations — `openai:gpt-4o-mini`, `anthropic:claude-...`, custom HTTP endpoints), and **tests** (the goldset cases plus the asserts applied to each).
+Promptfoo is a CLI-first eval harness oriented around prompt engineering. The configuration lives in `promptfooconfig.yaml` next to the prompt. The three top-level sections are **prompts** (what to evaluate — a file reference, an inline template, or a provider-native function), **providers** (the model configurations — `openai:gpt-4o-mini`, `anthropic:claude-...`, custom HTTP endpoints), and **tests** (the goldset cases plus the asserts applied to each). See the current config reference at <https://www.promptfoo.dev/docs/configuration/reference/>.
 
 The asserts library is where the schema from above lands on a concrete check. The useful subset for the specialist:
 
@@ -98,9 +97,8 @@ Run with `promptfoo eval`; the CLI emits a pass/fail table and a diff against th
 
 ## DeepEval coverage
 
-<!-- needs-research: confirm current DeepEval API, metric classes, and assertion helpers — see https://docs.confident-ai.com/ -->
 
-DeepEval takes a different shape — pytest-native rather than YAML-driven. Each case is an `LLMTestCase`, each metric is a Python object, and `assert_test` is the assertion that fails the test when a metric scores below threshold. For specialists already running `pytest` on their workflow code, DeepEval slots into the existing test suite.
+DeepEval takes a different shape — pytest-native rather than YAML-driven. Each case is an `LLMTestCase`, each metric is a Python object, and `assert_test` is the assertion that fails the test when a metric scores below threshold. For specialists already running `pytest` on their workflow code, DeepEval slots into the existing test suite. See the current metrics reference at <https://deepeval.com/docs/metrics-llm-evals>.
 
 The useful metrics for the specialist:
 
