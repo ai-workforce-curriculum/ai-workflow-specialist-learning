@@ -1,5 +1,9 @@
 # Labs for mod-104-llm-provider-apis-in-workflows (LLM Provider APIs and Integration Patterns in Workflows)
 
-Planned labs:
+Guided, step-by-step hands-on sessions that build the reading-and-recognition muscles the module's exercises assume. Each lab is scoped so a specialist can finish it in a single sitting; none duplicate the exercises, and each names where it feeds back into them.
 
-- `lab-01` — lab-01
+- [`lab-01-trace-a-live-sse-stream-from-an-llm-provider.md`](lab-01-trace-a-live-sse-stream-from-an-llm-provider.md) — ~45 min · fire a streaming call with `curl` and read the raw SSE transcript against chapter 06's event-boundary notes (OpenAI mandatory; Anthropic optional stretch). Output: a captured transcript, an annotation note, and a committed checkpoint. Feeds the streaming-vs-request-response decision rule (exercise 04 when it lands).
+- [`lab-02-verify-a-slack-webhook-hmac-signature-against-a-fixture.md`](lab-02-verify-a-slack-webhook-hmac-signature-against-a-fixture.md) — ~60 min · reproduce Slack's `X-Slack-Signature` algorithm locally against a synthetic fixture, exercise four outcomes (valid, tampered body, stale timestamp, wrong secret), and commit the verifier plus notes. Feeds the webhook half of exercise 06 (OAuth / webhook / SaaS-connector wiring).
+- [`lab-03-diff-the-same-classifier-across-three-provider-shapes.md`](lab-03-diff-the-same-classifier-across-three-provider-shapes.md) — ~60 min · hand-author the OpenAI Chat Completions, Anthropic Messages, and Gemini `generateContent` request bodies for the same classifier, `diff` them in pairs, and write an annotated field-by-field table. Reading drill — no API calls fired. Feeds exercise 01's comparison memo and exercise 02's schema-contract work.
+
+Each lab stands alone; take them in any order. Lab 03 is a good warm-up before exercise 01, lab 01 is a good warm-up before exercise 04, and lab 02 is a good warm-up before exercise 06.
