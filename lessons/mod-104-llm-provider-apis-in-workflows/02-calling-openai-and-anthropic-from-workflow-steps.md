@@ -37,7 +37,7 @@ Content-Type: application/json
 }
 ```
 
-<!-- needs-research: current recommended Chat Completions model IDs for small/mid/frontier tiers; OpenAI rotates these quarterly. -->
+The specialist replaces `<model-id>` with a current OpenAI model name from the provider's pricing page; names rotate across releases, so the id is pinned in the workflow and reviewed on a cadence (see [chapter 07](07-model-tier-selection-per-workflow-step.md)).
 
 Response fields the next workflow step reads:
 
@@ -97,7 +97,7 @@ Content-Type: application/json
 }
 ```
 
-<!-- needs-research: confirm which platforms (n8n, Zapier, Make, Power Automate AI Builder, Copilot Studio) have first-party Responses API connectors at parity with their Chat Completions connectors at time of use. Platforms adopt the Responses API at different speeds. -->
+Platform support for the Responses API lags Chat Completions on most low-code platforms; the specialist confirms connector coverage against the vendor's current release notes before committing to the Responses surface.
 
 The specialist chooses between the two primarily on three factors: connector coverage on the chosen platform (if the platform's node is behind, Chat Completions is often the path of least resistance), whether the workflow benefits from stateful follow-up (chat-shaped workflows, long tool-use chains), and whether the organisation has standardised on one or the other. For a stateless single-shot classifier, either works; for a multi-turn tool-using step, Responses pays off.
 
@@ -115,7 +115,7 @@ anthropic-version: 2023-06-01
 Content-Type: application/json
 ```
 
-<!-- needs-research: the `anthropic-version` value evolves; confirm the current recommended version at time of use. -->
+`anthropic-version` is a dated string. `2023-06-01` remains valid for existing integrations; new work generally pins to the most recent published version per Anthropic's [versioning guide](https://docs.anthropic.com/en/api/versioning).
 
 ```json
 {
@@ -260,7 +260,7 @@ The next step reads `choices[0].message.content` and parses the JSON.
 }
 ```
 
-<!-- needs-research: confirm the current `text.format` / `response_format` shape for structured output under the Responses API — OpenAI has adjusted the block between early-access and GA. -->
+Under the Responses API, the schema sits inside `text.format` with the same `type: "json_schema"`, `name`, `schema`, and `strict` fields — one level down from the Chat Completions `response_format.json_schema` wrapper (see the [OpenAI structured outputs guide](https://platform.openai.com/docs/guides/structured-outputs)).
 
 The next step reads the `output_text` helper (if the platform exposes it) or walks the `output` array.
 

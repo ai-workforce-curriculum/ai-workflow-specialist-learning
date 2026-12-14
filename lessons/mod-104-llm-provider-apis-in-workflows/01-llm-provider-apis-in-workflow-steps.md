@@ -32,7 +32,7 @@ Five provider surfaces are covered across the module. Every workflow a level-25 
 
 ### OpenAI — Chat Completions and Responses
 
-OpenAI maintains two LLM surfaces at the same time. The **Chat Completions API** (`POST /v1/chat/completions`) is the older, stateless surface — broadly supported by every platform connector and every third-party router. A request is a `messages` array (system, user, assistant turns), a `model`, and a small set of sampling parameters; the response is a `choices` array whose first element carries the assistant's reply. The **Responses API** (`POST /v1/responses`) is the newer surface. It is stateful (a response can be stored server-side and referenced in follow-up calls with `previous_response_id`), supports built-in tools (web search, file search, computer use) alongside caller-defined tools, and has a slightly different output shape. Platforms adopt the Responses API at different speeds. <!-- needs-research: confirm which of n8n, Zapier, Make, Power Automate, Copilot Studio have first-party Responses-API connectors at parity with their Chat Completions connectors at date of use. --> Chapter 02 shows both.
+OpenAI maintains two LLM surfaces at the same time. The **Chat Completions API** (`POST /v1/chat/completions`) is the older, stateless surface — broadly supported by every platform connector and every third-party router. A request is a `messages` array (system, user, assistant turns), a `model`, and a small set of sampling parameters; the response is a `choices` array whose first element carries the assistant's reply. The **Responses API** (`POST /v1/responses`) is the newer surface. It is stateful (a response can be stored server-side and referenced in follow-up calls with `previous_response_id`), supports built-in tools (web search, file search, computer use) alongside caller-defined tools, and has a slightly different output shape. Platforms adopt the Responses API at different speeds, so connector coverage varies by product and release. Chapter 02 shows both.
 
 ### Anthropic — Messages
 
@@ -40,7 +40,7 @@ Anthropic exposes a single modern surface: the **Messages API** (`POST /v1/messa
 
 ### Google Gemini
 
-The Gemini API exposes `models/{model}:generateContent` as its main surface. Content is parts-based — each turn is an array of parts that can be text, inline data (base64-encoded bytes), or file references. The role field uses `model` where OpenAI and Anthropic use `assistant`. `generationConfig` carries temperature, `maxOutputTokens`, `responseMimeType`, and `responseSchema` (Gemini's first-class structured output). There is a split between the consumer **Gemini API** (AI Studio API key) and **Vertex AI Gemini** (Google Cloud IAM, service account, VPC-aware). Chapter 03 shows the call shape. <!-- needs-research: confirm current endpoint paths and SDK method names across the Gemini API / Vertex AI Gemini split; Google has re-organised this surface more than once. -->
+The Gemini API exposes `models/{model}:generateContent` as its main surface. Content is parts-based — each turn is an array of parts that can be text, inline data (base64-encoded bytes), or file references. The role field uses `model` where OpenAI and Anthropic use `assistant`. `generationConfig` carries temperature, `maxOutputTokens`, `responseMimeType`, and `responseSchema` (Gemini's first-class structured output). There is a split between the consumer **Gemini API** (AI Studio API key, host `generativelanguage.googleapis.com`) and **Vertex AI Gemini** (Google Cloud IAM, service account, VPC-aware, host `{region}-aiplatform.googleapis.com`). Chapter 03 shows the call shape.
 
 ### Azure OpenAI Service
 
@@ -111,7 +111,7 @@ Content-Type: application/json
 }
 ```
 
-<!-- needs-research: the exact model id for the small/fast tier changes with each OpenAI family release; the specialist pins the current id and marks a review cadence. -->
+The exact model id behind `<small-tier>` changes with each OpenAI family release; the specialist pins the current id in the workflow and sets a review cadence.
 
 The response's `choices[0].message.content` is a JSON string that the next workflow node parses into the `priority` field.
 

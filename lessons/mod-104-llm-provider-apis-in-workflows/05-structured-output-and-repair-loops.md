@@ -54,7 +54,7 @@ OpenAI's Chat Completions and Responses APIs accept a `response_format` object t
 
 With `strict: true`, OpenAI constrains generation so the output matches the schema exactly. With `strict: false` (or `"type": "json_object"` without a schema), the output is best-effort JSON and a validator is mandatory.
 
-<!-- needs-research: confirm the current support matrix for strict JSON-schema mode across Chat Completions and the Responses API, and across the model lineup (some older models do not support strict mode). -->
+Strict JSON-schema mode is supported on both Chat Completions and the Responses API (as well as the Assistants, Fine-tuning, and Batch APIs) on OpenAI's Structured-Outputs-capable model lineup; older models fall back to best-effort JSON. The [OpenAI structured outputs guide](https://platform.openai.com/docs/guides/structured-outputs) lists the current supported models and schema subset.
 
 ### Anthropic — tool_use as structured output
 
@@ -96,7 +96,7 @@ Gemini's `generationConfig` natively carries structured-output primitives:
 }
 ```
 
-Note the upper-case type names (`OBJECT`, `STRING`), which differ from JSON Schema's lower-case conventions. <!-- needs-research: confirm Gemini's structured-output surface — Google has adjusted the case and the JSON-Schema-subset supported between preview and GA. -->
+Note the upper-case type names (`OBJECT`, `STRING`), which belong to Gemini's own `Schema` type and differ from JSON Schema's lower-case conventions; Gemini also exposes a sibling `responseJsonSchema` / lowercase path for callers that prefer standard JSON Schema. The specialist confirms which form the current SDK or connector emits.
 
 ### AWS Bedrock Converse — tool_use idiom
 
@@ -176,7 +176,7 @@ result = guard(
 return result.validated_output
 ```
 
-<!-- needs-research: current Guardrails AI entry-point API. The project has shipped at least two distinct top-level APIs (RAIL definition files vs. Pydantic-backed Guards); confirm which is current before quoting code. -->
+Current Guardrails releases expose the Pydantic-backed `Guard` class (e.g. `Guard.for_pydantic`, `Guard().use(...)`) with the pre-built validators installed from Guardrails Hub; the older RAIL XML definition style remains supported for backward compatibility. See the [Guardrails AI documentation](https://www.guardrailsai.com/docs) for the current entry-point shape.
 
 What Guardrails adds over a hand-authored validator step:
 

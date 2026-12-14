@@ -80,7 +80,7 @@ The model returns a `content` block with `type: "tool_use"` carrying `id`, `name
 }]
 ```
 
-<!-- needs-research: confirm Gemini continues to use `functionDeclarations` and the upper-case type enum, which have shifted between preview and GA. -->
+Gemini accepts both its own uppercase `Schema` type names (`OBJECT`, `STRING`) via the `parameters` field and standard lowercase JSON Schema via a sibling `parametersJsonSchema` field; the specialist confirms which form the current SDK or connector emits.
 
 The model's response includes `candidates[0].content.parts[]` with a `functionCall` part, and the follow-up call sends a `functionResponse` part back.
 

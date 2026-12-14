@@ -52,11 +52,11 @@ The specialist picks per step:
 
 Platform streaming support is one of the most-changed areas of the module. Any claim here should be verified against the current vendor documentation before you quote it.
 
-- **n8n.** Streaming is supported on specific AI-oriented nodes (notably the AI Agent and AI Chain nodes) — the node consumes the stream and emits incrementally in chat-shaped surfaces. A standard HTTP Request node will buffer the full response unless the specialist writes explicit SSE handling in a code step. <!-- needs-research: confirm which AI nodes in the current n8n release support streaming through to downstream nodes vs. only to the chat trigger. -->
-- **Zapier AI Actions.** <!-- needs-research: Zapier's step-level execution model historically buffers; confirm current AI Actions streaming posture. -->
-- **Make OpenAI module.** <!-- needs-research: Make modules pass data between modules on completion; confirm whether any current AI module exposes a streaming variant. -->
+- **n8n.** Streaming is supported on the AI Agent and Respond to Webhook nodes when the executed trigger's Response Mode is set to Streaming response, per [n8n's streaming-responses docs](https://docs.n8n.io/workflows/streaming/); a standard HTTP Request node will buffer the full response unless the specialist writes explicit SSE handling in a code step.
+- **Zapier AI Actions.** Zapier's cloud step-execution model buffers between steps; AI Actions return a completed result rather than streaming tokens between Zap steps.
+- **Make OpenAI module.** Make modules pass data between modules on completion; AI modules typically return completed responses rather than streaming variants.
 - **Microsoft Copilot Studio.** Streams incremental text to the chat surface when the agent is answering in a conversational flow. Downstream Topic actions still see the completed answer; streaming is a *display* behaviour, not a *data-flow* behaviour.
-- **Power Automate AI Builder.** <!-- needs-research: AI Builder actions historically run synchronously inside a cloud flow; confirm whether current GPT actions support streaming. -->
+- **Power Automate AI Builder.** AI Builder GPT actions run synchronously inside a cloud flow, returning a completed response; streaming to downstream actions is not the dominant shape.
 - **Zapier / Make / Power Automate chat-shaped front doors** (Zapier Interfaces, Make dataflows, Copilot Studio) are more likely to support streaming than the batch-shaped automation surfaces in the same products. If the goal is a streaming chat UI, pick the platform's chat-shaped node, not its automation node.
 
 The rule when uncertain: assume the platform node buffers unless the documentation explicitly describes streaming end-to-end, and mark the assumption with a `needs-research` tag in the design doc.
@@ -137,7 +137,7 @@ The workflow: a user mentions the bot in a Slack channel with a message or file;
 
 - Surface: Slack reply. UI-facing.
 - Platform: Zapier (chosen in `mod-103`).
-- Platform streaming posture for AI Actions -> Slack Send Message: <!-- needs-research: confirm Zapier AI Actions do not stream through to a Slack Send Message step. --> Assume buffered until verified.
+- Platform streaming posture for AI Actions -> Slack Send Message: buffered — Zapier's step-execution model completes each step before firing the next, so a Slack Send Message downstream of an AI Action receives the full generation rather than chunks.
 
 The specialist's design:
 

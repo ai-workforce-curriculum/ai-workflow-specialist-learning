@@ -17,7 +17,7 @@ Gemini exposes the same generation surface through two front doors:
 - **Gemini API (AI Studio).** A consumer API addressable at `https://generativelanguage.googleapis.com/`, authenticated with an AI Studio API key. Fast to set up; limited data-residency and private-networking guarantees. Appropriate for prototypes and non-sensitive workflows.
 - **Vertex AI Gemini.** The enterprise front door, addressable at a regional endpoint under `https://{region}-aiplatform.googleapis.com/`, authenticated with Google Cloud IAM (service account JSON key, Workload Identity, or ADC). Supports VPC Service Controls, regional data residency, CMEK, Private Google Access. This is the right default for production workflows in a regulated environment.
 
-<!-- needs-research: confirm the current region-scoped Vertex AI endpoint pattern and the current Gemini API host; Google has rebranded "generative language" to "Gemini API" and may continue to adjust URL paths. -->
+The consumer host is `generativelanguage.googleapis.com`; Vertex regional endpoints follow `https://{region}-aiplatform.googleapis.com/v1/projects/{project}/locations/{region}/publishers/google/models/{model}:generateContent`, per the [Vertex AI API reference](https://cloud.google.com/vertex-ai/generative-ai/docs/reference/rest).
 
 The call shape itself is the same: `POST .../models/{model}:generateContent` with a JSON body. The content is **parts-based**: every turn carries an array of parts rather than a single string.
 
@@ -96,7 +96,7 @@ Azure hosts OpenAI models inside the customer's Azure tenant. The call shape loo
 
 3. **An `api-version` query parameter is pinned explicitly.** Azure maintains a rolling set of preview and GA API versions and deprecates old ones on a documented schedule. The connector (or the HTTP-node URL) must carry the current `api-version` string.
 
-<!-- needs-research: confirm the current recommended GA `api-version` and the latest preview version. Azure updates this quarterly. -->
+Azure's [API version lifecycle page](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/api-version-lifecycle) lists the current GA and preview `api-version` strings and their deprecation dates; the specialist pins a specific value and tracks that page. Microsoft has also introduced a dated-version-free v1 endpoint for the latest features.
 
 Minimal request (via the Chat Completions-shaped Azure endpoint):
 
@@ -157,7 +157,7 @@ Content-Type: application/json
 }
 ```
 
-<!-- needs-research: current Bedrock Converse `modelId` strings for each family (e.g. `anthropic.claude-*`, `meta.llama-*`, `amazon.nova-*`). Bedrock rotates these with every family release and introduces inference-profile IDs alongside base model IDs. -->
+Bedrock rotates model IDs with every family release and ships cross-region inference-profile IDs alongside base IDs; the specialist looks up current strings in the AWS Bedrock supported-foundation-models page before pinning.
 
 Response shape:
 
