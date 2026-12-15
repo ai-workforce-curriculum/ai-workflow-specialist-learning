@@ -1,3 +1,5 @@
-# Workflow Prompt Engineering and Chaining Patterns quizzes
+# Quizzes for mod-105-workflow-prompt-engineering (Workflow Prompt Engineering and Chaining Patterns)
 
-Authored under the autonomous fill-in loop.
+- [`quiz-01-workflow-prompt-engineering-and-chaining-patterns.md`](quiz-01-workflow-prompt-engineering-and-chaining-patterns.md) — 12 multiple-choice questions spanning all seven chapters: the workflow-step prompt's two contracts (upstream and downstream) and its three physical homes, the RTCCF skeleton with Role in the system layer and Constraints as commands, the pre-process → extract → validate → post-process chain with the retry edge on the extract node, the four context-window buckets and the XML-tag-plus-system-prompt-rule hygiene at the context seam, 3-5 few-shot examples chosen for coverage over duplication paired with native structured output and a documented enum escape hatch, chain-of-thought with a `<reasoning>` demarcation and a three-branch (human-review / retry-with-reason / validate-and-post-process) fallback graph that lives in the graph rather than in the prompt, and the adapted-SemVer change log with mandatory rollback discipline.
+
+Treat each quiz as a reading cue — missed questions point back to the chapter you should re-read, not to a score. Answer keys include one-to-two-sentence explanations citing the originating chapter.

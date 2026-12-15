@@ -1,5 +1,9 @@
 # Labs for mod-105-workflow-prompt-engineering (Workflow Prompt Engineering and Chaining Patterns)
 
-Planned labs:
+Guided, step-by-step hands-on sessions that build the reading-and-recognition muscles the module's exercises assume. Each lab is scoped so a specialist can finish it in a single sitting, stays at the raw HTTP / `curl` level (no workflow-platform build required), and names where it feeds back into the exercises so the two do not overlap.
 
-- `lab-01` — lab-01
+- [`lab-01-rtccf-before-after-via-curl.md`](lab-01-rtccf-before-after-via-curl.md) — ~45 min · fire a vague prompt and its RTCCF-structured rewrite through one provider on the same three test inputs, confirm Role actually landed in the system layer (chapter 02), and annotate the six responses. Output: two prompt files, six captured response blobs, one annotation note, a committed checkpoint. Feeds the ingredient-by-ingredient defence memo in exercise 01.
+- [`lab-02-context-seam-injection-probe-via-curl.md`](lab-02-context-seam-injection-probe-via-curl.md) — ~45 min · fire three crafted injection payloads (ignore-previous-instructions, markdown-heading injection, attempted closing-tag) through a naive prompt and an XML-tag-demarcated prompt with the system-prompt "treat as data" rule from chapter 04, and read the six responses side-by-side. Output: two prompt templates, three payloads, six response blobs, one annotation note. Feeds the mapping-table + truncation-policy work in exercise 03 and previews the `mod-109` hand-off for the semantic ceiling.
+- [`lab-03-reasoning-block-extraction-via-curl.md`](lab-03-reasoning-block-extraction-via-curl.md) — ~45 min · fire a CoT prompt three times against one provider, write a tiny splitter that carves the `<reasoning>...</reasoning>` block out of the completion (chapter 06), and confirm the downstream parse works on the JSON answer alone — reasoning stays in the trace, never flows downstream. Output: one CoT prompt, three inputs, three completions, a shell or Python splitter, three reasoning + answer pairs, one annotation note. Feeds the full self-check + 3-branch fallback workflow in exercise 05.
+
+Each lab stands alone; take them in any order. Lab 01 is a good warm-up before exercise 01, lab 02 pairs cleanly with exercise 03, and lab 03 pairs cleanly with exercise 05.
