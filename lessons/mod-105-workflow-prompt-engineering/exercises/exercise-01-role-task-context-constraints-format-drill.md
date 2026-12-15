@@ -55,7 +55,7 @@ Pick ONE of these three scenarios and commit to it in the README's first paragra
 - The Format section of the after prompt describes an output shape a downstream workflow node can parse without heuristics: named fields, enum values enumerated in full, and an explicit handler for unknown or missing values (`"unspecified"`, `"unknown"`, empty array, etc.).
 - The `README.md` memo defends each of the five ingredient choices with a one-sentence "this breaks if we DON'T do this" argument. Generic "good prompts have structure" is not enough — be specific about the failure mode you prevented.
 - `runs/` contains six raw response blobs (three per provider) against the same three inputs. Reviewer will diff shapes.
-- No plaintext credentials in any committed artefact. Reviewer will grep. <!-- needs-research: confirm 2026-12-02 whether OpenAI/Anthropic have rotated key prefixes beyond `sk-` / `sk-ant-` by the time you run this -->
+- No plaintext credentials in any committed artefact. Reviewer will grep. As of late 2026, OpenAI keys still begin with `sk-` (project-scoped `sk-proj-`, service-account `sk-svcacct-`, and admin `sk-admin-` are all `sk-`-prefixed variants) and Anthropic keys still begin with `sk-ant-`, so a grep for `sk-` catches both families; re-check your provider's current prefix list before you run this in case new variants have shipped.
 
 ## Stretch goals
 

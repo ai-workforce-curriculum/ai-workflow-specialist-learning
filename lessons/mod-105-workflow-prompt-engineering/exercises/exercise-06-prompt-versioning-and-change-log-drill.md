@@ -11,7 +11,7 @@ Move an inlined workflow prompt out of the step's text box and into a managed su
 - Completed [chapter 07](../07-prompt-versioning-and-change-log.md) of this module; you have the SemVer-for-prompts mapping and the CHANGELOG entry shape to hand.
 - Platform standing from `mod-103` — a workflow platform you can author on and publish from.
 - A small stable eval set, 10 items minimum. Reuse the eval slice from exercise 04 if you have one; otherwise author a greenfield 10-item set and treat it as fixed for the duration of the drill.
-- EITHER a platform that supports managed prompt templates (Copilot Studio prompt actions, AI Builder prompt gallery, n8n Prompt node, Zapier AI Actions library) and gives you addressable version ids, OR a git repo to serve as the version substrate with tags. Pick one. <!-- needs-research: platform-native prompt-versioning support shifts release-to-release; verify current support on your chosen platform before authoring. -->
+- EITHER a platform that supports managed prompt templates (examples have historically included Copilot Studio prompt actions, AI Builder prompt gallery, n8n Prompt node, Zapier AI Actions library — exact support and naming varies by platform and release, so verify current docs for your chosen platform before authoring) and gives you addressable version ids, OR a git repo to serve as the version substrate with tags. Pick one.
 - A prior workflow prompt you authored in an earlier mod-105 exercise (the RTCCF-structured one from exercise 01 is a good default). If none is to hand, author a small classifier prompt as v1.0 greenfield and declare so in the CHANGELOG.
 
 ## Deliverables
@@ -61,7 +61,7 @@ Same prompt lineage throughout. Same eval set throughout. Same input shape at v1
 
 ## Stretch goals
 
-- Register the prompt in a third-party prompt-management tool — LangSmith, Langfuse, Humanloop, PromptLayer, or Promptfoo. Pick one. Mark any specific feature claim with `<!-- needs-research -->`; these tools' versioning and eval features move. <!-- needs-research: third-party prompt-management tool features (versioning, gated promotion, eval integration) shift release-to-release. -->
+- Register the prompt in a third-party prompt-management tool — LangSmith, Langfuse, Humanloop, PromptLayer, or Promptfoo are commonly cited examples, but specific features (versioning, gated promotion, eval integration) vary by tool and release, so check each tool's current docs before relying on a particular capability. Pick one.
 - Add a PATCH release v1.1.1 that fixes a typo in the prompt body. Demonstrate — in the CHANGELOG entry — that no eval rerun was required because the change is cosmetic. State the rule you used to decide that.
 - Set up a pre-promotion gate: a published version cannot be marked `active` in the workflow until the eval for that version has been attached to the CHANGELOG entry. Describe the mechanism (platform approval step, a reviewer checklist, or a CI check on the git repo).
 

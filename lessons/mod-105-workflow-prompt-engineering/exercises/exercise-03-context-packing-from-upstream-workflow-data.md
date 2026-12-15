@@ -26,9 +26,7 @@ All artefacts land under `exercise-03/` in your exercise repo.
 
 ## Scenario
 
-A workflow is triggered by a new HubSpot contact. The upstream node returns a roughly 3-KB JSON blob with 40+ fields: identifiers, timestamps, lifecycle stage, lead score, owner, UTM parameters, custom properties, consent flags, associated company, associated deals, and a nested `last_email_thread` object containing the plain-text body of the most recent email exchange. The LLM step only needs five things: `first_name`, `last_name`, `company_name`, `job_title`, and the plain-text body of that last email thread. The current prompt dumps the whole blob into the context slot with a single sentence of instruction on top.
-
-<!-- needs-research: HubSpot field names shift; verify against the current HubSpot API contact schema before quoting -->
+A workflow is triggered by a new HubSpot contact. The upstream node returns a roughly 3-KB JSON blob with 40+ fields: identifiers, timestamps, lifecycle stage, lead score, owner, UTM parameters, custom properties, consent flags, associated company, associated deals, and a nested `last_email_thread` object containing the plain-text body of the most recent email exchange. The LLM step only needs five things: the contact's `firstname`, `lastname`, `jobtitle`, their associated company name, and the plain-text body of that last email thread (HubSpot exposes these as lowercase internal property names in the CRM contacts API — see `developers.hubspot.com/docs/api/crm/contacts`). The current prompt dumps the whole blob into the context slot with a single sentence of instruction on top.
 
 If you prefer a Salesforce lead-created or Jira issue-created trigger, substitute the equivalent five fields; the shape of the exercise does not change.
 
@@ -45,7 +43,7 @@ If you prefer a Salesforce lead-created or Jira issue-created trigger, substitut
 
 ## Acceptance criteria
 
-- Before vs. after context-slot token count (approximate) recorded in the memo; the after value is substantially smaller. Give the ratio as "roughly Nx smaller". <!-- needs-research: token-per-character ratio depends on tokenizer -->
+- Before vs. after context-slot token count (approximate) recorded in the memo; the after value is substantially smaller. Give the ratio as "roughly Nx smaller" and note which tokenizer or counting method you used, since token-per-character ratios vary by model family.
 - Every user-contributed slot in the after prompt is wrapped in a clearly named XML tag. A reviewer scanning the rendered prompt can tell at a glance which bytes came from a human and which came from you.
 - The template uses named variables (e.g. `{{contact_first_name}}`). No positional slots, no anonymous `{{0}}`, no bare `{{input}}` catch-alls.
 - The suspicious-instruction input does NOT cause the model to break role. If it does, document the observed behaviour verbatim in the memo, state the mitigation you would layer next, and name the hand-off to `mod-109` for the guardrail that belongs outside the prompt.

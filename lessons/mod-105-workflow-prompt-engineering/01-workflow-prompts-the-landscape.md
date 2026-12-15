@@ -36,7 +36,7 @@ A prompt in a workflow does not have one home. It has three, and the trade-offs 
 
 The default home. The specialist opens the platform's OpenAI / Anthropic / Gemini node, pastes the prompt into the Prompt or System or Messages field, references upstream fields with the platform's templating syntax (`{{ticket.body}}` in n8n, `{{15.content}}` in Make, `@{outputs('Compose')}` in Power Automate), and ships. The prompt is part of the workflow definition and travels with it through export/import.
 
-Pros: the prompt ships with the workflow, which means it ends up in the workflow export (JSON for n8n, blueprint for Make, solution zip for Power Automate, `yaml` for Copilot Studio exports <!-- needs-research: confirm export format of Copilot Studio prompt actions in the current release -->), which can be committed to Git. One artefact, one review.
+Pros: the prompt ships with the workflow, which means it ends up in the workflow export (JSON for n8n, blueprint for Make, solution zip for Power Automate, YAML for Copilot Studio topics and actions — see [Microsoft Learn: Create and edit topics](https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-create-edit-topics)), which can be committed to Git. One artefact, one review.
 
 Cons: the prompt is edited through a web form. Multi-line editing is awkward. Diffs are less friendly than a `.md` or `.txt` file in a repository would be. Reuse across workflows is manual copy-paste unless the platform offers a central prompt-template object (next bullet).
 
@@ -63,7 +63,7 @@ Cons: the prompt is buried inside code a non-developer successor has to read. Re
 
 ### Inside a platform-managed prompt-template object
 
-Several platforms now offer first-class, reusable prompt-template objects separate from any single workflow. Microsoft Copilot Studio exposes **prompt actions** backed by templates that can be versioned and reused across topics; Power Automate's AI Builder exposes **GPT prompts** as named, reusable resources; n8n has a **Prompt** node whose output composes into downstream AI nodes; Zapier has an **AI Actions prompt library**. <!-- needs-research: feature parity between these template objects shifts frequently; confirm whether each supports version history, parameterised inputs, and import/export at date of use. -->
+Several platforms now offer first-class, reusable prompt-template objects separate from any single workflow. Microsoft Copilot Studio exposes **prompt actions** backed by templates that can be versioned and reused across topics; Power Automate's AI Builder exposes **GPT prompts** as named, reusable resources; n8n has a **Prompt** node whose output composes into downstream AI nodes; Zapier has an **AI Actions prompt library**. Feature parity across these template objects (whether each supports version history, parameterised inputs, and import/export) varies by platform and release — check the current vendor docs before you depend on a given capability.
 
 Pros: one prompt, many consumers. A single edit propagates. The template object typically has its own metadata (owner, description) and, where supported, a version history tied to the platform's audit log.
 

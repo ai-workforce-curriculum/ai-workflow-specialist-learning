@@ -21,7 +21,7 @@ A few-shot prompt is one that includes 3-5 concrete worked examples of input and
 
 ### Why few-shot works
 
-Autoregressive models are conditioned by what they have just read. A prose rule ("be concise", "respond only in JSON", "do not include preamble") competes with everything else in the context window and with every example in the pre-training distribution that violates the rule. A concrete example does not compete — it demonstrates. Anthropic's prompt engineering overview is explicit that examples are the single highest-leverage pattern for consistent output shape; the same point appears in OpenAI's prompt engineering guide under "provide examples". <!-- needs-research: confirm current slugs — https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview and https://platform.openai.com/docs/guides/prompt-engineering. Both providers have reorganised their docs more than once and the paths are not stable. -->
+Autoregressive models are conditioned by what they have just read. A prose rule ("be concise", "respond only in JSON", "do not include preamble") competes with everything else in the context window and with every example in the pre-training distribution that violates the rule. A concrete example does not compete — it demonstrates. Anthropic's [prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) treats examples as one of the core prompting techniques, and OpenAI's [prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering) has a dedicated "Few-shot learning" section that recommends showing a diverse range of input/output examples in the prompt.
 
 The effect compounds with structured output: the schema enforces shape, the examples enforce *semantics*. A model that has seen four examples of what "medium" looks like will choose "medium" in borderline cases more consistently than one that has only been told the enum exists.
 
@@ -30,7 +30,7 @@ The effect compounds with structured output: the schema enforces shape, the exam
 Three to five is the applied-workflow sweet spot.
 
 - **Fewer than three** gives the model too much interpretive latitude. A single example is read as the one true case; the model tries to match it literally. Two examples is enough to imply there is variation but not enough to show the shape of that variation.
-- **More than five** inflates the prompt without proportional quality gain, and every extra example is tokens the specialist pays for on every call. Past five, the ratio of marginal accuracy per token tips the wrong way for a workflow step that fires thousands of times a day. <!-- needs-research: no fixed number; the 3-5 band is applied folklore across workflow practice and is confirmed by both providers' prompting guides in spirit, but is not a benchmark. Review when either provider publishes a formal study. -->
+- **More than five** tends to inflate the prompt without proportional quality gain, and every extra example is tokens the specialist pays for on every call. The 3-5 band is applied-workflow folklore rather than a published benchmark — treat it as a starting default to measure against on your own task, not a hard limit, and revisit the count whenever your evals show the marginal accuracy per token tipping the wrong way.
 
 If the task genuinely needs more than five examples to disambiguate, the lever is no longer few-shot — see the lane boundary below.
 

@@ -25,15 +25,15 @@ A workflow step's contract — the input it expects, the output it emits, the to
 
 ## Platform-side mechanisms
 
-The low-code platforms covered by `[mod-103](../mod-103-low-code-ai-orchestration-platforms)` each offer some version-adjacent primitive. None is a full prompt registry; all of them give the specialist at least a thread to hang the discipline on. <!-- needs-research: feature parity across these platforms shifts release-to-release; confirm each capability at date of use. -->
+The low-code platforms covered by `[mod-103](../mod-103-low-code-ai-orchestration-platforms)` each offer some version-adjacent primitive, though feature parity shifts release-to-release and the specialist should confirm each capability against current platform docs at date of use. None is a full prompt registry; all of them give the specialist at least a thread to hang the discipline on.
 
 ### Microsoft Copilot Studio — managed prompt actions
 
-Copilot Studio exposes prompt actions as first-class resources inside an agent. Each action has a draft state and a published state; publishing the agent snapshots the prompt as it stood at publish time. The specialist's version id lives in the prompt's description field or in a companion note; the platform's publish history provides the rollback point. <!-- needs-research: confirm whether prompt actions carry their own version history independent of the agent publish history. -->
+Copilot Studio exposes prompt actions as first-class resources inside an agent. Each action has a draft state and a published state; publishing the agent snapshots the prompt as it stood at publish time. The specialist's version id lives in the prompt's description field or in a companion note; the platform's publish history provides the rollback point — whether prompt actions carry a version history independent of the agent publish history varies by release and should be checked against current docs.
 
 ### Microsoft Power Automate — AI Builder prompt gallery
 
-AI Builder's prompt gallery separates "my prompts" from prompts shared across the environment and carries a version history per prompt. A specialist who authors the prompt in AI Builder and references it from the flow — rather than inlining the prompt in the GPT action — gets a usable history for free. <!-- needs-research: confirm version-history retention and rollback UX in AI Builder. -->
+AI Builder's prompt gallery separates "my prompts" from prompts shared across the environment, and version-history and rollback UX for prompts has been rolling out in stages — retention policy and the exact rollback flow vary by release, so the specialist should confirm against current AI Builder docs before relying on it. A specialist who authors the prompt in AI Builder and references it from the flow — rather than inlining the prompt in the GPT action — gets at least a thread of history to hang discipline on.
 
 ### n8n — workflow-level versioning via git
 
@@ -41,7 +41,7 @@ n8n does not version a prompt independently of the workflow it lives in; the pro
 
 ### Zapier — AI Actions prompt library
 
-Zapier's AI Actions let a specialist save a prompt by name and revise it; Zaps reference the prompt by id. The revision thread lives at the prompt-library level. <!-- needs-research: confirm whether revision history is user-accessible for rollback vs. only visible as an audit trail. -->
+Zapier's AI Actions let a specialist save a prompt by name and revise it; Zaps reference the prompt by id. The revision thread lives at the prompt-library level — whether that thread is user-accessible for rollback or only visible as an audit trail varies by plan and release, and should be confirmed against current Zapier docs.
 
 ### Make — scenario revisions
 
@@ -140,7 +140,7 @@ Every version must be re-activatable without rebuilding the workflow. In the pla
 
 Everything this chapter describes operates at the single-prompt discipline level. Once the organisation's prompt estate grows past what one specialist can carry in their head — a library of dozens of prompts shared across teams, a need for A/B rollout across statistically meaningful traffic, promotion gates between dev / staging / production environments, adversarial-eval regression suites — the work moves to `prompt-engineer` (level 30, AI Workforce family) and to prompt-management tooling that is purpose-built for it.
 
-The tooling landscape for that lane includes LangSmith, Langfuse, Humanloop, Promptfoo, and PromptLayer, each with its own take on prompt registry, environment promotion, evaluation harness, and observability. <!-- needs-research: feature coverage of prompt-management tooling shifts release-to-release; confirm which of the above offer prompt registry + promotion gates + statistical A/B at date of use. --> The workflow specialist uses this tooling when their organisation already runs it, but does not stand it up as a solo effort. The hand-off trigger is population-shaped: when more than one person routinely edits prompts, or when the organisation needs evidence that is statistically defensible rather than anecdotally plausible, the `prompt-engineer` lane takes over.
+The tooling landscape for that lane has included tools such as LangSmith, Langfuse, Humanloop, Promptfoo, and PromptLayer, each with its own take on prompt registry, environment promotion, evaluation harness, and observability — the set of active vendors and which of them ship prompt registry plus promotion gates plus statistical A/B as first-class features shifts release-to-release (and vendor-to-vendor through acquisition and sunset), so the specialist should check current tool docs rather than treat this list as canonical. The workflow specialist uses this tooling when their organisation already runs it, but does not stand it up as a solo effort. The hand-off trigger is population-shaped: when more than one person routinely edits prompts, or when the organisation needs evidence that is statistically defensible rather than anecdotally plausible, the `prompt-engineer` lane takes over.
 
 The workflow specialist's job near that boundary is to be a good upstream — to hand over prompts that already have versions, change logs, evaluation sets, and readable histories — so the prompt engineer inherits a working discipline rather than a blank slate.
 
