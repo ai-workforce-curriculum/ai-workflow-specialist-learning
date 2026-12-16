@@ -39,7 +39,6 @@ result = app.acquire_token_for_client(
 
 access_token = result["access_token"]
 ```
-<!-- needs-research: confirm msal method name, import path, and the current `scopes=["https://graph.microsoft.com/.default"]` pattern at date of use -->
 
 `acquire_token_for_client` is the app-only path; the delegated equivalents (`acquire_token_by_authorization_code`, `acquire_token_on_behalf_of`) are the ones the specialist is explicitly NOT using. The `/.default` scope pattern asks Entra to issue a token carrying every application permission granted to the registration — the actual permission set is controlled in the admin centre at registration time, not in code. The `client_credential` argument should be loaded from a vault (sub-topic 3), not hard-coded as it appears here for exposition.
 
@@ -62,7 +61,6 @@ Least-privilege scoping grants the bot the narrowest permission set that lets it
 | Slack `chat:write.customize` | Post messages with a customised username and avatar | When the bot must impersonate a service identity visually | When default bot identity is acceptable |
 | Slack `admin.*` family | Workspace-wide administrative actions | Platform operations by `ai-infra-security` | Almost always too broad for a workflow specialist's bot |
 
-<!-- needs-research: confirm current Microsoft Graph permission names and Sites.Selected consent-at-site-granularity model at date of use -->
 <!-- needs-research: confirm current Slack bot scope roster at date of use -->
 
 `Sites.Selected` is the most frequently misused SharePoint scope. The coarse-grained `Sites.ReadWrite.All` is the easy choice and the one most tutorials demonstrate; `Sites.Selected` requires a second step — a site-level grant that an owner performs on each site the app is entitled to — but it reduces the blast radius of a compromised bot credential from "the entire tenant's SharePoint" to "two sites a named owner consented to". The Google equivalent is service-account IAM bindings scoped to a single Drive folder or BigQuery dataset rather than project-wide roles; the Slack equivalent is adding the bot only to the channels it needs rather than to `#general`.
