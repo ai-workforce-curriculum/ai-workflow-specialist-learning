@@ -1,3 +1,5 @@
 # RAG as a Workflow Step — Knowledge Workflows quizzes
 
-Authored under the autonomous fill-in loop.
+Knowledge checks that exercise understanding of how the seven chapters of this module compose into a knowledge workflow a specialist can defend. Each quiz treats a miss as a reading cue, not a score — every answer explanation points back to the chapter it comes from so you can re-read the relevant section.
+
+- [`quiz-01-rag-as-a-workflow-step.md`](quiz-01-rag-as-a-workflow-step.md) — 12 multiple-choice questions across all seven chapters: the workflow-step mental model and the three RAG flavours (ch 01), the five-stage chain with its build-time / run-time boundary and the same-model-on-both-sides rule (ch 02), vector-store selection against the five enterprise constraint axes (ch 03), the permission-propagation seam at Ingest and the data-engineering handoff (ch 04), the four tuning knobs defended on the trade-off table (ch 05), the structured-citation Answer stage and the three-branch no-answer fallback (ch 06), and the handoff signals to `rag-engineer` / `context-engineer` with the cases where NOT to escalate (ch 07).
