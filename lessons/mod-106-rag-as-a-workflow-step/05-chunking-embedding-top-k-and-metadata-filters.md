@@ -117,7 +117,7 @@ The table a design-review memo quotes for the four knobs together.
 | Metadata filter | ACL filter | Mandatory, populated from source ACLs at Ingest | — | — (not optional) |
 | Metadata filter | Source / recency / classification | Pick at Chunk time based on scoping needs | Add new fields later only via re-chunk + backfill | Workflow needs a filter dimension the metadata does not carry |
 
-<!-- needs-research: the specific numeric defaults in this table shift as embedding-model context and quality improve; re-verify the defaults against each vendor's current ingestion-service documentation before quoting in an externally visible design memo. -->
+The numbers above are curriculum-authored starting defaults drawn from common applied practice, not vendor-recommended values; re-verify against each vendor's current ingestion-service documentation before quoting in an externally visible design memo.
 
 ## The boundary: where this chapter ends
 
@@ -125,7 +125,7 @@ A specialist who has tuned the four knobs against the trade-off table has done t
 
 - **Chunk-size sweep against a labelled eval set.** Running an experiment that embeds the same corpus at five chunk sizes and measures recall@k and MRR against a golden question set is a retrieval-engineering project, not a workflow-configuration task.
 - **Embedding-model A/B.** Same shape. Standing up a harness that compares embeddings fairly is a retrieval-engineering project.
-- **Cross-encoder re-ranking.** Adding a re-ranker on top of the first-pass retrieval — stock models (Cohere Rerank, Voyage Rerank, Jina Reranker <!-- needs-research: confirm current re-ranker vendor roster at date of use -->) exist, and the workflow platform can call one — but tuning the pipeline (how many first-pass hits to re-rank, how to blend scores, whether to re-rank at all) is retrieval engineering.
+- **Cross-encoder re-ranking.** Adding a re-ranker on top of the first-pass retrieval — stock models ([Cohere Rerank](https://docs.cohere.com/docs/rerank-overview), [Voyage Rerank](https://docs.voyageai.com/docs/reranker), [Jina Reranker](https://jina.ai/reranker/)) exist, and the workflow platform can call one — but tuning the pipeline (how many first-pass hits to re-rank, how to blend scores, whether to re-rank at all) is retrieval engineering.
 - **Hybrid dense + sparse retrieval score fusion.** Chapter 03 said the specialist turns on hybrid where the store supports it; tuning the combination lands here.
 - **Custom embedding fine-tune on in-domain data.** Firmly outside the lane.
 
