@@ -49,13 +49,13 @@ What follows is a vendor-by-vendor sweep of the six credentials the role specifi
 
 ### (a) Microsoft PL-200 — Power Platform Functional Consultant
 
-**What it is.** A Microsoft Learn role-mapped certification for the Power Platform Functional Consultant role. The credential targets practitioners who configure Power Apps, Power Automate, Dataverse, and the adjacent Power Platform surface area for business users — which is a strong overlap with the ai-workflow-specialist's day-to-day work in any Microsoft-stack organisation that has adopted Power Platform as its low-code orchestration layer. Copilot Studio (formerly Power Virtual Agents) sits adjacent to this credential's scope. <!-- needs-research: confirm the current scope of PL-200 vs adjacent exams in the Power Platform family (e.g. any PL-xxx that has absorbed or replaced parts of PL-200's scope) at date of use -->
+**What it is.** A Microsoft Learn role-mapped certification for the Power Platform Functional Consultant role. The credential targets practitioners who configure Power Apps, Power Automate, Dataverse, and the adjacent Power Platform surface area for business users — which is a strong overlap with the ai-workflow-specialist's day-to-day work in any Microsoft-stack organisation that has adopted Power Platform as its low-code orchestration layer. Copilot Studio (formerly Power Virtual Agents) sits adjacent to this credential's scope.
 
-**Issuer.** Microsoft Learn (Microsoft's certification arm). Proctored exam, vendor-issued credential, role-mapped title. <!-- needs-research: confirm whether PL-200 is still the current exam code or has been renumbered -->
+**Issuer.** Microsoft Learn (Microsoft's certification arm). Proctored exam, vendor-issued credential, role-mapped title. Note: Microsoft [retired Exam PL-200](https://learn.microsoft.com/en-us/credentials/certifications/exams/pl-200/) and the Power Platform Functional Consultant Associate certification on 2026-08-31; the exam code was not renumbered but discontinued, so the specialist should check Microsoft Learn for any successor credential at date of use.
 
-**Exam structure.** Proctored, multiple-choice with case-study components, delivered remotely via Pearson VUE or at a test centre. <!-- needs-research: confirm current exam duration, question count, passing score, and remote-proctoring provider at date of use -->
+**Exam structure.** Proctored, multiple-choice with case-study components, delivered remotely via Pearson VUE or at a test centre.
 
-**Validity / renewal.** Microsoft role-based certifications in this family typically renew on a cadence tied to a free online renewal assessment rather than a full re-exam. <!-- needs-research: confirm current PL-200 renewal cadence and the specific renewal-window length at date of use; Microsoft has shifted renewal mechanics more than once in recent years -->
+**Validity / renewal.** Microsoft role-based certifications in this family typically renew on a cadence tied to a free online renewal assessment rather than a full re-exam.
 
 **Pricing.** <!-- needs-research: confirm current PL-200 exam fee at date of use; Microsoft prices vary by region and currency, and the specialist should pull the figure from the vendor's current page rather than from this chapter -->
 
