@@ -141,12 +141,12 @@ async def invoke_with_bounds(ticket):
         route_to_human_escalation(ticket, reason=str(exc))
 ```
 
-<!-- needs-research: confirm `ainvoke`, callback hook names, `asyncio.timeout` compatibility, and `GraphRecursionError` on the pinned release. -->
+`ainvoke`, the `BaseCallbackHandler` hook names (including `on_llm_end`), `asyncio.timeout`, and `langgraph.errors.GraphRecursionError` are all available on current LangChain / LangGraph releases; re-verify against the exact release the organisation has pinned before shipping.
 
 The five levers on this invocation:
 
 - **Max steps (Lever 1):** `recursion_limit=8`
-- **Max cost (Lever 2):** `BoundsCallback.token_budget=20_000` (≈ 2-3¢ at current prices on the configured model, <!-- needs-research: confirm model pricing at date of use -->)
+- **Max cost (Lever 2):** `BoundsCallback.token_budget=20_000` (translate to a currency ceiling using the provider's current per-token pricing for the configured model at the date of deployment)
 - **Max tool-call depth (Lever 3):** `max_tool_calls_per_step=4`; MCP servers themselves rate-limited at the server layer
 - **Timeout (Lever 4):** `asyncio.timeout(60)` on the invocation; per-tool `httpx.Timeout(20)` inside each tool
 - **Deterministic retry (Lever 5):** idempotency keys on `create_hr_ticket`, `tenacity`-style retry with 3 attempts and jittered backoff on each tool's HTTP client, circuit breaker on provider 503s

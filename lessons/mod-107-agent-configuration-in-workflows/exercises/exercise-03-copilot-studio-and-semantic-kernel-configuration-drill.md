@@ -11,7 +11,7 @@ Solutions for this exercise live in the paired `ai-workflow-specialist-solutions
 ## Prerequisites
 
 - Completed [chapter 03](../03-microsoft-stack-copilot-studio-and-semantic-kernel.md) and chapter 02 (configuration surface fluency).
-- Access to a Microsoft 365 tenant (a developer / trial tenant is fine) with Copilot Studio enabled. If your organisation does not permit Copilot Studio access, substitute with Microsoft Copilot Studio's free trial on a personal account or request a sandbox tenant from your IT team before starting. <!-- needs-research: confirm the current Copilot Studio trial / developer-tenant path at date of use. -->
+- Access to a Microsoft 365 tenant (a developer / trial tenant is fine) with Copilot Studio enabled. If your organisation does not permit Copilot Studio access, consult the current trial / developer-tenant options on the [Copilot Studio overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio) and its linked billing / licensing pages, or request a sandbox tenant from your IT team before starting.
 - Python 3.11+ (or .NET 8 if you prefer; the exercise is language-agnostic) with the current Semantic Kernel release pinned in `requirements.txt` (or equivalent).
 - A model-provider connection usable from Semantic Kernel. Azure OpenAI is the default for the SK path; OpenAI direct is acceptable if Azure is not available. Budget at most $5 of real spend.
 - A small knowledge source you control (10-20 markdown / PDF files is enough) hosted on a SharePoint site or a local folder.

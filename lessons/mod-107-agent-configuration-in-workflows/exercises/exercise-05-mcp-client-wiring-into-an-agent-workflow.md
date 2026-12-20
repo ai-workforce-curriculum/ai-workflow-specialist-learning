@@ -11,7 +11,7 @@ Solutions for this exercise live in the paired `ai-workflow-specialist-solutions
 ## Prerequisites
 
 - Completed [chapter 05](../05-mcp-client-wiring.md) and chapter 02 (for the single-agent baseline that will now source its tools from MCP).
-- An MCP host you can configure locally. Claude Desktop is the simplest; Cursor and VS Code with GitHub Copilot's MCP integration are acceptable alternatives. For the "agent-side" wiring you also need a Python environment that can import an MCP client adapter for your chosen agent framework (LangChain / LangGraph, Semantic Kernel, CrewAI, or AutoGen). <!-- needs-research: confirm the current host roster and recommended client adapter per framework at date of use. -->
+- An MCP host you can configure locally. Claude Desktop is the simplest; other hosts listed on the [MCP home page](https://modelcontextprotocol.io/) (Cursor, Visual Studio Code, ChatGPT, and others) are acceptable alternatives — check the current roster before starting. For the "agent-side" wiring you also need a Python environment that can import an MCP client adapter for your chosen agent framework (LangChain / LangGraph, Semantic Kernel, CrewAI, or AutoGen); confirm the current adapter package for your framework against its own documentation before pinning.
 - Docker (for running one of the reference MCP servers as a container) and Node.js (for `npx`-launched servers).
 - A read-only API token for a system you can safely let an MCP server call. GitHub PAT with `public_repo` read-only scope is the easiest; alternatives are a Linear read-only token, a Notion internal integration with read-only scope, or a read-only Slack token. NEVER use a write-scope token for this exercise.
 
@@ -20,7 +20,7 @@ Solutions for this exercise live in the paired `ai-workflow-specialist-solutions
 Wire two MCP servers into your host and an agent:
 
 - **Server 1 — Filesystem server** (`@modelcontextprotocol/server-filesystem`). Mounted read-only on a sandbox directory you commit as part of the exercise. The directory contains a small knowledge corpus (five to ten markdown files on a topic you pick — your team's playbook, a project glossary, a few runbooks).
-- **Server 2 — An external SaaS server of your choice.** The GitHub MCP server (`ghcr.io/github/github-mcp-server`) is the default; substitute Linear, Notion, Slack, or a managed MCP server your organisation offers if GitHub is not applicable. <!-- needs-research: confirm current reference / community MCP server availability per SaaS at date of use. -->
+- **Server 2 — An external SaaS server of your choice.** The GitHub MCP server (`ghcr.io/github/github-mcp-server`) is the default; substitute Linear, Notion, Slack, or a managed MCP server your organisation offers if GitHub is not applicable. Vendor- and community-published MCP servers per SaaS appear, move, and are deprecated frequently — verify the current recommended server for your SaaS against its own documentation (and against the [`modelcontextprotocol/servers`](https://github.com/modelcontextprotocol/servers) catalogue, whose reference set is smaller than it once was) before you commit to one.
 
 The agent uses tools from BOTH servers. The task for the agent is modest: "given a question, decide whether to read a local playbook (filesystem server) or to search the external system (SaaS server), answer with citations". Keep the task bounded; the point is the wiring, not the task.
 
@@ -28,9 +28,9 @@ The agent uses tools from BOTH servers. The task for the agent is modest: "given
 
 All deliverables live under `exercise-05/` in your exercise repo.
 
-- `host-config/claude_desktop_config.json` (or `cursor-mcp.json`, or your host's config name) — the server-connection config. If the config lives outside the repo on your host, commit a *copy* with secrets stripped and a `host-config/README.md` explaining where the real file lives on your machine. <!-- needs-research: confirm current host-config path per host at date of use. -->
+- `host-config/claude_desktop_config.json` (or your host's equivalent config file) — the server-connection config. Claude Desktop currently reads `claude_desktop_config.json` from a per-OS user-config path (see the [MCP user quickstart](https://modelcontextprotocol.io/quickstart/user)); other hosts use their own files. If the config lives outside the repo on your host, commit a *copy* with secrets stripped and a `host-config/README.md` explaining where the real file lives on your machine.
 - `sandbox/` — the read-only knowledge directory the filesystem server mounts. Commit the content.
-- `allowlist.json` — your per-server tool allowlist. Both servers represented, with explicit `allowed` and `denied` lists. The structure is specialist-authored (the spec does not standardise an allowlist file yet); document your shape in the file's header. <!-- needs-research: confirm whether a standardised allowlist mechanism has landed on the MCP spec or host side at date of use. -->
+- `allowlist.json` — your per-server tool allowlist. Both servers represented, with explicit `allowed` and `denied` lists. The structure is specialist-authored: the [MCP specification](https://modelcontextprotocol.io/specification/) delegates consent, authorization, and tool-selection enforcement to the host rather than standardising an allowlist file format. Document your shape in the file's header.
 - `agent/` — the agent that sources its tools from MCP. `agent.py`, `requirements.txt`, the RTCCF prompt. Reuse the chapter-02 configuration shape.
 - `smoke-tests/` — four to six test inputs with the agent's structured outputs, plus a `which-server-called.md` log showing which server's tool each run exercised.
 - `governance-memo.md` — the memo that answers "what can this agent do?". Shape below.

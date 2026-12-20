@@ -22,7 +22,7 @@ When the agent lands in a workflow node and the recursion limit fires in product
 - Chapter 02 (specifically "Lever 3 — the termination condition" and "Lever 4 — the cost cap") and chapter 06 (specifically "Lever 1 — max steps") read at least once.
 - A desk repo you can commit to.
 
-**Cost note.** Three invocations on a small-tier chat model, each capped at `recursion_limit=3` (so at most ~3 LLM calls per invocation) plus one invocation capped at `recursion_limit=8` that you are *expected* to let trip. Expect a total spend under five cents. If the cost cap is a concern, pin `gpt-4o-mini`, `claude-haiku-4-5-20251001`, or your provider's smallest tool-use-capable tier. <!-- needs-research: confirm the smallest tool-use-capable chat model id on your provider at the date of running the lab. -->
+**Cost note.** Three invocations on a small-tier chat model, each capped at `recursion_limit=3` (so at most ~3 LLM calls per invocation) plus one invocation capped at `recursion_limit=8` that you are *expected* to let trip. Expect a total spend under five cents. If the cost cap is a concern, pin your provider's smallest currently-available tool-use-capable chat model (check your provider's model catalogue at the date of running the lab).
 
 ## Steps
 
@@ -144,7 +144,7 @@ if __name__ == "__main__":
 EOF
 ```
 
-**Expected output.** `python -c "import looping_agent; print(looping_agent.SYSTEM_PROMPT[:40])"` prints the first few words of the system prompt. If the import fails on `langgraph.errors.GraphRecursionError` or `langgraph.prebuilt.create_react_agent`, re-verify the import paths against your pinned LangGraph version — both names have moved between 0.x releases ([LangGraph reference](https://reference.langchain.com/python/langgraph.prebuilt/chat_agent_executor/create_react_agent)). <!-- needs-research: confirm the current import paths at the date of running the lab. -->
+**Expected output.** `python -c "import looping_agent; print(looping_agent.SYSTEM_PROMPT[:40])"` prints the first few words of the system prompt. Both names — `langgraph.errors.GraphRecursionError` and `langgraph.prebuilt.create_react_agent` — are the current import paths at the [LangGraph `create_react_agent` reference](https://reference.langchain.com/python/langgraph.prebuilt/chat_agent_executor/create_react_agent); if either import fails, re-verify against your pinned LangGraph version, since both names have moved between 0.x releases.
 
 > **What the prompt is doing.** The system prompt teaches the model to call `consult_oracle` on anything it is unsure about and to keep calling it until it gets a direct answer. The tool never gives one. The resulting loop is the smallest reproduction of the chapter-06 "the model picks the same tool again with slightly different arguments" failure.
 
