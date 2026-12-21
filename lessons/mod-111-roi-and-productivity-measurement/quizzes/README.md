@@ -1,3 +1,7 @@
-# ROI, Productivity Measurement, and Business-Case Authoring quizzes
+# Quizzes for mod-111-roi-and-productivity-measurement (ROI, Productivity Measurement, and Business-Case Authoring)
 
-Authored under the autonomous fill-in loop.
+Knowledge checks that probe understanding of how the eight chapters compose into a workflow-scope ROI discipline. Each quiz is multiple-choice with an answer key that points back to the chapter each question comes from so a miss becomes a reading cue rather than a score.
+
+| # | Quiz | Covers |
+|---|---|---|
+| 01 | [ROI, Productivity Measurement, and Business-Case Authoring](quiz-01-roi-and-productivity-measurement.md) | All eight chapters — the four measurement surfaces, the two reporting surfaces, and the two upward lane boundaries framed in (01); task boundary as contract, task time vs desk time, median AND p90 (never mean as the headline), and the four instruments with SME estimation never primary except where no manual baseline exists (02); the four "sames" of matched-pair discipline and the SAVED / SHIFTED / DISAPPEARED decomposition (03); the four currencies, pick ONE primary against the sponsor's scorecard, fully-loaded cost with six components, and the three VP-trust-destroying anti-patterns (04); OKRs-drive-change-vs-KPIs-guard-against-regression with the workflow charter and pre-commit kill criteria (05); reference class vs attribution with the four error classes and the ten-point critical-read protocol (06); the four-column one-pager and why RETIRED compounds trust fastest with a seasoned sponsor (07); and the two upward lanes — `ai-augmented-team-manager` at level 40 and `ai-enablement-lead` at level 45 — with the one artefact pack the specialist feeds both (08). |
