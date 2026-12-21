@@ -31,7 +31,7 @@ Governance framing referenced across the module:
 ## Chapter 03 — Zapier with AI Actions, Tables, and Interfaces
 
 - [Zapier Help Center](https://help.zapier.com/) — authoritative support content for Zaps, Paths, Filters, Formatter steps.
-- [Zapier AI features documentation](https://zapier.com/ai) — current state of AI Actions, Copilot, and related AI primitives. <!-- needs-research: Zapier's AI-feature landing surface changes frequently; verify this is still the canonical entry point. -->
+- [Zapier AI features documentation](https://zapier.com/ai) — current state of AI Actions, Copilot, and related AI primitives (verified December 2026 as the AI-features landing surface).
 - [Zapier Tables documentation](https://zapier.com/app/tables) — the lightweight data store referenced in the chapter.
 - [Zapier Interfaces documentation](https://zapier.com/interfaces) — form/chat front-door surface.
 - [Zapier developer platform](https://platform.zapier.com/) — relevant when a specialist builds a private app/connector for a Zap (and the boundary with `applied-ai-engineer`).

@@ -11,16 +11,16 @@ Build a working Microsoft Copilot Studio agent that goes beyond out-of-the-box G
 - Chapter 05 of this module (Microsoft Copilot Studio and Power Automate AI Builder) read and summarized.
 - mod-101 chapter 05 reviewed for the governance gates (data classification, connector review, approval owners) you are expected to respect before publishing anything.
 - A tenant you are allowed to build in. Options, in preference order:
-  - An M365 Developer Program tenant provisioned to you. <!-- needs-research: confirm current enrollment/renewal terms for the M365 Developer Program, which has changed repeatedly -->
+  - An M365 Developer Program tenant provisioned to you. Eligibility is currently limited to Visual Studio Professional/Enterprise subscribers, ISV Success / MAICPP partners at eligible tiers, or Premier/Unified Support customers; the sandbox is short-lived (90 days) and must be renewed based on continued eligibility ([M365 Dev Program FAQ](https://learn.microsoft.com/en-us/office/developer-program/microsoft-365-developer-program-faq)).
   - Your employer's tenant, only if you have written approval to create an agent in a non-production environment.
-  - A Copilot Studio trial tenant. <!-- needs-research: current Copilot Studio trial availability, duration, and whether trial tenants can publish to Teams — Microsoft changes this frequently -->
+  - A Copilot Studio trial tenant. The trial is currently extendable by 30 days and lets you create and test agents, but **trial licences cannot publish** — including to Teams — so you will need a paid Copilot Studio licence to complete the publish step ([Copilot Studio licensing & subscriptions](https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-licensing-subscriptions)).
 - Rights in that tenant to create a Copilot Studio agent and at least one Power Automate flow. If you cannot get those rights, stop and escalate; do not attempt to work around tenant policy.
 - A notional use case picked from the canned list below (or one approved by your mentor):
   - HR benefits assistant grounded in a SharePoint site.
   - IT support assistant grounded in a knowledge-base site plus a Power Automate action that files a ServiceNow (or equivalent) ticket.
   - Internal policy Q&A agent grounded on internal docs, with an explicit human-escalation Topic.
 
-> Naming note: Microsoft's product line here has moved from Power Virtual Agents to Copilot Studio, with ongoing shifts between "Topics," "Plugins," "Actions," and "Generative Orchestration." <!-- needs-research: confirm the exact current terminology and default orchestration mode in Copilot Studio at the time you run this exercise --> Use whatever names the UI shows you today and record them in your README.
+> Naming note: Microsoft's product line here has moved from Power Virtual Agents to Copilot Studio; the current UI organises an agent around **Topics**, **Tools** (which has consolidated the older "Plugins" / "Actions" labels), **Knowledge**, and **generative/classic orchestration** ([Copilot Studio generative actions](https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions)). Use whatever names the UI shows you today and record them in your README.
 
 ## Deliverables
 
@@ -35,8 +35,8 @@ Build a working Microsoft Copilot Studio agent that goes beyond out-of-the-box G
 ## Steps
 
 1. Pick one use case from the canned list and write a two-sentence scope statement: what the agent will and will not do. Capture one explicit out-of-scope item.
-2. Provision or confirm access to your target environment in Power Platform admin. Note the environment name, region, and whether it is marked production or non-production. <!-- needs-research: confirm whether Copilot Studio agents can be authored in default environments under current tenant defaults -->
-3. Create a new agent in Copilot Studio using your scope statement as the description. Record the orchestration mode the UI defaults you into. <!-- needs-research: current default between classic Topics and Generative Orchestration, and how to toggle -->
+2. Provision or confirm access to your target environment in Power Platform admin. Note the environment name, region, and whether it is marked production or non-production. Authoring technically works in any environment that has a Dataverse database, but Microsoft currently recommends using a **non-default production environment** for agents you intend to deploy ([Copilot Studio environments first-run](https://learn.microsoft.com/en-us/microsoft-copilot-studio/environments-first-run-experience)).
+3. Create a new agent in Copilot Studio using your scope statement as the description. Record the orchestration mode the UI defaults you into — new agents currently default to **generative orchestration**, toggled at **Settings → Generative AI → Orchestration** ([Copilot Studio generative actions](https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions)).
 4. Connect your Knowledge source. Restrict its scope as tightly as the UI allows (specific site/library/folder, not the whole tenant). Write down what you restricted it to and why.
 5. Author at least one Topic by hand — not just Generative Answers. Give it explicit trigger phrases, at least one question node, and a deterministic response path. This Topic should represent a flow where you do *not* want the model to improvise.
 6. Build the Action or Plugin. If you are using Power Automate, create the flow first in a non-production environment, test it standalone with sample inputs, then register it as an Action in your agent. Define the input and output schema before you wire it up.
@@ -60,7 +60,7 @@ Build a working Microsoft Copilot Studio agent that goes beyond out-of-the-box G
 - Add a Topic that routes a specific intent (e.g., "I need to talk to a person," benefits escalation, security incident) to a human-escalation path. Document the hand-off target, SLA expectation, and what context the agent passes along.
 - Add a Dataverse table and a second Power Automate flow that logs each conversation (timestamp, user, Topic hit, Action called, outcome) to that table. Capture a screenshot of a few logged rows.
 - Add a second Knowledge source of a different type (e.g., uploaded files in addition to SharePoint) and write one paragraph on how you would decide, at author time, which source should answer which question.
-- Turn on whatever conversation analytics the platform exposes and write a paragraph on which two metrics you would monitor weekly if this agent were in production. <!-- needs-research: current analytics surface in Copilot Studio and what it does/does not expose -->
+- Turn on whatever conversation analytics the platform exposes — currently the Copilot Studio **Monitor** surface, which covers session outcomes (Resolved / Escalated / Abandoned), active users, user questions, knowledge-source and tool use, reactions, CSAT, and per-Topic performance ([Copilot Studio analytics overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-overview)) — and write a paragraph on which two metrics you would monitor weekly if this agent were in production.
 
 ## What good looks like
 

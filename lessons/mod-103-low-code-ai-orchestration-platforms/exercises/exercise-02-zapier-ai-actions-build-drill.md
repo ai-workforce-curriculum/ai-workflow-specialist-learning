@@ -10,7 +10,7 @@ Build a real, end-to-end Zap that invokes an AI step and uses either Zapier Tabl
 
 - Completed chapter 03 of this module (Zapier AI Actions, Tables, Interfaces).
 - Completed mod-101 chapter 04 (workflow vs application vs agent vs platform) — you will lean on these distinctions in the "when this Zap breaks Zapier" note.
-- A Zapier account you can log into. A free-tier account is enough to build and test most steps, but AI steps and some storage features may require a paid tier. <!-- needs-research: which specific AI-related steps (AI Actions, AI by Zapier, built-in AI step) are gated behind which current Zapier plan tiers -->
+- A Zapier account you can log into. The built-in LLM step (AI by Zapier) requires a paid Zapier plan — Professional and above per the [Zapier pricing page](https://zapier.com/pricing) — so a free-tier account is fine for the trigger and action work but not for the AI step itself.
 - At least one external account you can connect as a trigger or action (e.g., a shared Gmail, a form tool, a Slack workspace, a Google Sheet). If you cannot connect a real app, use Zapier's built-in webhook or schedule trigger.
 
 ## Deliverables
@@ -31,7 +31,7 @@ Build a real, end-to-end Zap that invokes an AI step and uses either Zapier Tabl
    - **Weekly digest** — scheduled trigger → pull last week's records → AI summarise → email the digest, with an Interface as the config front door.
 2. Write a one-paragraph problem statement before you touch Zapier: who the user is, what triggers the Zap, and what "done" looks like for a single run.
 3. Set up the trigger in Zapier and run it once with real or fake test data so you have a sample event to map from.
-4. Add the AI Action step. Configure it against your trigger data, write the prompt in the Zap (do not paste a prompt you have not tested), and run the step so you have real output — not a stub. <!-- needs-research: current exact naming for the "AI Actions" step vs the generic "AI by Zapier" / built-in LLM step, and whether any require a connected AI provider account -->
+4. Add the built-in AI step — currently labelled **AI by Zapier** in the Zap editor, with a built-in model selector (no external OpenAI/Anthropic/Gemini account required, though BYOK is supported). Configure it against your trigger data, write the prompt in the Zap (do not paste a prompt you have not tested), and run the step so you have real output — not a stub.
 5. Decide: Tables or Interfaces? Add whichever one your scenario needs, and write one sentence in your notes explaining why the other was the wrong choice here.
 6. Wire the remaining action step(s) that complete the workflow (send email, post to Slack, update CRM, write a Table row, etc.). Map fields explicitly — avoid blind pass-through.
 7. Run the full Zap end-to-end on at least two different test inputs, including one that should take a different branch or produce a visibly different AI output.
@@ -51,7 +51,7 @@ Build a real, end-to-end Zap that invokes an AI step and uses either Zapier Tabl
 
 ## Stretch goals
 
-- Rebuild the same workflow on **n8n** (self-hosted or cloud) and write a 1-page comparison: what was easier, what was harder, and where the AI step ended up structurally different. <!-- needs-research: current n8n free/community tier capabilities for AI nodes -->
+- Rebuild the same workflow on **n8n** (self-hosted Community edition includes the [AI / LangChain nodes](https://docs.n8n.io/advanced-ai/) at no cost; n8n Cloud paid plans and the free trial also include them) and write a 1-page comparison: what was easier, what was harder, and where the AI step ended up structurally different.
 - Add a **Path** (Zapier's branching step) for a second branch of the workflow, then document in one paragraph whether the Zap stayed maintainable or whether the second branch is the signal that this workflow has outgrown Zapier.
 - Replace the AI Action prompt with a version that returns structured JSON and map individual JSON fields into later steps, instead of passing a free-text blob downstream.
 - Add a lightweight evaluation: log every AI output into a Table and tag 10 runs by hand as pass/fail, then write two sentences on what the failure modes were.

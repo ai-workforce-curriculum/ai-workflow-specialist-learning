@@ -63,10 +63,10 @@ docker run -d \
   -v $PWD/instance-a:/home/node/.n8n \
   -e N8N_ENCRYPTION_KEY="$(cat instance-a/.n8n-encryption-key)" \
   -e N8N_SECURE_COOKIE=false \
-  docker.n8n.io/n8nio/n8n:1.72.1
+  docker.n8n.io/n8nio/n8n:3.6.8
 ```
 
-<!-- needs-research: confirm 1.72.1 is a currently-recommended stable tag at the time the lab is run; the lab should work on any 1.x minor so long as the tag is pinned rather than `latest` -->
+> The n8n 1.x branch is EOL as of late 2026; the stable 3.x release at the time of writing is `3.6.8` ([n8n releases](https://github.com/n8n-io/n8n/releases)). The lab works on any pinned 3.x (or supported 2.x) minor — the point is to pin an explicit tag rather than `latest`. Substitute whatever the current stable tag is when you run the lab, and keep both instances on the same tag.
 
 Wait roughly 20 seconds for the container to initialise, then open `http://localhost:5678` in a browser and complete the first-run owner-account setup (local email, local password — this is a lab, not production). Confirm you reach the empty workflows list.
 
@@ -147,7 +147,7 @@ docker run -d \
   -v $PWD/instance-b:/home/node/.n8n \
   -e N8N_ENCRYPTION_KEY="$(cat instance-b/.n8n-encryption-key)" \
   -e N8N_SECURE_COOKIE=false \
-  docker.n8n.io/n8nio/n8n:1.72.1
+  docker.n8n.io/n8nio/n8n:3.6.8
 ```
 
 Wait ~20 seconds, open `http://localhost:5679`, complete first-run setup. Different email from instance A is fine; the lab does not care.
