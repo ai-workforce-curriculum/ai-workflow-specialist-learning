@@ -189,7 +189,7 @@ Write to `gemini.generateContent.json`:
 }
 ```
 
-<!-- needs-research: current Gemini small-tier model id and whether the current GA surface still uses `generateContent` vs. a renamed endpoint. Google has re-organised this surface more than once. -->
+The `generateContent` method is still reachable on the current Gemini API at `POST /v1beta/models/{model}:generateContent` (see Google's current [API reference](https://aistudio.google.com/api-reference)); Google categorises it as "Legacy" and points new integrations at a newer Interactions API, so confirm which surface your workflow should target before pinning. Small-tier Gemini model ids churn quarterly — pin whatever is current for your account.
 
 Validate:
 

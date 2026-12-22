@@ -41,9 +41,7 @@ cd mod-104/09-webhooks/lab-02
 
 ### 2. Author the fixture — body, timestamp, secret
 
-Slack's signing scheme computes HMAC-SHA256 over the string `v0:<timestamp>:<raw-body>` using the app's signing secret. The resulting header is `v0=<hex>` in `X-Slack-Signature`. (See the chapter-09 "Slack" bullet in the connector depth map.)
-
-<!-- needs-research: confirm Slack's current `X-Slack-Signature` version prefix is still `v0=` at the time of running the lab. -->
+Slack's signing scheme computes HMAC-SHA256 over the string `v0:<timestamp>:<raw-body>` using the app's signing secret. The resulting header is `v0=<hex>` in `X-Slack-Signature`. (See the chapter-09 "Slack" bullet in the connector depth map; the `v0=` prefix is still the current scheme per Slack's [Verifying requests from Slack](https://docs.slack.dev/authentication/verifying-requests-from-slack) docs.)
 
 Create a fixture body — a representative Slack event payload. The exact fields do not matter for signing; the lab is about the HMAC, not the schema.
 

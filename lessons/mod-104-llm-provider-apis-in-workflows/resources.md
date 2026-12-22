@@ -18,8 +18,8 @@ The three-call-style model (platform node / HTTP node / code step), the provider
 
 - [OpenAI platform documentation](https://platform.openai.com/docs) — authoritative entry point.
 - [OpenAI API reference](https://platform.openai.com/docs/api-reference) — request and response shapes for Chat Completions, Responses, Embeddings, Audio, Images, Files.
-- [OpenAI Chat Completions guide](https://platform.openai.com/docs/guides/text-generation) — the older, stateless surface the chapter leans on. <!-- needs-research: confirm the guide URL slug has not moved; OpenAI reorganises docs regularly. -->
-- [OpenAI Responses API guide](https://platform.openai.com/docs/guides/responses) — the newer, stateful surface. <!-- needs-research: confirm slug and that the Responses API is the recommended default for new work at date of use. -->
+- [OpenAI text generation guide](https://developers.openai.com/api/docs/guides/text) — the current OpenAI guide for text generation; OpenAI now recommends the Responses API over the older Chat Completions surface the chapter also references.
+- [OpenAI Responses API reference](https://developers.openai.com/api/reference/resources/responses/methods/create/) — request/response shape for the newer, stateful surface the text-generation guide treats as the default for new work.
 - [OpenAI structured outputs guide](https://platform.openai.com/docs/guides/structured-outputs) — the `response_format: json_schema` strict-mode feature chapter 05 depends on.
 - [OpenAI rate limits](https://platform.openai.com/docs/guides/rate-limits) — tier structure, headers, and retry behaviour.
 
@@ -36,22 +36,22 @@ The three-call-style model (platform node / HTTP node / code step), the provider
 ### Google Gemini
 
 - [Google Gemini API documentation](https://ai.google.dev/gemini-api/docs) — authoritative reference for the consumer Gemini API.
-- [Gemini API reference](https://ai.google.dev/api) — `generateContent`, `streamGenerateContent`, request/response schema. <!-- needs-research: confirm the `/api` entry point URL remains current. -->
+- [Gemini API reference](https://aistudio.google.com/api-reference) — `generateContent`, `streamGenerateContent`, request/response schema. (The older `ai.google.dev/api` entry point now redirects here.)
 - [Vertex AI generative AI documentation](https://cloud.google.com/vertex-ai/generative-ai/docs) — the Google Cloud-side surface for enterprise deployments with IAM-based auth.
-- [Vertex AI Gemini model garden](https://cloud.google.com/vertex-ai/generative-ai/docs/model-garden/explore-models) — the current Gemini model IDs. <!-- needs-research: model IDs churn quarterly — cite with a verified timestamp. -->
+- [Vertex AI model garden](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/model-garden/explore-models) — the discovery surface for Gemini and partner models in Vertex AI; the catalogue churns, so pair any quoted model id with a verification timestamp.
 
 ### Azure OpenAI
 
 - [Azure OpenAI Service documentation](https://learn.microsoft.com/en-us/azure/ai-services/openai/) — authoritative entry point.
 - [Azure OpenAI REST API reference](https://learn.microsoft.com/en-us/azure/ai-services/openai/reference) — endpoint shape, `api-version` parameter, deployment routing.
 - [Azure OpenAI authentication](https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/managed-identity) — API key vs. Entra ID / managed identity choice.
-- [Azure OpenAI private networking](https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/use-your-data-securely) — Private Endpoint / Private Link setup for workflows that must not egress to public internet. <!-- needs-research: confirm this is still the right page; Microsoft has re-organised this surface. -->
+- [Configure Virtual Networks for Azure AI services](https://learn.microsoft.com/en-us/azure/ai-services/cognitive-services-virtual-networks) — Private Endpoint / Private Link setup for Azure OpenAI and other Azure AI services, for workflows that must not egress to public internet. (Microsoft reorganised the Azure OpenAI documentation under Microsoft Foundry; the older `/openai/how-to/use-your-data-securely` slug now redirects to a retired "On Your Data (classic)" page.)
 
 ### AWS Bedrock
 
 - [AWS Bedrock documentation](https://docs.aws.amazon.com/bedrock/) — authoritative entry point.
 - [AWS Bedrock Runtime API reference](https://docs.aws.amazon.com/bedrock/latest/APIReference/) — `Converse`, `ConverseStream`, `InvokeModel`, `InvokeModelWithResponseStream`.
-- [AWS Bedrock Converse API user guide](https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html) — the unified call shape the chapter recommends by default. <!-- needs-research: confirm anchor remains current. -->
+- [AWS Bedrock Converse API user guide](https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html) — the unified call shape the chapter recommends by default.
 - [AWS Bedrock supported foundation models](https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html) — the current model ID catalogue.
 - [AWS Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) — the native request-side guardrail layer referenced in `mod-109`.
 - [AWS Signature Version 4 (SigV4) specification](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html) — the auth protocol every Bedrock call must sign under.

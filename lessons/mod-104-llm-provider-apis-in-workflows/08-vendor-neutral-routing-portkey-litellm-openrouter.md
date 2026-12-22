@@ -33,7 +33,7 @@ What Portkey adds (verify specifics against current Portkey docs when quoting):
 
 - **Routes and virtual keys.** A named route (`ticket-classifier-cheap`) maps to a specific provider and model, with fallback chains, retry policy, and per-route observability. The workflow references the route by name instead of the provider-specific model id.
 - **Observability.** Structured call logs — latency, tokens, cost, provider, route — emitted to a dashboard or an export sink.
-- **Guardrails hooks.** Request-side PII filters, content hooks, custom validators. <!-- needs-research: confirm Portkey's current guardrail surface and whether it integrates with Guardrails AI (chapter 05). -->
+- **Guardrails hooks.** Portkey's [guardrails library](https://portkey.ai/docs/product/guardrails) bundles deterministic checks (regex, JSON-schema validation, PII detection/redaction, code detection, length limits) and LLM-based checks (prompt-injection and gibberish detection), plus named integrations with third-party guardrail platforms (Aporia, SydeLabs, Pillar Security). Guardrails AI is not currently listed among the named integrations — confirm before assuming a direct bridge from chapter 05's examples.
 - **Cost tracking.** Per-virtual-key, per-route, per-tenant cost aggregation.
 
 Portkey is appropriate when the workflow needs more than failover (observability + policy routing + cost tracking in one layer) and the organisation does not already run an internal gateway.
@@ -115,9 +115,9 @@ Content-Type: application/json
 }
 ```
 
-<!-- needs-research: confirm the current OpenRouter request shape for fallback chains and per-call provider preferences; OpenRouter exposes `provider` and `models` fields that let the caller override router-side defaults. -->
+OpenRouter's OpenAI-shaped endpoint accepts a top-level `models` array for per-call fallback (attempted in priority order; see [Model Routing](https://openrouter.ai/docs/features/model-routing)) and a `provider` object for per-call provider preferences — `order`, `only`, `ignore`, `allow_fallbacks`, `sort`, `data_collection`, and others (see [Provider Routing](https://openrouter.ai/docs/features/provider-routing)). The Anthropic-shaped `/api/v1/messages` endpoint uses a `fallbacks` array instead of `models`.
 
-For Portkey or LiteLLM, the surface is OpenAI-shaped too; the route is named via a header (`x-portkey-config`) or a `route` field in the body, depending on the router's current API shape. <!-- needs-research: verify current Portkey route-reference header and LiteLLM proxy routing config. -->
+For Portkey, the surface is OpenAI-shaped; the config/route is referenced via the `x-portkey-config` header (or the SDK's `config` parameter) — see Portkey's [configs docs](https://portkey.ai/docs/product/ai-gateway/configs). For LiteLLM proxy, the surface is also OpenAI-shaped; the client passes a `model` value that the proxy matches against its YAML `model_list` entries (each `model_name` maps to a specific `litellm_params.model` + credentials) — see LiteLLM's [proxy configs docs](https://docs.litellm.ai/docs/proxy/configs).
 
 ## Worked example — routing the chapter-07 workflow
 

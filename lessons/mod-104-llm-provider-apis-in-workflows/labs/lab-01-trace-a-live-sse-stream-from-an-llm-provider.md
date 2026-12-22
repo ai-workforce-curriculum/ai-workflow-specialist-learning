@@ -146,7 +146,9 @@ grep -c '"usage"' openai-nonstream.json
 
 **Expected output.** `1` — the non-streaming response carries `usage` directly. This is the chapter 06 observation made tangible: observability that counts tokens must subscribe to a different event in the streaming case, or fall back to a non-streaming request for metering.
 
-<!-- needs-research: confirm whether the current OpenAI Chat Completions streaming surface adds a trailing usage chunk when `stream_options: {"include_usage": true}` is set; if so, add a step 6b that enables it and re-greps. -->
+### 6b. (Optional) Re-run with `stream_options.include_usage` to get the trailing usage chunk
+
+OpenAI's streaming Chat Completions accepts `stream_options: {"include_usage": true}`, which emits one additional chunk carrying request-wide token usage immediately before the `data: [DONE]` terminator (intermediate chunks keep `usage: null`). Re-run the step-4 call with that option added and `grep -c '"usage"' openai-stream.sse` should now return a non-zero count — the trailing usage chunk is the per-request metering hook `mod-108` subscribes to.
 
 ### 7. (Stretch) Fire the equivalent streaming call against Anthropic
 

@@ -139,7 +139,7 @@ A one-sentence note on what each named SaaS exposes that AI workflows typically 
 - **Google Workspace.** Gmail (read / draft / send), Drive (file reads), Docs (read / append), Sheets (rows), Calendar (events). Most document-intake workflows start here.
 - **Microsoft 365 via Graph.** Outlook (mail, calendar), Teams (as above), SharePoint / OneDrive (files), Planner, To Do. Graph is a single API fronting most M365 surfaces; OAuth is Entra ID, typically delegated or app-identity.
 
-<!-- needs-research: specific operations each platform's connector exposes per SaaS. Connector feature catalogues change release to release. The specialist confirms against the platform's current connector docs. -->
+The specific operations each workflow platform's connector exposes per SaaS vary; connector feature catalogues change release to release. Before committing a workflow design to a specific connector action, the specialist confirms against the platform's current connector docs.
 
 ## The governance checklist the specialist runs before an AI workflow fires
 

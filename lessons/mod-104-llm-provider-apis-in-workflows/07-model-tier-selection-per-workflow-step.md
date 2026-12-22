@@ -138,20 +138,20 @@ Scenario (reused from `mod-102`'s vendor-invoice intake and sized for 300 invoic
 - Job: assign the invoice to a known category (`capex`, `opex`, `services`, `other`).
 - Tier: small / non-reasoning. Three-way-plus-other classification.
 - Latency target: < 2s.
-- Cost row (estimates with `needs-research`): 300 in / 10 out tokens × 300/day. Pricing TBD. <!-- needs-research -->
+- Cost row (estimates): 300 in / 10 out tokens × 300/day. Pricing TBD at time of use — look up current per-token list price for the chosen small-tier model before quoting a $/day figure.
 
 **Step 2 — `extract_header`.**
 - Job: pull vendor_name, invoice_number, invoice_date, total_amount, currency with a strict schema (chapter 05).
 - Tier: mid / non-reasoning. Multi-field extraction benefits from a stronger model than classification but does not need reasoning.
 - Latency target: < 4s.
-- Cost row: 1,200 in / 150 out tokens × 300/day. <!-- needs-research -->
+- Cost row: 1,200 in / 150 out tokens × 300/day; pricing to be filled in from the chosen mid-tier model's current list price.
 
 **Step 3 — `draft_exception_summary`.**
 - Job: when extraction confidence is low or the vendor is not in the master (`mod-102`'s exception path), draft a short human-readable summary for the AP analyst's queue.
 - Tier: mid by default; escalate to reasoning tier when `extract.confidence < 0.7`.
 - Latency target: < 15s.
 - Volume: ~4% of invoices hit the exception path -> ~12/day. Of those, ~25% are low-confidence -> ~3/day on reasoning tier.
-- Cost row: 1,500 in / 400 out tokens × 12/day on mid tier; same tokens × 3/day on reasoning tier. <!-- needs-research for both lines -->
+- Cost row: 1,500 in / 400 out tokens × 12/day on mid tier; same tokens × 3/day on reasoning tier. Pricing on both lines to be filled in from the current list prices of the chosen mid-tier and reasoning-tier models.
 
 Reading the composition:
 
