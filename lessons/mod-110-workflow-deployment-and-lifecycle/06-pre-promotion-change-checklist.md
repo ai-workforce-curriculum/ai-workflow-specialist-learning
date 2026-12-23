@@ -80,7 +80,7 @@ The checklist needs one canonical location per workflow. Three patterns dominate
 - **As a pull-request checkbox template** when the workflow is Git-backed and promotes via PR — the checklist renders in the PR description, each item is a checkbox the specialist ticks as they walk it, and the PR cannot merge until each is checked. The reviewer countersigns inside the PR itself.
 - **As a shared-document entry** — a Confluence page, a Notion page, a wiki table, a SharePoint document — linked from the runbook and updated per promotion. This pattern suits mode-1 platform-native shops where there is no Git repository to attach the checklist to.
 
-The one hard rule is ONE place. A checklist that lives in two systems drifts; a checklist that lives in three systems is a research project. Pick a location at intake, name it in the runbook, and move the promotion artefact into that location every time. <!-- needs-research: confirm whether leading orchestration platforms expose a first-class promotion-checklist field or require teams to attach the checklist externally at date of use -->
+The one hard rule is ONE place. A checklist that lives in two systems drifts; a checklist that lives in three systems is a research project. Pick a location at intake, name it in the runbook, and move the promotion artefact into that location every time. Most orchestration platforms do not expose a first-class promotion-checklist field; teams attach the checklist externally in Git, the PR, or a shared document, and the specialist confirms the current platform surface rather than assuming it.
 
 ## The hotfix exception
 
