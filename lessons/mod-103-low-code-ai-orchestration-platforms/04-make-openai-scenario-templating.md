@@ -186,8 +186,8 @@ secondary fallback, anything that still fails lands in the sheet as
 digest still posts, noting the failure count. Governance intact, batch
 complete, humans in the loop.
 
-Operations cost is roughly schedule + sheets-read + iterator + 50 * (OpenAI + sheets-write
-+ conditional Slack DM) + aggregator + Slack post — on the order of ~155
+Operations cost is roughly schedule + sheets-read + iterator + 50 * (OpenAI + sheets-write +
+conditional Slack DM) + aggregator + Slack post — on the order of ~155
 operations per 50-lead day, plus retries. Make counts each inner-loop module once per iteration, with the iterator and aggregator themselves adding one operation each per scenario run.
 Track it in your [mod-111](../mod-111-roi-and-productivity-measurement/) ROI
 model — batch AI workflows are operations-linear-in-batch-size, which you

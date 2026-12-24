@@ -57,7 +57,7 @@ Pick one target system. Commit to it in the README's first paragraph.
 - The post-process stage emits field names matching the target system's current schema — for Jira that is the `fields.*` shape under `/rest/api/3/issue` per the Atlassian REST API v3 docs, and for ServiceNow that is the flat `incident`-table column names per the ServiceNow Product Documentation. If you cannot confirm the names against vendor docs on the day you commit, mark the field names `<!-- needs-research -->` in the memo rather than guessing.
 - `trace.*` contains four readable intermediate outputs — the cleaned body, the extracted object, the validator verdict, the mapped ticket payload — each legible to a reviewer who has never seen your platform.
 - The memo defends the split against a sponsor who asks "why not just one node that does it all" in one paragraph. "It's cleaner" is not a defence; "we can swap the extract model to a cheaper tier and the validator still catches regressions" is.
-- No secrets committed. No `sk-`, no `Bearer `, no tenant URLs carrying credentials.
+- No secrets committed. No `sk-`, no `Bearer` tokens, no tenant URLs carrying credentials.
 
 ## Stretch goals
 
