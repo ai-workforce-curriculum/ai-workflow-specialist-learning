@@ -57,9 +57,10 @@ The memo in `README.md` reads like a short technical handover a successor specia
 
 - `diagram.md` shows all five stages, labelled with their concrete role for your scenario, and the build-time / run-time boundary is visually explicit.
 - `workflow-skeleton.*` exports as a chain of at least five nodes with per-node names mapping to the five stages. A reviewer opening the export can tell which node is doing which stage without reading the memo.
-- The `runs/` directory contains at least one end-to-end execution trace of the skeleton against a stubbed question, with per-node outputs visible.
+- The `runs/` directory contains at least one end-to-end execution trace of the skeleton against a stubbed question, with per-node outputs visible. The stubbed question is committed verbatim alongside the trace.
 - The `README.md` memo covers paragraphs 1 through 5 as described. A non-engineer reviewer can predict which stage will be modified by each of exercises 02–05 after reading it.
-- `followups.md` names the later exercise that fills in each placeholder. There is no "we'll figure that out later" line without a target exercise.
+- `followups.md` names ONE SPECIFIC LATER EXERCISE per placeholder. A "see exercise 04" line that doesn't name which placeholder it fills is not sufficient; every placeholder in the memo and diagram maps to a named exercise.
+- The pre-platform `sketch.jpg` (or equivalent hand / whiteboard artefact) is committed. The paper shape and the platform shape may differ — if they do, the memo names the delta in one sentence.
 - No plaintext credentials in any committed artefact. Reviewer will grep.
 
 ## What good looks like
@@ -69,9 +70,12 @@ The memo in `README.md` reads like a short technical handover a successor specia
 - The placeholders are explicit about WHAT is being deferred. "Chunk size TBD" is acceptable; "chunking" alone is not.
 - The build-time / run-time boundary is DRAWN, not just described. A stakeholder looking at the diagram should see immediately which stages run ahead.
 - The scenario-appropriate stakeholder questions in Paragraph 4 are the ones a real stakeholder would ask, not generic ones. "Why can the answer be 24 hours stale?" is specific and testable; "is it accurate?" is not.
+- The workflow-skeleton's node names read like the five stages. A reviewer opening the n8n JSON, the Make blueprint, or the Power Automate solution can match node name to stage without counting positions.
 
 ## Stretch goals
 
 - Draw the diagram for a SECOND scenario from the list and commit it as `diagram-alt.md`. Note in one paragraph the shape differences (different connector, different cadence pressure, different ACL shape) — this builds the "the shape is the same, the configuration differs" muscle.
 - Add a one-paragraph "what the managed path looks like" to the memo — if your scenario could be implemented by Azure AI Search indexer skillset, Bedrock Knowledge Bases, or Vertex AI Search, describe which of the five stages the managed path would collapse into one configured object and which you would still have to configure.
 - Write a one-page handover doc explaining the five-stage shape to a hypothetical successor specialist who has never seen the module. Test it on a colleague who has not read `mod-106`; iterate until they can diagram your scenario back.
+- Have a colleague who has NOT read chapter 02 open the diagram cold and ask them to point to the stage a stakeholder's question would hit — "why is the answer stale?", "who can see what?", "what happens if the answer isn't there?". Note which stages they picked and iterate the labels until they can answer without hints; commit the iteration notes as `diagram-review-notes.md`.
+- Author a one-paragraph `limits.md` naming two or three questions in your scenario the skeleton will NOT answer well today (because the citations are stubbed, the ACL filter is unwired, chunking defaults are wrong for the corpus shape, or the Answer model is a placeholder). This primes stakeholders not to over-trust the skeleton and makes the deferrals testable rather than aspirational.

@@ -224,7 +224,7 @@ git commit -m "Capture mod-104 lab 01 SSE transcripts and annotations"
 You pass this lab when all of the following are true:
 
 - [ ] `openai-stream.sse` exists and contains at least five `data:` lines plus the `data: [DONE]` terminator.
-- [ ] You can state, in one sentence, what signals "end of stream" on OpenAI (the literal string `[DONE]` on a line by itself, prefixed with `data: `).
+- [ ] You can state, in one sentence, what signals "end of stream" on OpenAI (the literal string `[DONE]` on a line by itself, prefixed with the `data:` field name).
 - [ ] You can state, in one sentence, where the generated text lives in each scheme (concatenate `choices[0].delta.content` across OpenAI events; concatenate `delta.text` across Anthropic `content_block_delta` events).
 - [ ] You can state, in one sentence, why observability that tracks per-step tokens cannot rely on per-delta events alone (tokens are typically counted in a final event or in the non-streaming response — chapter 06's point).
 - [ ] `grep` for key prefixes against the committed files returns no match.

@@ -169,7 +169,7 @@ chmod +x chunk-structure.py
 python3 chunk-structure.py source.md chunks/structure
 ```
 
-**Expected output.** One chunk per `## ` section of the markdown source, with the heading as the chunk's first line. The chunk sizes are uneven on purpose — a short "Chapter summary" section is one small chunk; a long walkthrough section is one large chunk. Chapter 05's "produces chunks whose semantic unit is a section rather than an arbitrary paragraph window" claim is visible in the file sizes.
+**Expected output.** One chunk per `##`-prefixed section of the markdown source, with the heading as the chunk's first line. The chunk sizes are uneven on purpose — a short "Chapter summary" section is one small chunk; a long walkthrough section is one large chunk. Chapter 05's "produces chunks whose semantic unit is a section rather than an arbitrary paragraph window" claim is visible in the file sizes.
 
 ### 5. Confirm no content was dropped
 
