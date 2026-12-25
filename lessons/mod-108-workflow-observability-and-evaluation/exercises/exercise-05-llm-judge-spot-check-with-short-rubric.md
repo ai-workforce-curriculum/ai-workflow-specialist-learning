@@ -12,7 +12,7 @@ Solutions for this exercise live in the paired `ai-workflow-specialist-solutions
 
 - Completed [chapter 06](../06-llm-judge-spot-checks-and-calibration.md).
 - Completed exercise 04 so there is a goldset and a Promptfoo / DeepEval config to extend.
-- Access to a stronger judge model than the production model (gpt-4o or Claude Sonnet while production uses gpt-4o-mini or Claude Haiku, for instance). <!-- needs-research: model names at date of use -->
+- Access to a stronger judge-tier model than the production model (a flagship tier while production is on a mini / fast tier, for instance; whichever tier split the organisation's current provider contract supports).
 - Budget at most $3 of real spend on judge calls across the exercise.
 
 ## Scenario

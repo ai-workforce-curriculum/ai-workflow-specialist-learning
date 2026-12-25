@@ -12,7 +12,7 @@ Solutions for this exercise live in the paired `ai-workflow-specialist-solutions
 
 - Completed [chapter 05](../05-golden-set-evals-with-promptfoo-or-deepeval.md).
 - Completed exercise 01 so there is a workflow / prompt to evaluate. Alternatively, a standalone prompt from `mod-105` or a toy single-call workflow is acceptable; the drill does not require a full agent.
-- Promptfoo installed locally (`npm install -g promptfoo` or `npx promptfoo@latest init`) <!-- needs-research --> OR DeepEval (`pip install deepeval`). Choose one; this exercise uses Promptfoo for examples, DeepEval is accepted and the DeepEval analogue is called out at each step.
+- Promptfoo installed locally (`npm install -g promptfoo` or `npx promptfoo@latest init`) OR DeepEval (`pip install deepeval`). Choose one; this exercise uses Promptfoo for examples, DeepEval is accepted and the DeepEval analogue is called out at each step.
 - A model-provider key (OpenAI, Anthropic, Azure OpenAI, Bedrock, Vertex, or local via Ollama — whichever your organisation's policy permits). Budget at most $2 of real spend for the whole exercise — each eval run on 30 cases with a single provider typically costs cents.
 
 ## Scenario
