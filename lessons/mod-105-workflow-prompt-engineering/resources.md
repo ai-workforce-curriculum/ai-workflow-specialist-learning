@@ -12,67 +12,67 @@ The "prompt as a maintained workflow artefact" framing, the operator-prompt vs. 
 - Internal `mod-103` — the platform taxonomy whose Prompt / LLM nodes this module tunes.
 - Internal `mod-104` — the LLM-call primitives (Chat Completions, Messages, Converse, `generateContent`) this module writes prompts into.
 - [Anthropic prompt engineering overview](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview) — vendor entry point for the techniques cited across chapters 02 to 06.
-- [OpenAI prompt engineering guide](https://platform.openai.com/docs/guides/prompt-engineering) — OpenAI's current prompt-engineering guide. <!-- needs-research: OpenAI has moved this surface between `/docs/guides/prompt-engineering`, `/docs/guides/text-generation`, and cookbook pages; confirm slug at date of use. -->
+- [OpenAI prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering) — OpenAI's prompt-engineering guide (the legacy `platform.openai.com/docs/guides/prompt-engineering` URL 301-redirects to this location).
 - [Google Gemini prompting strategies](https://ai.google.dev/gemini-api/docs/prompting-strategies) — Gemini's prompting guidance.
 
 ## Chapter 02 — Role, task, context, constraints, format: the workflow prompt skeleton
 
 - [Anthropic prompt engineering overview](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview) — hub page that links out to each technique sub-page below.
-- [Anthropic "be clear and direct"](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/be-clear-and-direct) <!-- needs-research: confirm this exact slug; Anthropic has renamed individual technique pages between docs releases. -->
-- [Anthropic "give Claude a role (system prompts)"](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/system-prompts) <!-- needs-research: confirm slug; "assign a role" and "system prompts" have appeared as alternate titles. -->
-- [Anthropic "use XML tags"](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/use-xml-tags) <!-- needs-research: confirm slug. -->
-- [OpenAI prompt engineering guide](https://platform.openai.com/docs/guides/prompt-engineering) — the "write clear instructions" section is the direct counterpart to Anthropic's "be clear and direct" guidance. <!-- needs-research: section anchor within the guide. -->
+- [Anthropic "be clear and direct"](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/be-clear-and-direct) — the technique page now 301-redirects into Anthropic's consolidated `claude-prompting-best-practices` reference.
+- [Anthropic "give Claude a role (system prompts)"](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/system-prompts) — redirects into the consolidated `claude-prompting-best-practices` reference.
+- [Anthropic "use XML tags"](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/use-xml-tags) — redirects into the consolidated `claude-prompting-best-practices` reference.
+- [OpenAI prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering) — the "write clear instructions" guidance in this guide is the direct counterpart to Anthropic's "be clear and direct" material.
 - [Anthropic Messages API reference](https://docs.anthropic.com/en/api/messages) — `system` field shape, which the skeleton's role block compiles to.
 - [OpenAI Chat Completions API reference](https://platform.openai.com/docs/api-reference/chat) — `messages[].role` enum (`system`, `user`, `assistant`, `tool`) that the skeleton's role block compiles to.
 
 ## Chapter 03 — Prompt chains: pre-process, extract, validate, post-process
 
-- [Anthropic "chain complex prompts"](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/chain-prompts) — Anthropic's prompt-chaining pattern. <!-- needs-research: confirm this slug remains current; Anthropic has shipped and renamed chaining pages more than once. If the page has moved, cite the current parent and mark the citation. -->
-- [OpenAI prompt engineering guide](https://platform.openai.com/docs/guides/prompt-engineering) — the "split complex tasks into simpler subtasks" section. <!-- needs-research: section anchor. -->
+- [Anthropic "chain complex prompts"](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/chain-prompts) — Anthropic's prompt-chaining pattern; the slug 301-redirects into the consolidated `claude-prompting-best-practices` reference.
+- [OpenAI prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering) — covers the "split complex tasks into simpler subtasks" tactic within the broader prompt-engineering guide.
 - Internal `mod-104` chapter 05 — structured output and repair loops; chain steps that emit JSON reuse that validate-and-repair pattern directly.
 - Internal `mod-108` — observability for chains (per-step latency, cost, and failure-rate tracing) lives in the observability module, not here.
-- [Guardrails AI documentation](https://www.guardrailsai.com/docs) — validator-in-the-loop framework for inserting a validate step into a chain. <!-- needs-research: current entry-point API (rail XML definition vs. `Guard` class) varies between releases. -->
+- [Guardrails AI documentation](https://www.guardrailsai.com/docs) — validator-in-the-loop framework for inserting a validate step into a chain; re-check the current entry-point API (declarative RAIL spec vs. Python `Guard` class) against the live docs, since Guardrails has moved between them release to release.
 - [JSON Schema specification](https://json-schema.org/specification.html) — schema language used by the validate step in every JSON-emitting chain.
 
 ## Chapter 04 — Context packing and prompt templates
 
-- [Anthropic models overview](https://docs.anthropic.com/en/docs/about-claude/models) — per-model context-window limits that constrain how much the pack-context step can fit. <!-- needs-research: context windows and supported model IDs change quarterly. -->
+- [Anthropic models overview](https://docs.anthropic.com/en/docs/about-claude/models) — the per-model context-window limits that constrain how much the pack-context step can fit; re-read the live page for current numbers, since the model lineup and context windows move release to release.
 - [Anthropic prompt caching](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching) — long, stable prefixes (role block, policy extract, exemplars) are candidates for cache-point placement, which directly affects the cost of the context-packing design.
-- [OpenAI models overview](https://platform.openai.com/docs/models) — per-model context-window and token-limit catalogue. <!-- needs-research: model lineup and context windows change quarterly. -->
+- [OpenAI models overview](https://platform.openai.com/docs/models) — the per-model context-window and token-limit catalogue; re-read the live page for current numbers, since the lineup moves release to release.
 - [OWASP Top 10 for LLMs (2025)](https://genai.owasp.org/llm-top-10/) — authoritative taxonomy for the injection-hygiene section of this chapter; LLM01 Prompt Injection is the entry the chapter anchors to.
 - [NIST AI RMF Generative AI Profile (AI 600-1)](https://airc.nist.gov/AI_RMF_Knowledge_Base/AI_RMF/Uses/GenAI-Profile) — governance framing for the prompt-and-context hygiene controls the specialist is accountable for at this altitude.
 
 ## Chapter 05 — Few-shot and structured-output prompts
 
-- [Anthropic "use examples (multishot prompting)"](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/multishot-prompting) <!-- needs-research: confirm slug; Anthropic has used both "use examples" and "multishot prompting" as page titles. -->
-- [OpenAI prompt engineering guide](https://platform.openai.com/docs/guides/prompt-engineering) — the "provide examples" section. <!-- needs-research: section anchor. -->
+- [Anthropic "use examples (multishot prompting)"](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/multishot-prompting) — redirects into the consolidated `claude-prompting-best-practices` reference.
+- [OpenAI prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering) — covers the "provide examples" tactic within the broader prompt-engineering guide.
 - [Anthropic tool use guide](https://docs.anthropic.com/en/docs/build-with-claude/tool-use) — the idiomatic shape for structured output on Anthropic (define a single tool whose `input_schema` is the desired output schema).
 - [OpenAI structured outputs guide](https://platform.openai.com/docs/guides/structured-outputs) — `response_format: json_schema` strict-mode schema enforcement.
-- [Google Gemini structured output](https://ai.google.dev/gemini-api/docs/structured-output) — `responseSchema` and `responseMimeType`. <!-- needs-research: confirm slug. -->
+- [Google Gemini structured output](https://ai.google.dev/gemini-api/docs/structured-output) — `responseSchema` and `responseMimeType` (the URL 301-redirects to `aistudio.google.com/docs/structured-output`).
 - [Google Gemini function calling](https://ai.google.dev/gemini-api/docs/function-calling) — `function_declarations` surface, the Gemini counterpart to tool use for structured output.
-- [AWS Bedrock Converse tool use](https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use-inference-call.html) — `toolConfig.tools`, `toolUse` and `toolResult` content blocks; the Bedrock-neutral path to structured output. <!-- needs-research: confirm anchor. -->
+- [AWS Bedrock client-side tool use](https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use-client-side.html) — `toolConfig.tools`, `toolUse` and `toolResult` content blocks on the Converse API; the Bedrock-neutral path to structured output.
 - [JSON Schema specification](https://json-schema.org/specification.html) — the schema language every structured-output surface speaks.
 
 ## Chapter 06 — Chain-of-thought and self-check prompts with a fallback path
 
-- [Anthropic "let Claude think (chain-of-thought)"](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/chain-of-thought) <!-- needs-research: confirm slug; Anthropic has shipped this under both "let Claude think" and "chain-of-thought". -->
-- [Anthropic extended thinking](https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking) <!-- needs-research: confirm slug and current model-family support. -->
-- [OpenAI reasoning models guide](https://platform.openai.com/docs/guides/reasoning) — the o-series reasoning-model surface, including `reasoning_effort` controls. <!-- needs-research: confirm slug and current parameter names. -->
-- Google Gemini thinking variants — cite the current Gemini thinking-model documentation under [Google Gemini API documentation](https://ai.google.dev/gemini-api/docs). <!-- needs-research: confirm exact page and model-ID naming at date of use. -->
+- [Anthropic "let Claude think (chain-of-thought)"](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/chain-of-thought) — redirects into the consolidated `claude-prompting-best-practices` reference, whose "thinking" section covers the chain-of-thought technique.
+- [Anthropic extended thinking](https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking) — the legacy fixed-budget `thinking.type: "enabled"` + `budget_tokens` mode on earlier Claude models; later models use adaptive thinking instead, so verify model-family support against the live page.
+- [OpenAI reasoning models guide](https://developers.openai.com/api/docs/guides/reasoning) — OpenAI's reasoning-model surface, including the `reasoning_effort` (Chat Completions) / `reasoning.effort` (Responses API) control; re-verify the current supported model IDs at date of use.
+- Google Gemini thinking variants — cite the current Gemini thinking documentation at [Gemini thinking](https://ai.google.dev/gemini-api/docs/generate-content/thinking); re-verify the exact model-ID naming at date of use.
 - Research anchors — cite but do not quote metrics without re-reading the papers:
     - Wei et al. 2022, [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](https://arxiv.org/abs/2201.11903).
     - Madaan et al. 2023, [Self-Refine: Iterative Refinement with Self-Feedback](https://arxiv.org/abs/2303.17651).
-- [Guardrails AI documentation](https://www.guardrailsai.com/docs) — validator-in-the-loop framework for the self-check and fallback-path step. <!-- needs-research: current entry-point API. -->
+- [Guardrails AI documentation](https://www.guardrailsai.com/docs) — validator-in-the-loop framework for the self-check and fallback-path step; re-check the current entry-point API against the live docs, since Guardrails has moved between RAIL specs and Python `Guard` classes release to release.
 
 ## Chapter 07 — Prompt versioning and the change log
 
 ### Platform-native prompt management
 
-- [Microsoft Copilot Studio documentation](https://learn.microsoft.com/en-us/microsoft-copilot-studio/) — managed prompt actions and prompt library. <!-- needs-research: confirm current Microsoft Learn page for managed prompt actions; Microsoft has moved this surface between Power Platform and Copilot Studio documentation. -->
-- [Microsoft Power Automate AI Builder prompts](https://learn.microsoft.com/en-us/ai-builder/prompts-overview) — prompt gallery and prompt-builder. <!-- needs-research: confirm slug and current product naming. -->
-- [n8n documentation](https://docs.n8n.io/) — workflow versioning, environments, and the AI / Prompt nodes. <!-- needs-research: confirm current path to the versioning and AI-node pages. -->
-- [Zapier AI Actions documentation](https://help.zapier.com/hc/en-us/sections/17452693262349-AI-Actions) — AI Actions and prompt management. <!-- needs-research: confirm slug and current Zapier naming. -->
-- [Make scenario versioning documentation](https://www.make.com/en/help/scenarios/scenario-versioning) — scenario version history and rollback. <!-- needs-research: confirm slug. -->
+- [Microsoft Copilot Studio — Prompts overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/prompts-overview) — prompt builder and prompts used as agent tools or workflow nodes in Copilot Studio.
+- [Microsoft AI Builder prompts](https://learn.microsoft.com/en-us/ai-builder/prompts-overview) — prompt gallery and prompt-builder (the AI Builder prompts surface is now consolidated with the Copilot Studio prompts documentation above).
+- [n8n documentation](https://docs.n8n.io/) — workflow versioning, environments, and the AI / Prompt nodes.
+- [Zapier MCP documentation](https://docs.zapier.com/mcp/overview/home) — Zapier's current AI-action surface (AI Actions has been superseded by the Model Context Protocol integration).
+- [Make scenario version control](https://help.make.com/scenario-version-control) — scenario version history and restore.
 
 ### Prompt-ops tooling at the `prompt-engineer` boundary
 
