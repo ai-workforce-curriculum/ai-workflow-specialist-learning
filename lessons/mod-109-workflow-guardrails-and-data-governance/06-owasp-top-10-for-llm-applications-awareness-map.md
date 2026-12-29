@@ -4,7 +4,7 @@
 
 This chapter installs the second lens — the engineering-risk lens. The OWASP Top 10 for LLM Applications is the industry's shared vocabulary for the ways an LLM-backed system fails in a security-relevant way. The specialist does not own deep mitigation for every entry — several land squarely in `ai-risk-engineer`, `ai-infra-security`, `agentic-ai-engineer`, `rag-engineer`, or `ai-eval-engineer` scope. What the specialist DOES own is the one-page awareness map: for each of the ten entries, say whether the workflow is exposed, name the mitigation already in place at the specialist altitude (from [chapter 02](02-input-and-output-guardrail-layer.md), [chapter 03](03-workflow-scope-data-handling.md), [chapter 04](04-non-human-identity-and-secrets.md), [mod-107 chapter 06](../mod-107-agent-configuration-in-workflows/06-agent-bounds-and-tool-allowlists.md), [mod-108 chapter 02](../mod-108-workflow-observability-and-evaluation/02-trace-attributes-and-span-schema.md)), and name the peer the deeper mitigation routes to.
 
-<!-- needs-research: confirm the OWASP Top 10 for LLM Applications 2025 roster, entry ordering, and titles at date of use -->
+This chapter uses the [2025 OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) roster; OWASP published a 2026 revision in August 2026 that re-ranks several entries (notably Excessive Agency rising to #3 and System Prompt Leakage renamed Hidden Context Exposure) — confirm the roster against OWASP's project page at date of use.
 
 ## How to use this chapter
 

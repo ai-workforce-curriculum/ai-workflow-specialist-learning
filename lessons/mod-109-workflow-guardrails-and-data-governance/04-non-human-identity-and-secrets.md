@@ -61,7 +61,7 @@ Least-privilege scoping grants the bot the narrowest permission set that lets it
 | Slack `chat:write.customize` | Post messages with a customised username and avatar | When the bot must impersonate a service identity visually | When default bot identity is acceptable |
 | Slack `admin.*` family | Workspace-wide administrative actions | Platform operations by `ai-infra-security` | Almost always too broad for a workflow specialist's bot |
 
-<!-- needs-research: confirm current Slack bot scope roster at date of use -->
+Current scope definitions live at [Slack's scope reference](https://docs.slack.dev/reference/scopes).
 
 `Sites.Selected` is the most frequently misused SharePoint scope. The coarse-grained `Sites.ReadWrite.All` is the easy choice and the one most tutorials demonstrate; `Sites.Selected` requires a second step — a site-level grant that an owner performs on each site the app is entitled to — but it reduces the blast radius of a compromised bot credential from "the entire tenant's SharePoint" to "two sites a named owner consented to". The Google equivalent is service-account IAM bindings scoped to a single Drive folder or BigQuery dataset rather than project-wide roles; the Slack equivalent is adding the bot only to the channels it needs rather than to `#general`.
 
@@ -92,7 +92,7 @@ response = sm.get_secret_value(
 )
 client_secret = response["SecretString"]
 ```
-<!-- needs-research: confirm hvac / boto3 method names and current KV v2 API shape at date of use -->
+Method signatures and response shapes are documented at [hvac KV v2](https://python-hvac.org/en/stable/usage/secrets_engines/kv_v2.html) and [boto3 Secrets Manager `get_secret_value`](https://docs.aws.amazon.com/boto3/latest/reference/services/secretsmanager/client/get_secret_value.html).
 
 Three advantages accrue. Audit — the vault logs every read with a timestamp, caller identity, and source IP, so "which process fetched this secret at 03:04 UTC last Thursday" has an answer. Rotation — version pinning lets the specialist roll a new secret into a new version, flip the workflow's reference, and retire the old version without touching the IdP first. Revocation — the security partner can disable the vault binding on incident without needing the workflow owner in the room; the workflow fails closed on the next fetch rather than continuing to run with a stolen credential in process memory.
 
@@ -119,7 +119,7 @@ Break-glass is the path for when the credential is suspected compromised at 03:0
 
 ## Patterns for the four dominant orchestration platforms
 
-n8n exposes credential helpers that resolve secrets against HashiCorp Vault and AWS Secrets Manager from the credential-store layer; self-hosted n8n additionally supports an external-secrets integration on the paid tier that lets a vault reference appear as a first-class credential. The specialist registers the bot credential in the vault, references it through the helper, and never pastes the client secret into a node field. The extra registration step is the price of keeping the secret out of the n8n database export. <!-- needs-research: confirm n8n external-secrets feature name and tier (self-hosted / cloud) at date of use -->
+n8n's [External Secrets feature](https://docs.n8n.io/external-secrets/), available on the Enterprise plan for both self-hosted and Cloud deployments, lets a vault reference against HashiCorp Vault, AWS Secrets Manager, Azure Key Vault, GCP Secret Manager, 1Password, or Infisical appear as a first-class credential. The specialist registers the bot credential in the vault, references it through the External Secrets provider, and never pastes the client secret into a node field. The extra registration step is the price of keeping the secret out of the n8n database export.
 
 Make (formerly Integromat) stores credentials in connection objects that are platform-managed and do not natively surface a vault reference. The practical pattern is to register the client secret in the vault for audit and rotation bookkeeping, mint the Make connection from it once, and build rotation step 3 as "update the Make connection via the UI or API". The specialist accepts the extra manual step as the cost of a connection-based credential surface.
 
