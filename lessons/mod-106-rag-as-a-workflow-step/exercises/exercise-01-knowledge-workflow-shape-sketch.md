@@ -26,10 +26,12 @@ Pick one. All three deliberately use different stacks so your choice forces a di
 
 All deliverables live under `exercise-01/` in your exercise repo. Nothing is "trust me, the whiteboard looked fine".
 
+- `sketch.jpg` (or equivalent hand / whiteboard image) — the pre-platform five-stage sketch described in Step 2. Reviewers value seeing the shape you drew BEFORE you let the platform's node palette narrow your thinking.
 - `diagram.md` (or `diagram.png` committed alongside a Mermaid source) — the five-stage diagram for your chosen scenario. Every stage is labelled with (a) what it does for THIS scenario, (b) which cadence it runs on (build-time vs run-time), and (c) one concrete decision you have taken for the stage (connector name, cadence value, placeholder for chunk size, placeholder for embedding model, retrieve top-k placeholder). Placeholders are fine; this exercise is shape, not tuning.
 - `workflow-skeleton.*` — the workflow export (JSON for n8n, blueprint for Make, solution zip for Power Automate, screenshots plus YAML for Copilot Studio, etc.) of a skeleton chain where each of the five stages exists as a node — even if several of them are placeholders (an HTTP node that would be replaced by the real connector, a code node that logs "chunk stage would run here"). The skeleton must be structurally the shape of the final workflow; it does not have to be functional end-to-end.
+- `runs/` — at least one end-to-end execution trace of the skeleton against a stubbed question, in the platform-native trace format (n8n execution log JSON, Make run detail, Power Automate run history export, Copilot Studio session log, etc.). The stubbed question is committed verbatim alongside the trace as `runs/question.txt` or inline in the trace filename.
 - `README.md` — the defence memo. Shape described below.
-- `followups.md` — a short list naming, per stage, which later exercise (02, 03, 04, or 05) will fill in the placeholder. This makes explicit what you are deferring and prevents the "I forgot to tune the chunk size before launch" failure.
+- `followups.md` — a per-stage table naming which later exercise (02, 03, 04, or 05) resolves each placeholder, and whether the placeholder blocks end-to-end running. Shape described below. This file is what prevents the "I forgot to tune the chunk size before launch" failure.
 
 ## Steps
 
@@ -51,7 +53,19 @@ The memo in `README.md` reads like a short technical handover a successor specia
 - **Paragraph 2** — the five-stage chain as narrative. "The Ingest stage pulls from {source} on {cadence} using {connector}. The Chunk stage splits with {strategy placeholder}. The Embed stage runs {embedding model placeholder}. The Retrieve stage queries at top-k = {placeholder} with metadata filters on {dimensions}. The Answer stage calls {model} with a RTCCF prompt grounded in the retrieved chunks."
 - **Paragraph 3** — the build-time vs run-time boundary. Which stages run ahead, which run per query, and what that implies for freshness, cost, and latency on THIS scenario.
 - **Paragraph 4** — the three stakeholder questions a non-engineer reviewer is most likely to ask about this workflow, and the one-sentence answer each. Pick the three for your scenario; usually they are "why can the answer be N hours stale?", "who can see what?", and "what happens if the answer isn't in the KB?".
-- **Paragraph 5** — the deferrals. What is a placeholder and which later exercise picks it up.
+- **Paragraph 5** — the deferrals. What is a placeholder and which later exercise picks it up. One sentence naming any delta between the paper sketch and the platform shape belongs here too.
+
+## The `followups.md` shape
+
+A one-page Markdown file whose body is a five-row table — one row per stage — plus a short "shift notes" paragraph beneath it for anything the paper sketch (`sketch.jpg`) and the platform shape (`workflow-skeleton.*`) diverged on. Columns:
+
+- **Stage** — Ingest, Chunk, Embed, Retrieve, or Answer.
+- **Placeholder in this exercise** — the exact text from `diagram.md` the later exercise will replace (e.g., "recursive character splitter, size TBD").
+- **Resolved in** — the specific later exercise that fills the placeholder in (exercise 03, 04, or 05, by number).
+- **Deliverable from that exercise** — which artefact of the later exercise supplies the replacement (e.g., exercise 04's `four-knobs-memo.md`, exercise 03's `permission-schema.md`).
+- **Blocking?** — "yes" if the skeleton cannot run end-to-end without the later exercise's artefact; "no" if it can continue to run on the stub.
+
+The file's job is to make the deferrals legible to a reviewer and to a future-you who returns to this skeleton after exercises 02–05 are done. A reviewer grepping the table should be able to pick any placeholder in the diagram and land on exactly one named later exercise.
 
 ## Acceptance criteria
 
@@ -59,7 +73,7 @@ The memo in `README.md` reads like a short technical handover a successor specia
 - `workflow-skeleton.*` exports as a chain of at least five nodes with per-node names mapping to the five stages. A reviewer opening the export can tell which node is doing which stage without reading the memo.
 - The `runs/` directory contains at least one end-to-end execution trace of the skeleton against a stubbed question, with per-node outputs visible. The stubbed question is committed verbatim alongside the trace.
 - The `README.md` memo covers paragraphs 1 through 5 as described. A non-engineer reviewer can predict which stage will be modified by each of exercises 02–05 after reading it.
-- `followups.md` names ONE SPECIFIC LATER EXERCISE per placeholder. A "see exercise 04" line that doesn't name which placeholder it fills is not sufficient; every placeholder in the memo and diagram maps to a named exercise.
+- `followups.md` names ONE SPECIFIC LATER EXERCISE per placeholder, and names the specific deliverable from that exercise that supplies the replacement. A "see exercise 04" line that doesn't name which placeholder it fills or which artefact lands the resolution is not sufficient; every placeholder in the memo and diagram maps to a named exercise AND a named artefact.
 - The pre-platform `sketch.jpg` (or equivalent hand / whiteboard artefact) is committed. The paper shape and the platform shape may differ — if they do, the memo names the delta in one sentence.
 - No plaintext credentials in any committed artefact. Reviewer will grep.
 
